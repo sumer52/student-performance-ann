@@ -1,5 +1,7 @@
 # Student Performance ANN — Month 3 Project
 
+[![Tests](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml)
+
 A complete beginner-to-intermediate educational project that predicts one of three dataset-provided labels (`Low`, `Medium`, `High`) from student academic and behavioral features. It includes a reproducible training pipeline, executed Jupyter notebook, saved TensorFlow/Keras model, baseline comparison, evaluation report, Streamlit interface, and FastAPI endpoint.
 
 > **Responsible-use notice:** This is a classroom prototype, not a validated student-risk assessment system. It learns the labels in the supplied file; label provenance, real-world outcomes, calibration, fairness, and prospective performance have not been established. Do not use it as the sole basis for decisions about students.
