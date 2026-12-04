@@ -6,6 +6,34 @@ A complete beginner-to-intermediate educational project that predicts one of thr
 
 > **Responsible-use notice:** This is a classroom prototype, not a validated student-risk assessment system. It learns the labels in the supplied file; label provenance, real-world outcomes, calibration, fairness, and prospective performance have not been established. Do not use it as the sole basis for decisions about students.
 
+## At a glance
+
+| | |
+| --- | --- |
+| **Task** | Three-class classification of a supplied performance label (`Low` / `Medium` / `High`) |
+| **Data** | 15,000 student records × 12 columns; `student_id` excluded, 10 numeric features used |
+| **Model** | Feed-forward ANN 10 → Dense(32) → Dropout(0.1) → Dense(16) → Dense(3, Softmax), on StandardScaler-scaled inputs |
+| **Baseline** | Logistic Regression on the same split and preprocessing |
+| **Held-out test** | 2,250 rows — **70.53%** accuracy, **70.72%** macro F1 |
+| **Interfaces** | Streamlit UI (`app.py`) and FastAPI service (`api.py`) |
+| **Tests / CI** | 5 unittest cases, run on GitHub Actions (Python 3.13) |
+| **Reproducible** | `python train.py` rebuilds model, scaler, metadata and evidence from the bundled CSV |
+
+## Quick start
+
+The trained model is bundled, so you can run the app without retraining.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+streamlit run app.py             # interactive UI
+# or: uvicorn api:app --reload   # API docs at http://127.0.0.1:8000/docs
+```
+
+Full details, including retraining from scratch, are in [Setup](#setup).
+
 ## Project contents
 
 ```text
@@ -50,6 +78,21 @@ The data contains 0 missing values and 0 duplicate rows. The supplied target dis
 - ANN: 10 inputs → Dense(32, ReLU), Dropout(0.1), Dense(16, ReLU), Dense(3, Softmax); ReLU hidden layers, Softmax output for the ordered labels Low/Medium/High.
 - Training: Adam, sparse categorical cross-entropy, batch size 128, early stopping, maximum 200 epochs. A small architecture sweep is selected using validation macro-F1, then test metrics are reported once.
 - Evaluation: accuracy, macro precision/recall/F1, per-class scores, and confusion matrix. Results are in `reports/evaluation_report.md`.
+
+## Results
+
+Both models were evaluated once on the same untouched 2,250-row test partition.
+
+| Metric | Logistic Regression | ANN |
+| --- | ---: | ---: |
+| Accuracy | 70.67% | 70.53% |
+| Macro precision | 70.76% | 70.81% |
+| Macro recall | 70.80% | 70.66% |
+| Macro F1 | 70.75% | 70.72% |
+
+The two models perform within 0.2 pp of each other, so the ANN is **not** shown to beat the simpler baseline on this split. `Medium` is the hardest class (ANN recall 58.43%, versus 77.52% for `Low` and 76.01% for `High`); errors split between the neighbouring classes rather than the extremes. Per-class scores, the confusion matrix and full methodology are in [`reports/evaluation_report.md`](reports/evaluation_report.md), with machine-readable metrics in `reports/evidence.json`.
+
+> These numbers describe agreement with the dataset's supplied labels, not validated real-world student outcomes. Softmax outputs are uncalibrated scores.
 
 ## Setup
 
