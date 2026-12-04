@@ -1,0 +1,11 @@
+{
+  "predicted_category": "Low",
+  "confidence": 0.8215937614440918,
+  "probabilities": {
+    "Low": 0.8215937614440918,
+    "Medium": 0.1694623976945877,
+    "High": 0.008943790569901466
+  },
+  "out_of_dataset_range_features": [],
+  "confidence_note": "Softmax confidence is not calibrated and is not a guaranteed probability of an individual outcome."
+}

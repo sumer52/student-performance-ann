@@ -1,0 +1,361 @@
+{
+  "project": "AI-Based Student Performance Risk Predictor",
+  "analysis_timestamp_utc": "2026-11-10T14:53:13.537536+00:00",
+  "source": {
+    "file": "data/student_data.csv",
+    "sha256": "58142972568c40817207d13f7c58970de7b6ed6d2e50cc34aaca9ac7799f9074",
+    "filters": "none",
+    "grain": "one row per student"
+  },
+  "comparison_plan": [
+    {
+      "question": "How balanced are the supplied target classes?",
+      "grain": "student row",
+      "population": "all supplied rows",
+      "unit": "students (and share of 15,000)",
+      "finding": {
+        "Low": 4950,
+        "Medium": 5100,
+        "High": 4950
+      },
+      "derivation": "count rows by performance_category; shares are class count / 15,000 \u00d7 100",
+      "form": "categorical-bars",
+      "reason": "three mutually exclusive target classes; display exact counts and class balance"
+    },
+    {
+      "question": "Does the ANN improve on a simple baseline on unseen data?",
+      "grain": "student row",
+      "population": "stratified 15% holdout test set; same 2,250 rows for both models",
+      "unit": "percent",
+      "finding": {
+        "logistic_regression": {
+          "accuracy": 0.7066666666666667,
+          "macro_precision": 0.7075559930970394,
+          "macro_recall": 0.7080266665977474,
+          "macro_f1": 0.7074747634784219
+        },
+        "ann": {
+          "accuracy": 0.7053333333333334,
+          "macro_precision": 0.7080693850163106,
+          "macro_recall": 0.7065523579434397,
+          "macro_f1": 0.7071637782640022
+        }
+      },
+      "derivation": "accuracy and macro precision/recall/F1 from identical held-out predictions; percentages = metric \u00d7 100",
+      "form": "categorical-bars grouped",
+      "reason": "direct side-by-side comparison of the same four bounded metrics and same test population"
+    }
+  ],
+  "dataset_profile": {
+    "rows": 15000,
+    "columns": 12,
+    "column_names": [
+      "student_id",
+      "age",
+      "attendance_pct",
+      "study_hours_per_week",
+      "previous_score",
+      "assignment_completion_pct",
+      "internal_assessment_score",
+      "participation_score",
+      "sleep_hours_per_day",
+      "extracurricular_hours_per_week",
+      "failed_subjects",
+      "performance_category"
+    ],
+    "dtypes": {
+      "student_id": "str",
+      "age": "int64",
+      "attendance_pct": "float64",
+      "study_hours_per_week": "float64",
+      "previous_score": "float64",
+      "assignment_completion_pct": "float64",
+      "internal_assessment_score": "float64",
+      "participation_score": "float64",
+      "sleep_hours_per_day": "float64",
+      "extracurricular_hours_per_week": "float64",
+      "failed_subjects": "int64",
+      "performance_category": "str"
+    },
+    "missing_by_column": {
+      "student_id": 0,
+      "age": 0,
+      "attendance_pct": 0,
+      "study_hours_per_week": 0,
+      "previous_score": 0,
+      "assignment_completion_pct": 0,
+      "internal_assessment_score": 0,
+      "participation_score": 0,
+      "sleep_hours_per_day": 0,
+      "extracurricular_hours_per_week": 0,
+      "failed_subjects": 0,
+      "performance_category": 0
+    },
+    "duplicate_rows": 0,
+    "unique_student_ids": 15000,
+    "target_counts": {
+      "Low": 4950,
+      "Medium": 5100,
+      "High": 4950
+    },
+    "target_shares_pct": {
+      "Low": 33.0,
+      "Medium": 34.0,
+      "High": 33.0
+    },
+    "feature_summary": {
+      "age": {
+        "min": 17.0,
+        "median": 20.0,
+        "mean": 20.47286666666667,
+        "max": 24.0
+      },
+      "attendance_pct": {
+        "min": 45.0,
+        "median": 77.9,
+        "mean": 77.93707333333334,
+        "max": 100.0
+      },
+      "study_hours_per_week": {
+        "min": 2.0,
+        "median": 15.1,
+        "mean": 15.171793333333333,
+        "max": 40.0
+      },
+      "previous_score": {
+        "min": 25.0,
+        "median": 66.6,
+        "mean": 66.65412,
+        "max": 100.0
+      },
+      "assignment_completion_pct": {
+        "min": 20.0,
+        "median": 75.9,
+        "mean": 75.34799333333332,
+        "max": 100.0
+      },
+      "internal_assessment_score": {
+        "min": 20.0,
+        "median": 64.7,
+        "mean": 64.82598,
+        "max": 100.0
+      },
+      "participation_score": {
+        "min": 1.0,
+        "median": 6.2,
+        "mean": 6.151026666666667,
+        "max": 10.0
+      },
+      "sleep_hours_per_day": {
+        "min": 4.0,
+        "median": 6.8,
+        "mean": 6.793886666666667,
+        "max": 10.0
+      },
+      "extracurricular_hours_per_week": {
+        "min": 0.0,
+        "median": 5.0,
+        "mean": 5.1199,
+        "max": 18.0
+      },
+      "failed_subjects": {
+        "min": 0.0,
+        "median": 1.0,
+        "mean": 0.7981333333333334,
+        "max": 5.0
+      }
+    }
+  },
+  "split": {
+    "seed": 42,
+    "train_rows": 10500,
+    "validation_rows": 2250,
+    "test_rows": 2250,
+    "proportions": "70/15/15, stratified by target"
+  },
+  "target_encoding": {
+    "Low": 0,
+    "Medium": 1,
+    "High": 2
+  },
+  "baseline": {
+    "name": "Logistic Regression",
+    "metrics": {
+      "accuracy": 0.7066666666666667,
+      "macro_precision": 0.7075559930970394,
+      "macro_recall": 0.7080266665977474,
+      "macro_f1": 0.7074747634784219
+    },
+    "confusion_matrix": [
+      [
+        590,
+        145,
+        8
+      ],
+      [
+        187,
+        437,
+        141
+      ],
+      [
+        8,
+        171,
+        563
+      ]
+    ]
+  },
+  "ann": {
+    "architecture": [
+      "Dense(32, ReLU)",
+      "Dropout(0.1)",
+      "Dense(16, ReLU)",
+      "Dense(3, Softmax)"
+    ],
+    "selection_rule": "highest validation macro-F1, then validation accuracy",
+    "candidate_results": [
+      {
+        "trial_seed": 42,
+        "config": {
+          "widths": [
+            64,
+            32
+          ],
+          "dropout": 0.15
+        },
+        "epochs_trained": 29,
+        "validation_metrics": {
+          "accuracy": 0.6826666666666666,
+          "macro_precision": 0.6833239311763659,
+          "macro_recall": 0.6840622205017679,
+          "macro_f1": 0.683626933064707
+        },
+        "best_validation_loss": 0.6732279062271118
+      },
+      {
+        "trial_seed": 43,
+        "config": {
+          "widths": [
+            128,
+            64
+          ],
+          "dropout": 0.15
+        },
+        "epochs_trained": 19,
+        "validation_metrics": {
+          "accuracy": 0.6808888888888889,
+          "macro_precision": 0.6752033465474283,
+          "macro_recall": 0.6827775158922097,
+          "macro_f1": 0.6779149886814623
+        },
+        "best_validation_loss": 0.6718394756317139
+      },
+      {
+        "trial_seed": 44,
+        "config": {
+          "widths": [
+            64,
+            32
+          ],
+          "dropout": 0.0
+        },
+        "epochs_trained": 26,
+        "validation_metrics": {
+          "accuracy": 0.6817777777777778,
+          "macro_precision": 0.6839435946028182,
+          "macro_recall": 0.6830415852231003,
+          "macro_f1": 0.6834787757765936
+        },
+        "best_validation_loss": 0.6737574338912964
+      },
+      {
+        "trial_seed": 45,
+        "config": {
+          "widths": [
+            32,
+            16
+          ],
+          "dropout": 0.1
+        },
+        "epochs_trained": 32,
+        "validation_metrics": {
+          "accuracy": 0.6826666666666666,
+          "macro_precision": 0.6856409128530992,
+          "macro_recall": 0.6839007477170845,
+          "macro_f1": 0.6847010091988494
+        },
+        "best_validation_loss": 0.6729371547698975
+      }
+    ],
+    "selected_config": {
+      "widths": [
+        32,
+        16
+      ],
+      "dropout": 0.1
+    },
+    "optimizer": "Adam(learning_rate=0.001)",
+    "loss": "sparse categorical cross-entropy",
+    "batch_size": 128,
+    "max_epochs": 200,
+    "epochs_trained": 32,
+    "best_validation_loss": 0.6729371547698975,
+    "metrics": {
+      "accuracy": 0.7053333333333334,
+      "macro_precision": 0.7080693850163106,
+      "macro_recall": 0.7065523579434397,
+      "macro_f1": 0.7071637782640022
+    },
+    "confusion_matrix": [
+      [
+        576,
+        159,
+        8
+      ],
+      [
+        177,
+        447,
+        141
+      ],
+      [
+        7,
+        171,
+        564
+      ]
+    ],
+    "per_class": {
+      "Low": {
+        "precision": 0.7578947368421053,
+        "recall": 0.775235531628533,
+        "f1-score": 0.7664670658682635,
+        "support": 743.0
+      },
+      "Medium": {
+        "precision": 0.5752895752895753,
+        "recall": 0.5843137254901961,
+        "f1-score": 0.5797665369649806,
+        "support": 765.0
+      },
+      "High": {
+        "precision": 0.791023842917251,
+        "recall": 0.7601078167115903,
+        "f1-score": 0.7752577319587629,
+        "support": 742.0
+      }
+    }
+  },
+  "raw_independent_check": {
+    "rows": 15000,
+    "target_counts": {
+      "Low": 4950,
+      "Medium": 5100,
+      "High": 4950
+    },
+    "matches_pandas_profile": true,
+    "sha256": "58142972568c40817207d13f7c58970de7b6ed6d2e50cc34aaca9ac7799f9074"
+  },
+  "caveats": [
+    "The supplied labels are treated as ground truth for this assignment; no label-generation methodology or time period was provided.",
+    "Test metrics measure agreement with these supplied labels, not causal impact or validated real-world student outcomes.",
+    "Confidence is the model softmax score, not a calibrated probability of an individual student outcome."
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "features": [
+    "age",
+    "attendance_pct",
+    "study_hours_per_week",
+    "previous_score",
+    "assignment_completion_pct",
+    "internal_assessment_score",
+    "participation_score",
+    "sleep_hours_per_day",
+    "extracurricular_hours_per_week",
+    "failed_subjects"
+  ],
+  "labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "target": "performance_category",
+  "id_column_excluded": "student_id",
+  "seed": 42,
+  "dataset_sha256": "58142972568c40817207d13f7c58970de7b6ed6d2e50cc34aaca9ac7799f9074",
+  "feature_bounds": {
+    "age": {
+      "min": 17.0,
+      "max": 24.0,
+      "median": 20.0,
+      "mean": 20.47286666666667,
+      "dtype": "int64"
+    },
+    "attendance_pct": {
+      "min": 45.0,
+      "max": 100.0,
+      "median": 77.9,
+      "mean": 77.93707333333334,
+      "dtype": "float64"
+    },
+    "study_hours_per_week": {
+      "min": 2.0,
+      "max": 40.0,
+      "median": 15.1,
+      "mean": 15.171793333333333,
+      "dtype": "float64"
+    },
+    "previous_score": {
+      "min": 25.0,
+      "max": 100.0,
+      "median": 66.6,
+      "mean": 66.65412,
+      "dtype": "float64"
+    },
+    "assignment_completion_pct": {
+      "min": 20.0,
+      "max": 100.0,
+      "median": 75.9,
+      "mean": 75.34799333333332,
+      "dtype": "float64"
+    },
+    "internal_assessment_score": {
+      "min": 20.0,
+      "max": 100.0,
+      "median": 64.7,
+      "mean": 64.82598,
+      "dtype": "float64"
+    },
+    "participation_score": {
+      "min": 1.0,
+      "max": 10.0,
+      "median": 6.2,
+      "mean": 6.151026666666667,
+      "dtype": "float64"
+    },
+    "sleep_hours_per_day": {
+      "min": 4.0,
+      "max": 10.0,
+      "median": 6.8,
+      "mean": 6.793886666666667,
+      "dtype": "float64"
+    },
+    "extracurricular_hours_per_week": {
+      "min": 0.0,
+      "max": 18.0,
+      "median": 5.0,
+      "mean": 5.1199,
+      "dtype": "float64"
+    },
+    "failed_subjects": {
+      "min": 0.0,
+      "max": 5.0,
+      "median": 1.0,
+      "mean": 0.7981333333333334,
+      "dtype": "int64"
+    }
+  },
+  "model_architecture": [
+    "Dense(32, ReLU)",
+    "Dropout(0.1)",
+    "Dense(16, ReLU)",
+    "Dense(3, Softmax)"
+  ],
+  "selected_ann_config": {
+    "widths": [
+      32,
+      16
+    ],
+    "dropout": 0.1
+  },
+  "scaler": "StandardScaler fit only on training partition"
+}
