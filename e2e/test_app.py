@@ -1,12 +1,16 @@
 """Browser journey tests (Playwright + a running Streamlit server).
 
 Run:
-    pip install playwright && playwright install chromium
+    pip install playwright && playwright install chromium firefox
     streamlit run app.py --server.headless true &
     python -m pytest e2e -m browser -q
+    SPA_BROWSER=firefox python -m pytest e2e -m browser -q
 
-These tests are skipped when Playwright or its browsers are unavailable, so a
-missing browser is recorded as not-run rather than a pass.
+`SPA_BROWSER` selects the engine (chromium by default). Screenshots from a
+non-default engine go to docs/screenshots/<engine>/ so the committed set stays
+one consistent browser. These tests are skipped when Playwright or the selected
+browser is unavailable, so a missing browser is recorded as not-run rather than
+a pass.
 """
 from __future__ import annotations
 
@@ -18,7 +22,9 @@ import pytest
 playwright = pytest.importorskip("playwright.sync_api", reason="Playwright is not installed")
 
 BASE_URL = os.environ.get("SPA_UI_URL", "http://127.0.0.1:8501")
-SCREENSHOTS = Path(__file__).resolve().parents[1] / "docs" / "screenshots"
+ENGINE = os.environ.get("SPA_BROWSER", "chromium").strip().lower()
+SCREENSHOTS_ROOT = Path(__file__).resolve().parents[1] / "docs" / "screenshots"
+SCREENSHOTS = SCREENSHOTS_ROOT if ENGINE == "chromium" else SCREENSHOTS_ROOT / ENGINE
 
 pytestmark = pytest.mark.browser
 
@@ -28,7 +34,7 @@ def browser():
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as driver:
-        instance = driver.chromium.launch()
+        instance = getattr(driver, ENGINE).launch()
         yield instance
         instance.close()
 

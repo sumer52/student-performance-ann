@@ -204,9 +204,9 @@ ROWS: list[tuple[str, str, str, str, str, str, str]] = [
     ("64", "Visual polish, themes and purposeful motion", "passed",
      ".streamlit/config.toml;student_performance/ui.py;DESIGN.md", "streamlit run app.py",
      "DESIGN.md;docs/screenshots/01-overview.png", ""),
-    ("65", "Frontend browser tests and release evidence", "in_progress", "e2e/test_app.py",
-     "python -m pytest e2e -m browser -q", "docs/frontend_validation.md",
-     "Chromium journeys run locally; the second-browser run (Firefox/WebKit) is pending."),
+    ("65", "Frontend browser tests and release evidence", "passed",
+     "e2e/test_app.py;e2e/README.md", "SPA_BROWSER=firefox python -m pytest e2e -m browser -q",
+     "docs/frontend_validation.md;docs/screenshots/firefox/01-overview.png", ""),
 ]
 
 

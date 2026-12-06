@@ -63,4 +63,4 @@ id,title,status,implementation_paths,validation_command,evidence_path,blocker
 62,Shared backend contract and request state,passed,student_performance/service.py;app.py;student_performance/api.py,python -m pytest tests/test_pipeline_e2e.py -q,docs/screenshots/02-predict-result.png,
 63,Measured frontend performance,passed,scripts/measure_frontend.py;e2e/test_app.py,python scripts/measure_frontend.py --url http://127.0.0.1:8520,docs/frontend_performance.md,
 64,"Visual polish, themes and purposeful motion",passed,.streamlit/config.toml;student_performance/ui.py;DESIGN.md,streamlit run app.py,DESIGN.md;docs/screenshots/01-overview.png,
-65,Frontend browser tests and release evidence,in_progress,e2e/test_app.py,python -m pytest e2e -m browser -q,docs/frontend_validation.md,Chromium journeys run locally; the second-browser run (Firefox/WebKit) is pending.
+65,Frontend browser tests and release evidence,passed,e2e/test_app.py;e2e/README.md,SPA_BROWSER=firefox python -m pytest e2e -m browser -q,docs/frontend_validation.md;docs/screenshots/firefox/01-overview.png,
