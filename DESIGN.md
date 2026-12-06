@@ -125,9 +125,19 @@ Targets: 44px minimum touch height for primary actions; 200% zoom must not clip 
 Semantic page titles and heading levels; persistent input labels with units; keyboard-reachable
 controls in reading order; visible focus from the theme; text alternatives under every chart; error
 messages that name the field and keep the valid values; reduced motion respected (Streamlit's default
-transitions only). Contrast: Ink on Canvas 15.5:1, Muted on Canvas 7.4:1, white on Action 5.1:1. These
-ratios are calculated from the hex tokens; a full audit of the rendered app is listed as remaining work
-rather than claimed.
+transitions only).
+
+Contrast of the rendered tokens, calculated from the hex values: ink on canvas 17.4:1, muted on canvas
+5.2:1, white on brand 5.1:1, eyebrow text 6.6:1, inline code 8.6:1, class badges 4.6–8.8:1.
+
+**Audited, not assumed.** `e2e/test_accessibility.py` runs axe-core 4.10.2 with the WCAG 2.0/2.1/2.2
+A and AA tags over the overview, predict form, prediction result, explanation, insights and about
+screens; the run is green on Chromium and Firefox with zero violations, and the raw findings are kept
+in `docs/accessibility_audit.json` and `docs/accessibility_audit-firefox.json`. The audit found and
+fixed three real defects: caption text was dimmed to 60 % opacity by Streamlit's default (below the
+4.5:1 ratio for small text), the eyebrow pill used brand teal on its own tint (3.2:1), and the six
+evidence figures had no `alt` text. axe covers machine-checkable rules only; the manual keyboard and
+screen-reader pass is still outstanding and is recorded as such in `docs/frontend_validation.md`.
 
 ## Framework limitations recorded
 

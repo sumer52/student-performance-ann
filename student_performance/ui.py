@@ -91,7 +91,7 @@ p, li { color: #1F2A37; }
 .sp-eyebrow {
   display: inline-flex; align-items: center; gap: .45rem;
   font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--sp-brand); background: var(--sp-brand-soft);
+  color: #0B5F53; background: var(--sp-brand-soft);
   border: 1px solid rgba(14, 124, 107, .18); border-radius: 999px;
   padding: .28rem .7rem; margin-bottom: .85rem;
 }
@@ -172,6 +172,12 @@ p, li { color: #1F2A37; }
 .sp-badge-low { color: #B45309; background: #FDF3E7; border-color: #F3DFC6; }
 .sp-badge-medium { color: #0B6A5C; background: #E6F3F0; border-color: #CBE7E1; }
 .sp-badge-high { color: #3730A3; background: #EEF0FF; border-color: #D9DDFB; }
+
+/* Captions and inline code: Streamlit dims captions to 60% opacity, which
+   drops the text below the 4.5:1 AA ratio; keep them at full opacity. */
+[data-testid="stCaptionContainer"] { opacity: 1 !important; }
+[data-testid="stCaptionContainer"] p { color: var(--sp-muted) !important; }
+code, kbd, pre code { color: #0B4F46 !important; }
 
 /* Pills and tags -------------------------------------------------------- */
 [data-testid="stMultiSelect"] span[data-baseweb="tag"] {
@@ -422,6 +428,15 @@ def saved_run() -> dict:
         "explanation": load_json(f"{base}/explanation_summary.json", {}),
         "base": base,
     }
+
+
+def figure(path: Path | str, caption: str, alt: str | None = None) -> None:
+    """Show an evidence figure with the alternative text axe requires.
+
+    `st.image(caption=...)` does not set `alt`, so every figure is rendered with
+    an explicit description; the caption stays the visible label.
+    """
+    st.image(str(path), caption=caption, alt=alt or caption, width="stretch")
 
 
 def empty_state(message: str, hint: str = "") -> None:

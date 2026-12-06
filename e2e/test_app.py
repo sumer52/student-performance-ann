@@ -30,24 +30,6 @@ SCREENSHOTS = SCREENSHOTS_ROOT if ENGINE == "chromium" else SCREENSHOTS_ROOT / E
 pytestmark = pytest.mark.browser
 
 
-@pytest.fixture(scope="module")
-def browser():
-    from playwright.sync_api import sync_playwright
-
-    with sync_playwright() as driver:
-        instance = getattr(driver, ENGINE).launch()
-        yield instance
-        instance.close()
-
-
-@pytest.fixture()
-def page(browser):
-    context = browser.new_context(viewport={"width": 1280, "height": 900})
-    page = context.new_page()
-    yield page
-    context.close()
-
-
 def _open(page, path: str) -> None:
     """Open a screen, surviving Streamlit's cold-start 404 for deep links.
 

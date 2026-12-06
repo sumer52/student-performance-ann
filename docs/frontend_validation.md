@@ -101,7 +101,8 @@ running server, model bundle and test file; nothing in the application changed b
 | `test_batch_rejection_is_explained` | pass | pass |
 | `test_valid_batch_and_download` | pass | pass |
 | `test_phone_width_layout_has_no_horizontal_overflow` | pass | pass |
-| Whole run | 6 passed in 54.11s | 6 passed in 171.61s |
+| Accessibility audits (`test_accessibility.py`, below) | 5 pass | 5 pass |
+| Whole run | 11 passed in 73.61s | 11 passed in 195.58s |
 
 What the Firefox run establishes: the same labels, headings and download names resolve, the
 rejection message and result tables render, the batch CSV download still produces a `.csv` file, and
@@ -114,6 +115,53 @@ per engine, not a benchmark. Screenshots were inspected side by side: content, n
 match, with only font rasterisation differing (Firefox captures are ~10–20 KB larger). No visual
 regression was found, and none is claimed to have been ruled out beyond these eight screens.
 
+## Automated accessibility audit (axe-core)
+
+axe-core 4.10.2 is vendored at `e2e/vendor/axe.min.js` (MPL-2.0, licence file beside it) and injected
+into each page by `e2e/test_accessibility.py`, which audits the WCAG 2.0, 2.1 and 2.2 A/AA rule tags
+(`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a`, `wcag22aa`).
+
+```bash
+python -m pytest e2e/test_accessibility.py -m browser -q
+SPA_BROWSER=firefox python -m pytest e2e/test_accessibility.py -m browser -q
+```
+
+| Audited state | Rules applied | Chromium 140 | Firefox 141 |
+| --- | --- | --- | --- |
+| Overview | WCAG 2.0–2.2 A/AA | 0 violations | 0 violations |
+| Predict form | WCAG 2.0–2.2 A/AA | 0 violations | 0 violations |
+| Prediction result | WCAG 2.0–2.2 A/AA | 0 violations | 0 violations |
+| Explanation panel | WCAG 2.0–2.2 A/AA | 0 violations | 0 violations |
+| Model insights | WCAG 2.0–2.2 A/AA | 0 violations | 0 violations |
+| About / Data | WCAG 2.0–2.2 A/AA | 0 violations | 0 violations |
+
+Raw output: `docs/accessibility_audit.json` (Chromium) and `docs/accessibility_audit-firefox.json`,
+with axe version, rule tags, timestamp and, for any finding, its impact, target selector and failure
+summary. The test fails on `serious` or `critical` impact and records lower impacts so they cannot pass
+unnoticed.
+
+### Findings and fixes
+
+The first run against the redesigned interface failed with **5 violations across 4 screens**:
+
+| Rule | Impact | Node | Cause | Fix |
+| --- | --- | --- | --- | --- |
+| `color-contrast` | serious | `.sp-eyebrow` (4 screens) | brand teal `#0E7C6B` on its own tint `#E6F3F0` = 3.2:1 | text darkened to `#0B5F53` (6.6:1) |
+| `color-contrast` | serious | `code` inside captions (overview, insights) | Streamlit dims caption containers to `opacity: .6`, blending `#0B4F46` down to `#69938e` = 3.2:1 | captions forced to full opacity with the muted token colour, inline code set to `#0B4F46` on `#F1F5F9` (8.6:1) |
+| `image-alt` | critical | six evidence figures on Model insights | `st.image(caption=...)` does not set `alt` | new `ui.figure()` renders each figure with an explicit `alt` description |
+
+The re-run is green on both engines. The fixes are visual/structural only: the journey suite still
+passes unchanged on both browsers, and the committed screenshots were regenerated afterwards.
+
+### What the audit does not cover
+
+* axe checks machine-detectable rules; it cannot judge whether a label is meaningful, whether reading
+  order makes sense aloud, or whether a keyboard user can complete the form. A keyboard-only and
+  screen-reader walkthrough is still outstanding.
+* The scrollable dataframes draw rows into a canvas, so their cell text is not directly auditable; the
+  accessible table text lives in the captions, which are audited.
+* `best-practice` rules (not a WCAG success criterion) were not enabled; the audit is scoped to WCAG A/AA.
+
 ## Measured timings
 
 See `docs/frontend_performance.md` for the measured cold/warm page loads and the
@@ -122,10 +170,10 @@ click-to-result time, including the caveats that apply to local single-user meas
 ## Not run
 
 * **Third engine.** WebKit (Safari) was not installed or run, so behaviour there is unverified.
-* **Automated accessibility audit.** No axe (or equivalent) scan and no screen-reader session was
-  performed. What exists instead: semantic headings on every screen, labelled inputs (Streamlit
-  `label` + help text), text alternatives for charts, contrast tokens defined in `DESIGN.md`, and
-  a phone-width overflow check. That is design-level evidence, not a conformance test.
-* **Keyboard-only walkthrough** beyond what the tests do (they click and type, they do not tab
-  through every control).
+* **Screen-reader session.** No assistive-technology walkthrough has been performed; the axe audit
+  (above) is the automated evidence and does not substitute for one.
+* **Keyboard-only walkthrough** beyond what the tests do (they click and type, they do not tab through
+  every control).
+* **WCAG conformance claim.** Passing axe at A/AA is not a certification; only the audited rules on the
+  audited states were tested.
 * **Load or concurrency testing.** The UI is a single-user demonstration.

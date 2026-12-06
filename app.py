@@ -318,7 +318,9 @@ def page_insights() -> None:
                    "Frozen evaluation is reported separately below and was not used to choose the model.")
         image = ui.repo_path(f"{run['base']}/figures/model_comparison.png")
         if image.exists():
-            st.image(str(image), caption="Development CV macro F1 with fold standard deviation")
+            ui.figure(image, "Development CV macro F1 with fold standard deviation",
+                      alt="Bar chart of development cross-validation macro F1 per model family, with fold "
+                          "standard deviation error bars")
             st.caption("Text alternative: " + "; ".join(
                 f"{row['label']} {row['cv_macro_f1_mean']:.3f}" for row in rows) + ".")
     else:
@@ -339,7 +341,9 @@ def page_insights() -> None:
         st.dataframe(per_class, hide_index=True, width="stretch")
         confusion = ui.repo_path(f"{run['base']}/figures/evaluation_confusion.png")
         if confusion.exists():
-            st.image(str(confusion), caption="Confusion matrix — frozen evaluation partition")
+            ui.figure(confusion, "Confusion matrix — frozen evaluation partition",
+                      alt="3x3 confusion matrix of true versus predicted class on the frozen evaluation "
+                          "partition, counts given in the text alternative below")
             raw = np.array(evaluation["confusion"]["raw"])
             st.caption("Text alternative: " + "; ".join(
                 f"true {LABELS[i]} → {LABELS[j]}: {raw[i, j]}" for i in range(3) for j in range(3)) + ".")
@@ -351,7 +355,9 @@ def page_insights() -> None:
                         f"{calibration.get('after_log_loss', float('nan')):.3f} · ECE "
                         f"{calibration.get('before_ece', float('nan')):.3f} → "
                         f"{calibration.get('after_ece', float('nan')):.3f}")
-            st.image(str(reliability), caption="Reliability plot (before vs after calibration)")
+            ui.figure(reliability, "Reliability plot (before vs after calibration)",
+                      alt="Reliability plot comparing predicted probability with observed frequency before "
+                          "and after temperature calibration")
         interval = evaluation.get("bootstrap_macro_f1", {})
         st.caption(f"95% bootstrap interval for macro F1: {interval.get('lower', 0):.3f}–"
                    f"{interval.get('upper', 0):.3f} (resampling unit: {interval.get('unit', 'student row')}).")
@@ -367,16 +373,22 @@ def page_insights() -> None:
                      hide_index=True, width="stretch")
         balance = ui.repo_path(f"{run['base']}/figures/class_balance.png")
         if balance.exists():
-            st.image(str(balance), caption="Class balance in the approved dataset")
+            ui.figure(balance, "Class balance in the approved dataset",
+                      alt="Bar chart of class frequencies in the approved dataset, counts given in the "
+                          "table above")
     else:
         ui.empty_state("No data-quality evidence in this run.")
     importance = ui.repo_path(f"{run['base']}/figures/permutation_importance.png")
     if importance.exists():
-        st.image(str(importance), caption="Permutation importance (macro F1, development fold 0, repetitions "
-                                          "from the run config)")
+        ui.figure(importance, "Permutation importance (macro F1, development fold 0, repetitions "
+                              "from the run config)",
+                  alt="Bar chart of permutation importance per feature measured by macro F1 drop"
+                      " on development fold 0")
     shap_image = ui.repo_path(f"{run['base']}/figures/shap_global.png")
     if shap_image.exists():
-        st.image(str(shap_image), caption="Mean |SHAP| per feature per class, in probability units")
+        ui.figure(shap_image, "Mean |SHAP| per feature per class, in probability units",
+                  alt="Grouped bar chart of mean absolute SHAP value per feature for each class, in "
+                      "probability units")
     if run.get("ablation"):
         st.markdown("#### Feature engineering ablation")
         st.json(run["ablation"].get("results", {}), expanded=False)

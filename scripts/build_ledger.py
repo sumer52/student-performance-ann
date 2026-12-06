@@ -177,11 +177,15 @@ ROWS: list[tuple[str, str, str, str, str, str, str]] = [
      "app.py", "python -m pytest e2e -m browser -q", "docs/screenshots/01-overview.png", ""),
     ("53", "Responsive layouts", "passed", "app.py;student_performance/ui.py",
      "python -m pytest e2e -m browser -q", "docs/screenshots/06-predict-phone-360.png", ""),
-    ("54", "Accessible interaction and content", "in_progress",
-     "app.py;student_performance/ui.py;DESIGN.md", "manual keyboard pass",
-     "DESIGN.md",
-     "Semantic headings, labels, text alternatives, contrast tokens and focus styles are implemented; "
-     "an automated axe audit and screen-reader spot check were not run."),
+    ("54", "Accessible interaction and content", "passed",
+     "app.py;student_performance/ui.py;DESIGN.md;e2e/test_accessibility.py",
+     "python -m pytest e2e/test_accessibility.py -m browser -q",
+     "docs/accessibility_audit.json",
+     "axe-core 4.10.2 audited the overview, predict form, prediction result, explanation, insights and "
+     "about screens against the WCAG 2.0-2.2 A/AA tags on Chromium and Firefox: zero violations, raw "
+     "output in the evidence file. The audit fixed an eyebrow at 3.2:1, caption inline code dimmed to "
+     "3.2:1 by Streamlit's 60% caption opacity, and six evidence images without alt text. A manual "
+     "keyboard and screen-reader walkthrough is still outstanding."),
     ("55", "Guided prediction form", "passed", "app.py;student_performance/ui.py",
      "python -m pytest e2e -m browser -q", "docs/screenshots/02-predict-result.png", ""),
     ("56", "Prediction result presentation", "passed", "student_performance/ui.py",

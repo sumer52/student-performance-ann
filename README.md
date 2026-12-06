@@ -23,7 +23,7 @@ and a five-screen Streamlit application behind one shared FastAPI contract.
 | Model selection | Mean development-fold macro F1 with a predeclared tie rule; evaluation rows never consulted |
 | Families | Dummy, Logistic Regression, Random Forest, XGBoost, LightGBM, SVM, Gradient Boosting, ANN |
 | Serving | One verified bundle → FastAPI, Streamlit, batch CSV, downloadable CSV/JSON reports |
-| Tests | 84 unit/integration/API/leakage tests (all passing) plus 6 Playwright browser journeys |
+| Tests | 84 unit/integration/API/leakage tests (all passing) plus 6 Playwright browser journeys and 5 axe-core accessibility audits |
 
 <!-- BENCHMARK_RESULTS -->
 
@@ -111,7 +111,7 @@ open http://127.0.0.1:8501
 | `python -m student_performance.cli monitor --window <csv>` | PSI/KS drift report plus HTML |
 | `python -m student_performance.cli verify` | Bundle checksums + the 65-row upgrade ledger |
 | `python -m student_performance.cli rollback --version <dir>` | Activate an earlier verified bundle |
-| `python -m pytest -q` / `python -m pytest e2e -m browser -q` | Test suite / browser journeys |
+| `python -m pytest -q` / `python -m pytest e2e -m browser -q` | Test suite / browser journeys and accessibility audits |
 
 ## Data and target provenance
 
