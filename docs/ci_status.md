@@ -8,14 +8,17 @@ the first one failed and its failure is kept below because it found a real bug.
 | Field | Value |
 | --- | --- |
 | Workflow | `Tests` (`.github/workflows/tests.yml`) |
-| Run id | `47708843962` |
+| Run id | `47712174466` |
 | Event | `pull_request` (PR #1) |
 | Branch | `feature/student-performance-mlops` |
-| Commit | `571095f` — the frontend design-system restyle, `v2.0.0-full-release` bundle unchanged |
-| Started / finished | 2026-12-06 22:14:16Z → 22:17:49Z (3 min 33 s) |
+| Commit | `25958bc` — axe-core accessibility audit, its fixes and ledger row 54 |
+| Started / finished | 2026-12-06 22:46:58Z → 22:50:29Z (3 min 31 s) |
 | Conclusion | **success** |
 
-## Previous run — success (`47697584623`)
+## Earlier runs — success
+
+`47708843962` (frontend design-system restyle, `571095f`) and
+`47697584623` — details below for the second.
 
 | Field | Value |
 | --- | --- |
