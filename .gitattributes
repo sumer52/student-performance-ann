@@ -1,0 +1,2 @@
+# DVC blobs are content-addressed: never rewrite their line endings
+.dvc-remote/** -text

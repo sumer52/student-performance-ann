@@ -1,0 +1,30 @@
+stages:
+  validate:
+    desc: Dataset contract, quality audits, frozen split manifest and leakage review.
+    cmd: python -m student_performance.cli validate --config configs/full.yaml
+    deps:
+      - data/student_data.csv
+      - configs/full.yaml
+      - student_performance
+    outs:
+      - reports/validation
+      - reports/splits
+
+  benchmark:
+    desc: Full experiment (tuning, CV, calibration, evaluation, release bundle).
+    cmd: python -m student_performance.cli benchmark --config configs/full.yaml
+    deps:
+      - data/student_data.csv
+      - configs/full.yaml
+      - student_performance
+      - reports/splits/split_manifest.json
+    params:
+      - configs/full.yaml:
+          - seed
+          - cv.folds
+          - tuning.trials
+    outs:
+      - reports/runs
+    metrics:
+      - reports/current_run.json:
+          cache: false
