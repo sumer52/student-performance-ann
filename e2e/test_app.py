@@ -20,6 +20,7 @@ from pathlib import Path
 import pytest
 
 playwright = pytest.importorskip("playwright.sync_api", reason="Playwright is not installed")
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError  # noqa: E402
 
 BASE_URL = os.environ.get("SPA_UI_URL", "http://127.0.0.1:8501")
 ENGINE = os.environ.get("SPA_BROWSER", "chromium").strip().lower()
@@ -48,8 +49,23 @@ def page(browser):
 
 
 def _open(page, path: str) -> None:
-    page.goto(f"{BASE_URL}/{path}", wait_until="networkidle")
-    page.wait_for_selector("h1", timeout=30000)
+    """Open a screen, surviving Streamlit's cold-start 404 for deep links.
+
+    A freshly started server has not registered the st.navigation pages until the
+    first script run, so the very first deep link opens a 'Page not found' dialog
+    and falls back to '/'. Close it and load the path again.
+    """
+    url = f"{BASE_URL}/{path}"
+    page.goto(url, wait_until="networkidle")
+    try:
+        page.wait_for_selector("h1", timeout=8000)
+    except PlaywrightTimeoutError:
+        page.goto(url, wait_until="networkidle")
+        page.wait_for_selector("h1", timeout=30000)
+    # A cold server may still show the fallback dialog on top of the page.
+    if page.get_by_role("dialog", name="Page not found").count():
+        page.get_by_role("button", name="Close").first.click()
+        page.wait_for_timeout(300)
 
 
 def _shot(page, name: str) -> Path:
@@ -66,6 +82,10 @@ def test_navigation_reaches_every_screen(page):
         _open(page, path)
         assert heading.lower() in page.inner_text("body").lower()
         if path == "overview":
+            # Cards stream in after the headings; capture once the values are painted.
+            page.get_by_text("Logistic Regression").first.wait_for(timeout=60000)
+            page.locator('[data-testid="stMetricValue"]').first.wait_for(state="visible", timeout=30000)
+            page.wait_for_timeout(800)
             _shot(page, "01-overview")
     _shot(page, "05-about")
 
@@ -73,6 +93,11 @@ def test_navigation_reaches_every_screen(page):
 def test_insights_screen_renders_evidence(page):
     _open(page, "insights")
     page.wait_for_selector("text=logistic_regression", timeout=60000)
+    # Dataframes paint into a canvas after the headings; wait for the grid itself and
+    # scroll it into view so the capture shows the table rather than an empty frame.
+    page.locator('[data-testid="stDataFrame"]').first.wait_for(state="visible", timeout=60000)
+    page.get_by_role("heading", name="Model comparison").first.scroll_into_view_if_needed()
+    page.wait_for_timeout(1500)
     _shot(page, "04-insights")
 
 
@@ -129,6 +154,13 @@ def test_valid_batch_and_download(page, tmp_path):
 def test_phone_width_layout_has_no_horizontal_overflow(page):
     page.set_viewport_size({"width": 360, "height": 780})
     _open(page, "predict")
+    # Phones open the sidebar as an overlay: collapse it to measure the page itself.
+    collapse = page.locator('[data-testid="stSidebarCollapseButton"] button')
+    if collapse.count() and collapse.first.is_visible():
+        collapse.first.click()
+        page.wait_for_timeout(600)
     overflow = page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
     assert overflow is False
+    page.evaluate("window.scrollTo(0, 0)")
+    page.wait_for_timeout(300)
     _shot(page, "06-predict-phone-360")

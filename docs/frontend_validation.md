@@ -23,9 +23,9 @@ SPA_UI_URL=http://127.0.0.1:8520 python -m pytest e2e -m browser -q             
 SPA_BROWSER=firefox SPA_UI_URL=http://127.0.0.1:8520 python -m pytest e2e -m browser -q
 ```
 
-Results: `6 passed in 54.11s` (Chromium) and `6 passed in 171.61s` (Firefox). The engine is
-selected with `SPA_BROWSER`; screenshots from a non-default engine are written to
-`docs/screenshots/<engine>/`, so the committed set stays one consistent browser.
+Results after the visual redesign: `6 passed in 52.76s` (Chromium) and `6 passed in 127.64s`
+(Firefox). The engine is selected with `SPA_BROWSER`; screenshots from a non-default engine are written
+to `docs/screenshots/<engine>/`, so the committed set stays one consistent browser.
 
 | Test | What it proves |
 | --- | --- |
@@ -51,6 +51,31 @@ journeys were then re-run on Firefox and wrote their captures to `docs/screensho
 | `05-batch-results.png` | Batch results table, report scope and download buttons |
 | `05-about.png` | About / Data screen with provenance and responsible-use limits |
 | `06-predict-phone-360.png` | Predict page at 360 px width |
+
+## Visual redesign pass (2026-12-07)
+
+The interface was restyled without changing any route, widget label or result: theme tokens in
+`.streamlit/config.toml`, a shared token stylesheet plus components in `student_performance/ui.py`
+(hero, section headings, chips, class badge, probability meters, factor bars, sidebar brand block) and
+Material Symbols icons everywhere an emoji used to be. `DESIGN.md` documents the tokens and components.
+
+Both engines were re-run against the redesigned app on port 8523 with the results above, and every
+screenshot in `docs/screenshots/` and `docs/screenshots/firefox/` was regenerated from those runs. Unit
+suite: `84 passed`.
+
+Three defects surfaced while re-running the journeys and were fixed in the same pass:
+
+* **The model comparison table never rendered.** The sort control mapped its value to a column name
+  that only existed for the default metric (`macro_f1` vs `CV macro F1`), so any sort raised a
+  `KeyError` and the table stayed empty. `app.py` now maps all three sort options to their display
+  columns.
+* **Icons leaked into heading text.** Heading icons were written into the markdown (`### :material/
+  leaderboard: Model comparison`), so the glyph name became part of the accessible heading text.
+  Sections now use `st.header(..., icon=..., divider=True)`, which keeps the glyph `aria-hidden`.
+* **Screenshots captured before the page settled.** The overview and insights captures could show empty
+  metric cards or an unpainted dataframe, and the 360 px capture showed the sidebar overlay instead of
+  the page. The tests now wait for the metric values / grid to paint, and collapse the phone sidebar
+  before measuring horizontal overflow.
 
 ## Defects found and fixed during this validation
 

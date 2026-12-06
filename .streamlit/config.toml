@@ -1,11 +1,20 @@
 [theme]
 base = "light"
-primaryColor = "#0F766E"
-backgroundColor = "#F8FAFC"
+primaryColor = "#0E7C6B"
+backgroundColor = "#F6F8FA"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0F172A"
-font = "sans serif"
-baseRadius = "0.5rem"
+textColor = "#0B1520"
+font = "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"
+headingFont = "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"
+headingFontSizes = ["2.25rem", "1.6rem", "1.2rem"]
+headingFontWeights = [700, 700, 600]
+baseRadius = "0.85rem"
+borderColor = "#E3E8EF"
+dataframeBorderColor = "#E3E8EF"
+showWidgetBorder = true
+linkColor = "#0E7C6B"
+codeBackgroundColor = "#F1F5F9"
+chartCategoricalColors = ["#0E7C6B", "#4338CA", "#B45309", "#0891B2", "#7C3AED", "#DB2777"]
 
 [server]
 headless = true

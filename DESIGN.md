@@ -28,38 +28,75 @@ session state survives navigation because it lives in `st.session_state`.
 
 ## Typography and spacing
 
-* One sans-serif family (Streamlit default UI stack), 16px body baseline, four heading levels.
-* Type scale: 28 / 22 / 18 / 16 / 13 px. Sentence case headings.
-* Spacing scale: 4, 8, 12, 16, 24, 32 px. Content is bounded by `layout="wide"` with two-column
-  forms; long tables scroll inside their own container.
-* Numbers use tabular alignment in dataframes; percentages show one decimal place.
+* One family throughout: `Inter` with `Segoe UI` / `system-ui` fallbacks, set in `.streamlit/config.toml`
+  (`font`, `headingFont`). Body baseline 16 px.
+* Heading scale from the theme: `h1` 2.25 rem / 700, `h2` 1.6 rem / 700, `h3` 1.2 rem / 600
+  (`headingFontSizes`, `headingFontWeights`). Sentence case headings; only the page hero is large.
+* Controls inherit a 0.85 rem corner radius (`baseRadius`); cards and meters round further (12–16 px).
+* Spacing scale: 4, 8, 12, 16, 24, 32 px. Content is bounded by `layout="wide"` with two-column forms;
+  long tables scroll inside their own container.
+* Numbers use tabular figures (`font-variant-numeric: tabular-nums`) in metrics and meters; percentages
+  show one decimal place.
 
 ## Colour tokens
 
+Declared once in `.streamlit/config.toml` (theme) and once as CSS variables in `student_performance/ui.py`
+so widgets and custom HTML agree:
+
 | Token | Value | Use |
 | --- | --- | --- |
-| Ink | `#0F172A` | Primary text |
-| Muted | `#475569` | Secondary text, captions |
-| Border | `#E2E8F0` | Dividers, table rules |
-| Surface | `#FFFFFF` | Cards, dataframe background |
-| Canvas | `#F8FAFC` | Page background |
-| Action | `#0F766E` (teal) | Primary buttons, focus, sequence charts |
-| Low | `#B45309` (amber) | Class Low |
-| Medium | `#0F766E` (teal) | Class Medium |
-| High | `#4338CA` (indigo) | Class High |
+| Ink (`--sp-ink`) | `#0B1520` | Primary text, headings |
+| Muted (`--sp-muted`) | `#5A6B7C` | Secondary text, captions |
+| Border (`--sp-line`) | `#E3E8EF` | Dividers, table rules, card outlines |
+| Surface (`--sp-surface`) | `#FFFFFF` | Cards, dataframes, sidebar |
+| Canvas | `#F7F9FB` over two soft radial washes | Page background |
+| Brand (`--sp-brand`) | `#0E7C6B` (teal) | Primary buttons, icons, active nav, links |
+| Brand soft (`--sp-brand-soft`) | `#E6F3F0` | Chips, selected nav, tag fill |
+| Low | `#B45309` (amber) | Class Low, meter fill, badge |
+| Medium | `#0E7C6B` (teal) | Class Medium, meter fill, badge |
+| High | `#4338CA` (indigo) | Class High, meter fill, badge |
 | Alert | `#B91C1C` | Errors, drift alerts |
 
 Class colour is always paired with the class label, in text, legend and table. Colour is never the only
-encoding.
+encoding. The class hues match the figures produced by `student_performance/reporting.py`, so a chart in
+the interface and the same chart in a report agree.
+
+## Iconography
+
+* One icon set: **Material Symbols**, rendered through Streamlit's own `icon=` parameters
+  (`st.Page`, `st.button`, `st.header`, `st.subheader`, `st.link_button`) with `:material/name:` shorthand.
+  No emoji and no image icons in the application chrome.
+* Chosen glyphs: `space_dashboard` Overview, `bolt` Predict, `table_view` Batch, `model_training`
+  Insights, `info` About; `badge` / `event_available` / `history_edu` / `school` / `bedtime` for the five
+  form groups; `bar_chart`, `verified`, `dataset`, `science`, `insights`, `leaderboard` for section
+  headings; `download`, `upload_file`, `check_circle`, `error` on actions and alerts.
+* Icons are decorative: every one sits next to its text label, Streamlit marks the glyph
+  `aria-hidden`, and the icon name never becomes the accessible name of a control.
 
 ## Components
 
-* **Form section**: heading, one-line caption explaining availability, two-column inputs with unit in
-  the label and a help tooltip for the definition.
-* **Result summary**: predicted label as heading, then confidence, entropy and status metrics, then the
-  probability table (text alternative) and a labelled bar chart.
-* **Notice**: Streamlit `st.info` / `st.warning` / `st.error` with a next action in the text. Errors keep
-  valid inputs and never show a traceback.
+All of these live in `student_performance/ui.py`; a page calls the helper rather than writing HTML.
+
+* **Hero** (`ui.hero`): optional eyebrow badge, `<h1>`, one-sentence subtitle, then status chips
+  (`Status`, `Model`, `Calibration`, `Schema`) read from the verified manifest. Used once per screen.
+* **Section heading** (`ui.section`): `st.header(..., icon=..., divider=True)` plus an optional caption,
+  so sections are real headings in the accessibility tree and are separated by a hairline rule.
+* **Metric card**: `st.metric` inside a bordered container, value font locked to 1.5 rem with ellipsis so a
+  long label such as `Logistic Regression` never breaks the grid.
+* **Probability meters** (`ui.probability_meters`): label, track, class-coloured fill and the percentage on
+  the right, as one `role="img"` block with an explicit text alternative below it. Replaces a chart for
+  three classes — lighter to render and readable at any width.
+* **Factor bars** (`ui.factor_bars`): a zero-centred axis per factor, teal for support and amber for
+  opposition, signed value on the right, with the caveat that these are associations, not causes.
+* **Class badge** (`ui.class_badge`): the predicted class as a coloured pill next to its name.
+* **Sidebar brand block** (`ui.brand_block`): product mark, name, one-line description and the served
+  model chip, so provenance is visible on every screen.
+* **Form section**: heading + icon, one-line caption explaining availability, two-column inputs with the
+  unit in the label and a help tooltip for the definition.
+* **Result summary**: predicted label as heading plus badge, then confidence, entropy and status metrics,
+  then the probability meters with their text alternative.
+* **Notice**: Streamlit `st.info` / `st.warning` / `st.error` carrying a material icon and a next action in
+  the text. Errors keep valid inputs and never show a traceback.
 * **Data table**: `st.dataframe`, hidden index, no colour-only meaning, caption naming partition and
   sample size.
 * **Empty state**: describes what is missing and the exact command that produces it.
@@ -78,6 +115,8 @@ service error (retry action, no duplicate submission).
 
 Streamlit stacks columns below ~640px, so the form, result and explanation fall into reading order on
 phones. Tables scroll horizontally inside their container rather than forcing page-level overflow.
+At 360 px the sidebar becomes an overlay; the phone journey collapses it before measuring
+`documentElement.scrollWidth`, so the check measures the page and not the nav drawer.
 Charts use container width instead of fixed pixel sizes. The sidebar collapses on narrow viewports.
 Targets: 44px minimum touch height for primary actions; 200% zoom must not clip primary actions.
 
