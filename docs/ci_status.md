@@ -1,6 +1,6 @@
 # CI status
 
-Observed from this machine with `gh run view`. Two runs have been started on the feature branch;
+Observed from this machine with `gh run view`. Several runs have been started on the feature branch;
 the first one failed and its failure is kept below because it found a real bug.
 
 ## Latest run — success
@@ -8,9 +8,17 @@ the first one failed and its failure is kept below because it found a real bug.
 | Field | Value |
 | --- | --- |
 | Workflow | `Tests` (`.github/workflows/tests.yml`) |
-| Run id | `47697584623` |
+| Run id | `47708843962` |
 | Event | `pull_request` (PR #1) |
 | Branch | `feature/student-performance-mlops` |
+| Commit | `571095f` — the frontend design-system restyle, `v2.0.0-full-release` bundle unchanged |
+| Started / finished | 2026-12-06 22:14:16Z → 22:17:49Z (3 min 33 s) |
+| Conclusion | **success** |
+
+## Previous run — success (`47697584623`)
+
+| Field | Value |
+| --- | --- |
 | Commit | the bundle-newline fix (`079fac5`) and everything before it |
 | Started / finished | 2026-12-06 20:25:48Z → 20:31:54Z (6 min 6 s) |
 | Conclusion | **success** |
