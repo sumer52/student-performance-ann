@@ -139,17 +139,16 @@ ROWS: list[tuple[str, str, str, str, str, str, str]] = [
      "student_performance/bundle.py;models/active.json",
      "python -m student_performance.cli verify",
      "models/v2.0.0-full-release/manifest.json;tests/test_bundle.py", ""),
-    ("43", "Docker containerisation", "blocked",
+    ("43", "Docker containerisation", "in_progress",
      "Dockerfile.api;Dockerfile.ui;docker-compose.yml;.dockerignore",
-     "docker compose build && docker compose up -d", "docker-compose.yml",
-     "Docker CLI 29.1.2 is installed but the Docker Desktop engine is not running "
-     "(HTTP 500 on /_ping), so no image was built or started. Start Docker Desktop and run "
-     "`docker compose build && docker compose up -d`, then `curl http://127.0.0.1:8000/ready`."),
-    ("44", "GitHub Actions testing", "in_progress",
-     ".github/workflows/tests.yml;.github/workflows/benchmark.yml", "git push origin feature/student-performance-mlops",
-     ".github/workflows/tests.yml",
-     "Workflows are committed and the exact commands they run pass locally (84 unit tests, 6 browser "
-     "journeys). The workflow run itself has not been observed on GitHub from this machine."),
+     "docker compose build && docker compose up -d", "docs/ci_status.md;docker-compose.yml",
+     "The API image builds on the CI runner (run 47697584623, job 'Container build (API)'). "
+     "Starting the stack was not possible here: the Docker Desktop engine is not running "
+     "(HTTP 500 on /_ping). Start Docker Desktop, run `docker compose build && docker compose up -d`, "
+     "then `curl http://127.0.0.1:8000/ready`."),
+    ("44", "GitHub Actions testing", "passed",
+     ".github/workflows/tests.yml;.github/workflows/benchmark.yml", "gh run view 47697584623",
+     "docs/ci_status.md;.github/workflows/tests.yml", ""),
     ("45", "Data and prediction drift monitoring", "passed",
      "student_performance/monitoring.py",
      "python -m student_performance.cli monitor --window data/student_data.csv",
