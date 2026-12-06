@@ -1,15 +1,33 @@
 # Student Performance ANN → Explainable Prediction System
 
-[![Tests](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml)
+[![Tests](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml/badge.svg?branch=feature%2Fstudent-performance-mlops)](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml)
+[![Accessibility](https://img.shields.io/badge/axe--core-WCAG%202.2%20AA%20%C2%B7%200%20violations-0E7C6B)](docs/accessibility_audit.json)
 
 An explainable, reproducible three-class student-performance classifier built from a 15,000-row
 tabular dataset: eight model families compared on identical folds, isolated calibration, a frozen
-evaluation partition, SHAP explanations, a checksum-verified release bundle, a batch/report workflow
-and a five-screen Streamlit application behind one shared FastAPI contract.
+evaluation partition, SHAP explanations, a checksum-verified release bundle, a batch/report workflow,
+and a five-screen Streamlit application behind one shared FastAPI contract — with an axe-core
+accessibility audit and a keyboard-only journey rather than an accessibility claim.
 
 > **Educational prototype.** Predictions describe model output, not a student's worth, and must not be
 > used for admissions, streaming, discipline, scholarships or any other consequential decision.
 > The dataset's label-generation process is **undocumented** and may be synthetic or rule-based.
+
+---
+
+## Contents
+
+| Section | What is there |
+| --- | --- |
+| [At a glance](#at-a-glance) | Task, data, protocol and current test/audit status on one screen |
+| [Architecture](#architecture) | Package flow from config to bundle to API/UI/batch |
+| [Quick start](#quick-start) · [Command contract](#command-contract) | Install, run, and every CLI command |
+| [Data and target provenance](#data-and-target-provenance) · [Evaluation design](#evaluation-design) | What the data is, and how it is measured |
+| [Results](#results) | Model comparison, frozen evaluation, calibration, ablations, drift |
+| [API](#api) · [Application](#application) · [Accessibility](#accessibility) | How the model is served and what the interface does |
+| [Operations](#operations) | Bundles, rollback, drift, tracking, runbook |
+| [Tests and CI](#tests-and-ci) · [Repository map](#repository-map) | How to verify it, and where everything lives |
+| [Limitations](#limitations) · [Documentation](#documentation) | What it cannot do, and the full document set |
 
 ---
 
@@ -23,7 +41,9 @@ and a five-screen Streamlit application behind one shared FastAPI contract.
 | Model selection | Mean development-fold macro F1 with a predeclared tie rule; evaluation rows never consulted |
 | Families | Dummy, Logistic Regression, Random Forest, XGBoost, LightGBM, SVM, Gradient Boosting, ANN |
 | Serving | One verified bundle → FastAPI, Streamlit, batch CSV, downloadable CSV/JSON reports |
+| Interface | Five Streamlit screens built from one design system (`student_performance/ui.py`): Material Symbols icons, hero/status chips, probability and factor meters, explicit focus rings |
 | Tests | 84 unit/integration/API/leakage tests (all passing) plus 7 Playwright browser journeys (including a keyboard-only pass) and 5 axe-core accessibility audits |
+| Accessibility | axe-core 4.10.2 over WCAG 2.0–2.2 A/AA: **0 violations** on all six audited states in Chromium and Firefox; Tab/Enter-only journey, live-region result announcement |
 
 <!-- BENCHMARK_RESULTS -->
 
@@ -277,7 +297,10 @@ range are accepted and flagged; only domain-impossible values are rejected.
 ## Application
 
 Five screens share one model: **Overview** (default), **Predict**, **Batch predictions**,
-**Model insights**, **About / Data**. Design tokens, navigation and accessibility targets are in
+**Model insights**, **About / Data**. Every screen is built from the helpers in
+`student_performance/ui.py` — one token stylesheet, hero with status chips, Material Symbols icons,
+probability and factor meters, class badges — so a change to the design system restyles the whole app
+instead of one page. Tokens, components and the accessibility targets are documented in
 [`DESIGN.md`](DESIGN.md); screenshots are in `docs/screenshots/`.
 
 ![Overview](docs/screenshots/01-overview.png)
@@ -290,9 +313,44 @@ Five screens share one model: **Overview** (default), **Predict**, **Batch predi
 | --- | --- |
 | ![Rejected upload](docs/screenshots/04-batch-rejected.png) | ![Batch results](docs/screenshots/05-batch-results.png) |
 
-All screenshots were captured by the Playwright journeys in `e2e/test_app.py` on Chromium
-(1280×900, with `06-predict-phone-360.png` at 360 px). Validation notes, including what was not
-tested, are in [`docs/frontend_validation.md`](docs/frontend_validation.md).
+| Model insights | Phone layout (360 px) |
+| --- | --- |
+| ![Model insights](docs/screenshots/04-insights.png) | ![Predict at 360 px](docs/screenshots/06-predict-phone-360.png) |
+
+![Keyboard focus ring on the primary action](docs/screenshots/07-keyboard-focus.png)
+
+*The last capture is the predict form after a keyboard-only pass: every field edited with the arrow
+keys, Generate prediction focused, its ink focus ring visible against the teal button.*
+
+All screenshots were captured by the Playwright journeys in `e2e/test_app.py` on Chromium (1280×900,
+with `06-predict-phone-360.png` at 360 px); the same journeys write their captures to
+`docs/screenshots/firefox/` when run with `SPA_BROWSER=firefox`. Page-load and click-to-result timings
+are in [`docs/frontend_performance.md`](docs/frontend_performance.md); validation notes, including what
+was not tested, are in [`docs/frontend_validation.md`](docs/frontend_validation.md).
+
+## Accessibility
+
+Accessibility is measured, not asserted. `e2e/test_accessibility.py` injects a vendored axe-core 4.10.2
+into the running app and audits six rendered states — overview, predict form, prediction result,
+explanation, model insights, about — against the WCAG 2.0, 2.1 and 2.2 A/AA rule tags. The last run on
+both engines reported **zero violations**; the raw output is committed as
+[`docs/accessibility_audit.json`](docs/accessibility_audit.json) and
+[`docs/accessibility_audit-firefox.json`](docs/accessibility_audit-firefox.json).
+
+`e2e/test_app.py::test_keyboard_only_prediction` completes the form with Tab, arrow keys and Enter
+alone: every field is reached once in document order, every stop carries a visible focus indicator, and
+the result is announced through a polite live region (`role="status"`), not only painted. That journey
+is what added the input, sidebar, main-region and primary-button focus rings.
+
+| What | Where |
+| --- | --- |
+| Audit result (every screen, both engines) | `docs/accessibility_audit.json`, `docs/accessibility_audit-firefox.json` |
+| Defects found and fixed | [`docs/frontend_validation.md`](docs/frontend_validation.md) — contrast, missing `alt`, invisible focus |
+| Design tokens and component contracts | [`DESIGN.md`](DESIGN.md) |
+| Ledger row | item 54 in [`docs/upgrade_status.csv`](docs/upgrade_status.csv) |
+
+Not covered: axe checks machine-detectable rules only, and no screen-reader session has been run. The
+keyboard journey walks the predict screen but not batch upload, the insights filters or the downloads.
 
 ## Operations
 
@@ -309,14 +367,32 @@ tested, are in [`docs/frontend_validation.md`](docs/frontend_validation.md).
 
 ## Tests and CI
 
-* `tests/` covers the feature contract, fold isolation, leakage probes, calibration, probability
-  validity, bundle verification, batch validation, report escaping, monitoring states, API errors,
-  service/bundle parity and an end-to-end fit → export → reload → infer path.
-* `.github/workflows/tests.yml` runs byte-compilation, dataset validation and the suite on Python 3.13,
-  then builds the API container.
-* `.github/workflows/benchmark.yml` is a manual full run that uploads evidence and never replaces a
-  champion artifact.
-* `e2e/` holds the Playwright journeys (skipped when browsers are unavailable).
+| Layer | What it proves | How to run it |
+| --- | --- | --- |
+| `tests/` (84) | Feature contract, fold isolation, leakage probes, calibration, probability validity, bundle verification, batch validation, report escaping, monitoring states, API errors, service/bundle parity, and an end-to-end fit → export → reload → infer path | `python -m pytest -q` |
+| `e2e/test_app.py` (7) | Navigation, prediction, explanation, rejected upload, batch download, 360 px layout, keyboard-only completion | `python -m pytest e2e -m browser -q` |
+| `e2e/test_accessibility.py` (5) | axe-core 4.10.2, WCAG 2.0–2.2 A/AA, six rendered states, zero serious/critical findings | same command, or the file on its own |
+| `cli verify` | Bundle checksums and every ledger row's evidence path | `python -m student_performance.cli verify` |
+
+The browser suites need a running app and Playwright browsers:
+
+```bash
+pip install playwright && playwright install chromium firefox
+streamlit run app.py --server.headless true --server.port 8501 &
+python -m pytest e2e -m browser -q                                       # Chromium, 127.0.0.1:8501
+SPA_BROWSER=firefox SPA_UI_URL=http://127.0.0.1:8501 python -m pytest e2e -m browser -q
+```
+
+They are skipped, not passed, when Playwright or the selected browser is missing. Chromium 140 and
+Firefox 141 both run the full set green (12 passed each: 7 journeys and 5 audits). Notes and the
+per-journey results live in [`docs/frontend_validation.md`](docs/frontend_validation.md) and
+[`e2e/README.md`](e2e/README.md).
+
+`.github/workflows/tests.yml` runs byte-compilation, DVC dataset restore, validation, the unit suite,
+the bundle/ledger verification and the API container build on Python 3.13;
+`.github/workflows/benchmark.yml` is a manual full run that uploads evidence and never replaces a
+champion artifact. The badge above follows `feature/student-performance-mlops` because that is where
+the runs are; every run is recorded in [`docs/ci_status.md`](docs/ci_status.md).
 
 ## Repository map
 
@@ -328,10 +404,15 @@ legacy_train.py            preserved original single-run script (legacy evidence
 student_performance/       package: schema, data, splits, features, models, tuning, cv,
                            calibration, evaluation, explain, bundle, service, batch,
                            monitoring, api, ui, pipeline, cli
+  ui.py                    design system: tokens, hero, section headings, meters, badges
+.streamlit/config.toml     theme: colours, Inter typography, radii, chart palette
+e2e/                       Playwright journeys, axe-core audits, vendored axe-core, screenshots
+scripts/                   build_ledger.py, measure_frontend.py, verify_api.sh
 configs/                   full and smoke profiles
 reports/                   runs, validation, splits, legacy evidence, markdown reports
 models/                    legacy artifact + active v2 bundles
-docs/                      data card, model card, runbook, ledger, API examples, screenshots
+docs/                      data card, model card, runbook, ledger, API examples,
+                           frontend validation and performance, audit JSON, screenshots
 ```
 
 ## Limitations
@@ -358,5 +439,10 @@ docs/                      data card, model card, runbook, ledger, API examples,
 | [`reports/evaluation_report_v2.md`](reports/evaluation_report_v2.md) | Frozen evaluation results |
 | [`reports/error_analysis.md`](reports/error_analysis.md) | Out-of-fold mistakes and Medium-class confusion |
 | [`reports/ann_analysis.md`](reports/ann_analysis.md) | Architecture, batch-norm, dropout and optimizer ablations |
+| [`DESIGN.md`](DESIGN.md) | Navigation, tokens, components, iconography, accessibility targets |
+| [`docs/frontend_validation.md`](docs/frontend_validation.md) | Journeys on both engines, axe audit, keyboard journey, defects and non-coverage |
+| [`docs/frontend_performance.md`](docs/frontend_performance.md) | Measured page-load and click-to-result timings, with caveats |
+| [`docs/accessibility_audit.json`](docs/accessibility_audit.json) | Raw axe-core output: rules, screens, violations, targets |
+| [`docs/ci_status.md`](docs/ci_status.md) | CI runs, jobs and the bundle-newline failure kept for the record |
 | [`docs/upgrade_status.csv`](docs/upgrade_status.csv) | 65-row ledger with status, paths, commands and evidence |
 | [`docs/implementation_plan.md`](docs/implementation_plan.md) | Protocol, architecture and deviations |
