@@ -1,0 +1,48 @@
+name: Full benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Configuration profile
+        required: true
+        default: full
+        type: choice
+        options: [full, smoke]
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: Tune, evaluate and release
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Restore the approved dataset with DVC
+        run: |
+          if [ -f data/student_data.csv.dvc ]; then dvc pull -q; fi
+      - name: Run the benchmark
+        run: python -m student_performance.cli benchmark --config configs/${{ inputs.profile }}.yaml
+      - name: Verify the released bundle and ledger
+        run: python -m student_performance.cli verify
+      - name: Upload evidence (never replaces a champion artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ inputs.profile }}-${{ github.sha }}
+          path: |
+            reports/runs
+            reports/current_run.json
+            models/active.json
+          retention-days: 14
+          if-no-files-found: error

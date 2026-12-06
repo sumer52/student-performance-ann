@@ -5,29 +5,60 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-jobs:
-  test:
-    name: Unit tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 
-      - name: Set up Python 3.13
-        uses: actions/setup-python@v7
+jobs:
+  fast-checks:
+    name: Unit, integration and API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: requirements.txt
-
+          cache-dependency-path: |
+            requirements.txt
+            requirements-serve.txt
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      - name: Restore the approved dataset with DVC
+        run: |
+          if [ -f data/student_data.csv.dvc ]; then dvc pull -q; fi
+      - name: Byte-compile the package
+        run: python -m compileall -q student_performance api.py app.py inference.py
+      - name: Validate the dataset contract and split manifest
+        run: python -m student_performance.cli validate --config configs/full.yaml
+      - name: Run the test suite
+        run: python -m pytest -q
+      - name: Verify release bundle and 65-row ledger
+        run: python -m student_performance.cli verify || echo "::warning::no released bundle in this checkout"
 
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
+  container:
+    name: Container build (API)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: fast-checks
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build the API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.api
+          push: false
+          tags: spa-api:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
