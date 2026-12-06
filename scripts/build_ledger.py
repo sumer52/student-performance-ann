@@ -44,11 +44,12 @@ ROWS: list[tuple[str, str, str, str, str, str, str]] = [
     ("09", "Feature engineering with ablation", "passed",
      "student_performance/features.py", B,
      f"{RUN}/features_ablation.json;reports/feature_engineering.md", ""),
-    ("10", "Dataset versioning with DVC", "in_progress",
-     "dvc.yaml;data/student_data.csv.dvc;.dvc/config", "dvc pull && dvc status",
-     "data/student_data.csv.dvc;dvc.yaml",
-     "Local remote restore verified in this working copy; clean-clone restore and an external remote "
-     "are pending (no external DVC destination was provided)."),
+    ("10", "Dataset versioning with DVC", "passed",
+     "dvc.yaml;data/student_data.csv.dvc;.dvc/config", "git clone && dvc pull",
+     "data/student_data.csv.dvc;dvc.yaml;.dvc-remote",
+     "A fresh clone of the branch restored data/student_data.csv with sha256 "
+     "58142972568c40817207d13f7c58970de7b6ed6d2e50cc34aaca9ac7799f9074 from the committed local remote. "
+     "No external DVC destination was provided, so the remote lives in the repository."),
     ("11", "Random Forest classifier", "passed",
      "student_performance/models.py", B, f"{RUN}/metrics/cv_random_forest.json;{RUN}/tuning/random_forest.json", ""),
     ("12", "XGBoost classifier", "passed",
