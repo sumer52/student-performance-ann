@@ -1,0 +1,17 @@
+{
+  "statistics": {
+    "age": 20.0,
+    "attendance_pct": 77.9,
+    "study_hours_per_week": 15.0,
+    "previous_score": 66.8,
+    "assignment_completion_pct": 75.9,
+    "internal_assessment_score": 64.9,
+    "participation_score": 6.1,
+    "sleep_hours_per_day": 6.8,
+    "extracurricular_hours_per_week": 5.0,
+    "failed_subjects": 1.0
+  },
+  "add_indicator": false,
+  "fitted_on_rows": 10500,
+  "fitted_on_rows_sha": "aeaf7eb86f57c8cd"
+}

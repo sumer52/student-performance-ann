@@ -1,0 +1,197 @@
+{
+  "partition": "evaluation",
+  "rows": 2250,
+  "class_counts": {
+    "Low": 742,
+    "Medium": 765,
+    "High": 743
+  },
+  "macro_f1": 0.6802272151164122,
+  "accuracy": 0.6768888888888889,
+  "log_loss": 0.6765865574971085,
+  "multiclass_brier": 0.4140740542083099,
+  "ece": 0.026203311420398445,
+  "per_class": {
+    "Low": {
+      "precision": 0.7667638483965015,
+      "recall": 0.7088948787061995,
+      "f1": 0.7366946778711485,
+      "support": 742
+    },
+    "Medium": {
+      "precision": 0.5373317013463892,
+      "recall": 0.5738562091503268,
+      "f1": 0.5549936788874842,
+      "support": 765
+    },
+    "High": {
+      "precision": 0.7469879518072289,
+      "recall": 0.7510094212651414,
+      "f1": 0.748993288590604,
+      "support": 743
+    }
+  },
+  "confusion": {
+    "labels": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "raw": [
+      [
+        526,
+        205,
+        11
+      ],
+      [
+        148,
+        439,
+        178
+      ],
+      [
+        12,
+        173,
+        558
+      ]
+    ],
+    "row_normalized": [
+      [
+        0.7089,
+        0.2763,
+        0.0148
+      ],
+      [
+        0.1935,
+        0.5739,
+        0.2327
+      ],
+      [
+        0.0162,
+        0.2328,
+        0.751
+      ]
+    ],
+    "support": [
+      742,
+      765,
+      743
+    ],
+    "total": 2250,
+    "title": "Logistic Regression \u2014 frozen evaluation",
+    "partition": "evaluation",
+    "normalisation_note": "row-normalised cells are recall per true class"
+  },
+  "bootstrap_macro_f1": {
+    "metric": "macro_f1",
+    "point": 0.6802272151164122,
+    "n_boot": 1000,
+    "seed": 42,
+    "lower": 0.661461192598238,
+    "upper": 0.6988220573306052,
+    "unit": "student row",
+    "assumption": "rows are treated as independent samples; folds are not independent and are never used as bootstrap units"
+  },
+  "bootstrap_accuracy": {
+    "metric": "accuracy",
+    "point": 0.6768888888888889,
+    "n_boot": 1000,
+    "seed": 42,
+    "lower": 0.6577666666666667,
+    "upper": 0.696011111111111,
+    "unit": "student row",
+    "assumption": "rows are treated as independent samples; folds are not independent and are never used as bootstrap units"
+  },
+  "calibration": {
+    "method": "temperature",
+    "before_log_loss": 0.6765766635547896,
+    "after_log_loss": 0.6765865574971085,
+    "before_ece": 0.02598735064911737,
+    "after_ece": 0.026203311420398445
+  },
+  "legacy_ann": {
+    "available": true,
+    "metrics": {
+      "n": 2250,
+      "accuracy": 0.6817777777777778,
+      "macro_precision": 0.691028129623008,
+      "macro_recall": 0.6826400194485304,
+      "macro_f1": 0.6859982866489869,
+      "per_class": {
+        "Low": {
+          "precision": 0.7724637681159421,
+          "recall": 0.7183288409703504,
+          "f1": 0.744413407821229,
+          "support": 742
+        },
+        "Medium": {
+          "precision": 0.5415676959619953,
+          "recall": 0.596078431372549,
+          "f1": 0.5675171126322339,
+          "support": 765
+        },
+        "High": {
+          "precision": 0.7590529247910863,
+          "recall": 0.7335127860026918,
+          "f1": 0.7460643394934976,
+          "support": 743
+        }
+      },
+      "class_order": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "zero_division_policy": "undefined precision/recall reported as 0.0",
+      "log_loss": 0.6701463562822928,
+      "multiclass_brier": 0.41061380208555603,
+      "ece": 0.02902173282068497,
+      "mean_confidence": 0.6939224243871738
+    },
+    "caveat": "Historical artifact; its training split may overlap this evaluation partition.",
+    "calibrated": false
+  },
+  "recomputed": {
+    "n": 2250,
+    "accuracy": 0.6768888888888889,
+    "macro_precision": 0.6836945005167064,
+    "macro_recall": 0.6779201697072225,
+    "macro_f1": 0.6802272151164122,
+    "per_class": {
+      "Low": {
+        "precision": 0.7667638483965015,
+        "recall": 0.7088948787061995,
+        "f1": 0.7366946778711485,
+        "support": 742
+      },
+      "Medium": {
+        "precision": 0.5373317013463892,
+        "recall": 0.5738562091503268,
+        "f1": 0.5549936788874842,
+        "support": 765
+      },
+      "High": {
+        "precision": 0.7469879518072289,
+        "recall": 0.7510094212651414,
+        "f1": 0.748993288590604,
+        "support": 743
+      }
+    },
+    "class_order": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "zero_division_policy": "undefined precision/recall reported as 0.0",
+    "log_loss": 0.6765865574971085,
+    "multiclass_brier": 0.4140740542083099,
+    "ece": 0.026203311420398445,
+    "mean_confidence": 0.6934434712319248,
+    "recomputed_rows": 2250,
+    "row_ids_unique": true
+  },
+  "manifest_sha256": "0074adf9fc404c33d12c350846c5c382770f21905cbcc5154a1964067bf37f4c",
+  "notes": [
+    "Evaluation rows were frozen before model selection and were not used for tuning.",
+    "The legacy ANN may have seen some of these rows in its historical 70% training split; its score here is not an independent estimate."
+  ]
+}

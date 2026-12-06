@@ -1,0 +1,44 @@
+{
+  "selection": {
+    "candidates": [
+      {
+        "method": "identity",
+        "mean_dev_log_loss": 0.6513374959944473,
+        "folds": [
+          0.628834914588516,
+          0.6654733838677603,
+          0.6502094357605149,
+          0.6637420027414607,
+          0.6484277430139845
+        ]
+      },
+      {
+        "method": "temperature",
+        "mean_dev_log_loss": 0.6508857815068317,
+        "folds": [
+          0.6283301615897894,
+          0.6651125183137915,
+          0.6500926483955793,
+          0.6625872302039119,
+          0.6483063490310872
+        ]
+      }
+    ],
+    "selected": "temperature",
+    "rule": "lowest mean development-fold log loss; identity preferred on a tie",
+    "note": "candidate comparison used development folds only"
+  },
+  "fitted": {
+    "method": "temperature",
+    "temperature": 0.999505,
+    "nll_before": 0.6601308674607397,
+    "nll_after": 0.6601308269162034,
+    "fitted_on_rows": 2250
+  },
+  "calibration_rows": 2250,
+  "calibration_class_counts": {
+    "Low": 743,
+    "Medium": 765,
+    "High": 742
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "prediction_time": "end of the current reporting period (retrospective classification)",
+  "features": {
+    "age": {
+      "group": "Context",
+      "unit": "years",
+      "available_at_prediction_time": true,
+      "same_period": false
+    },
+    "attendance_pct": {
+      "group": "Engagement",
+      "unit": "% of scheduled sessions",
+      "available_at_prediction_time": true,
+      "same_period": false
+    },
+    "study_hours_per_week": {
+      "group": "Engagement",
+      "unit": "hours/week",
+      "available_at_prediction_time": true,
+      "same_period": false
+    },
+    "previous_score": {
+      "group": "Prior attainment",
+      "unit": "score (0-100)",
+      "available_at_prediction_time": true,
+      "same_period": false
+    },
+    "assignment_completion_pct": {
+      "group": "Engagement",
+      "unit": "% of assignments",
+      "available_at_prediction_time": true,
+      "same_period": true
+    },
+    "internal_assessment_score": {
+      "group": "Academic",
+      "unit": "score (0-100)",
+      "available_at_prediction_time": true,
+      "same_period": true
+    },
+    "participation_score": {
+      "group": "Engagement",
+      "unit": "score (1-10)",
+      "available_at_prediction_time": true,
+      "same_period": true
+    },
+    "sleep_hours_per_day": {
+      "group": "Wellbeing",
+      "unit": "hours/day",
+      "available_at_prediction_time": true,
+      "same_period": false
+    },
+    "extracurricular_hours_per_week": {
+      "group": "Wellbeing",
+      "unit": "hours/week",
+      "available_at_prediction_time": true,
+      "same_period": false
+    },
+    "failed_subjects": {
+      "group": "Academic",
+      "unit": "subjects",
+      "available_at_prediction_time": true,
+      "same_period": true
+    }
+  },
+  "engineered": [
+    {
+      "name": "study_attendance_interaction",
+      "formula": "min(study_hours_per_week, 40) / 40 * attendance_pct / 100",
+      "rationale": "Study time only helps if classes are attended; a bounded interaction of the two engagement measures.",
+      "availability": "both inputs are known before the reporting period ends",
+      "unit": "index 0-1"
+    },
+    {
+      "name": "preparation_consistency",
+      "formula": "assignment_completion_pct / 100 * previous_score / 100",
+      "rationale": "Sustained assignment completion applied to prior attainment; a proxy for steady preparation.",
+      "availability": "prior-period score and current completion are available at prediction time",
+      "unit": "index 0-1"
+    },
+    {
+      "name": "rest_deficit",
+      "formula": "(7.5 - sleep_hours_per_day) / 7.5  (clipped to -1..1)",
+      "rationale": "Deviation from a commonly cited 7.5-hour sleep midpoint; handles the zero denominator explicitly.",
+      "availability": "self-reported at prediction time",
+      "unit": "index -1..1"
+    }
+  ],
+  "note": "internal_assessment_score is a same-period assessment measure, so this is retrospective label classification, not early warning before the period ends."
+}

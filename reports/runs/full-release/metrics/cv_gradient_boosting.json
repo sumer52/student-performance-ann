@@ -1,0 +1,327 @@
+{
+  "family": "gradient_boosting",
+  "seed": 42,
+  "folds": 5,
+  "macro_f1": {
+    "mean": 0.6721459616065344,
+    "std": 0.011981591325184384,
+    "min": 0.6590032682927299,
+    "max": 0.6901523236780097,
+    "n": 5,
+    "dispersion_note": "standard deviation is not a confidence interval"
+  },
+  "accuracy": {
+    "mean": 0.670095238095238,
+    "std": 0.012165711452578203,
+    "min": 0.6571428571428571,
+    "max": 0.6885714285714286,
+    "n": 5,
+    "dispersion_note": "standard deviation is not a confidence interval"
+  },
+  "log_loss": {
+    "mean": 0.724424467409278,
+    "std": 0.015163617356013931,
+    "min": 0.7019271891620605,
+    "max": 0.7433367434294114,
+    "n": 5,
+    "dispersion_note": "standard deviation is not a confidence interval"
+  },
+  "fold_scores": [
+    {
+      "n": 2100,
+      "accuracy": 0.6885714285714286,
+      "macro_precision": 0.6905390596153879,
+      "macro_recall": 0.6897971309736016,
+      "macro_f1": 0.6901523236780097,
+      "per_class": {
+        "Low": {
+          "precision": 0.7616959064327485,
+          "recall": 0.7518037518037518,
+          "f1": 0.756717501815541,
+          "support": 693
+        },
+        "Medium": {
+          "precision": 0.5617198335644937,
+          "recall": 0.5672268907563025,
+          "f1": 0.5644599303135889,
+          "support": 714
+        },
+        "High": {
+          "precision": 0.7482014388489209,
+          "recall": 0.7503607503607503,
+          "f1": 0.7492795389048992,
+          "support": 693
+        }
+      },
+      "class_order": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "zero_division_policy": "undefined precision/recall reported as 0.0",
+      "log_loss": 0.7019271891620605,
+      "multiclass_brier": 0.4145537335499419,
+      "ece": 0.06189101197696552,
+      "mean_confidence": 0.626680416594463,
+      "fold": 0,
+      "fit_seconds": 18.014271299995016,
+      "train_rows": 8400,
+      "valid_rows": 2100
+    },
+    {
+      "n": 2100,
+      "accuracy": 0.6614285714285715,
+      "macro_precision": 0.665023010226084,
+      "macro_recall": 0.6625923096511332,
+      "macro_f1": 0.6637286053362543,
+      "per_class": {
+        "Low": {
+          "precision": 0.7243401759530792,
+          "recall": 0.7128427128427128,
+          "f1": 0.7185454545454546,
+          "support": 693
+        },
+        "Medium": {
+          "precision": 0.5291723202170964,
+          "recall": 0.5462184873949579,
+          "f1": 0.5375603032391454,
+          "support": 714
+        },
+        "High": {
+          "precision": 0.7415565345080763,
+          "recall": 0.7287157287157288,
+          "f1": 0.735080058224163,
+          "support": 693
+        }
+      },
+      "class_order": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "zero_division_policy": "undefined precision/recall reported as 0.0",
+      "log_loss": 0.7433367434294114,
+      "multiclass_brier": 0.4426658411792601,
+      "ece": 0.03821548021694092,
+      "mean_confidence": 0.6232130912116305,
+      "fold": 1,
+      "fit_seconds": 13.45652579999296,
+      "train_rows": 8400,
+      "valid_rows": 2100
+    },
+    {
+      "n": 2100,
+      "accuracy": 0.6571428571428571,
+      "macro_precision": 0.6595610038685343,
+      "macro_recall": 0.6584755114166879,
+      "macro_f1": 0.6590032682927299,
+      "per_class": {
+        "Low": {
+          "precision": 0.7402031930333817,
+          "recall": 0.7359307359307359,
+          "f1": 0.7380607814761215,
+          "support": 693
+        },
+        "Medium": {
+          "precision": 0.5179558011049724,
+          "recall": 0.5252100840336135,
+          "f1": 0.521557719054242,
+          "support": 714
+        },
+        "High": {
+          "precision": 0.7205240174672489,
+          "recall": 0.7142857142857143,
+          "f1": 0.717391304347826,
+          "support": 693
+        }
+      },
+      "class_order": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "zero_division_policy": "undefined precision/recall reported as 0.0",
+      "log_loss": 0.7314664923176298,
+      "multiclass_brier": 0.43739447168320966,
+      "ece": 0.03703993314882541,
+      "mean_confidence": 0.6242656894480176,
+      "fold": 2,
+      "fit_seconds": 14.320873299962841,
+      "train_rows": 8400,
+      "valid_rows": 2100
+    },
+    {
+      "n": 2100,
+      "accuracy": 0.6728571428571428,
+      "macro_precision": 0.6731418979204271,
+      "macro_recall": 0.6743060860707919,
+      "macro_f1": 0.6736899684073426,
+      "per_class": {
+        "Low": {
+          "precision": 0.726628895184136,
+          "recall": 0.7402597402597403,
+          "f1": 0.7333809864188706,
+          "support": 693
+        },
+        "Medium": {
+          "precision": 0.5384615384615384,
+          "recall": 0.5294117647058824,
+          "f1": 0.5338983050847458,
+          "support": 714
+        },
+        "High": {
+          "precision": 0.7543352601156069,
+          "recall": 0.7532467532467533,
+          "f1": 0.7537906137184116,
+          "support": 693
+        }
+      },
+      "class_order": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "zero_division_policy": "undefined precision/recall reported as 0.0",
+      "log_loss": 0.7231282954982273,
+      "multiclass_brier": 0.4291008812077347,
+      "ece": 0.04120903423891564,
+      "mean_confidence": 0.6330516358831173,
+      "fold": 3,
+      "fit_seconds": 16.835314300027676,
+      "train_rows": 8400,
+      "valid_rows": 2100
+    },
+    {
+      "n": 2100,
+      "accuracy": 0.6704761904761904,
+      "macro_precision": 0.6782977256775667,
+      "macro_recall": 0.6714200831847892,
+      "macro_f1": 0.6741556423183351,
+      "per_class": {
+        "Low": {
+          "precision": 0.7467248908296943,
+          "recall": 0.7402597402597403,
+          "f1": 0.7434782608695653,
+          "support": 693
+        },
+        "Medium": {
+          "precision": 0.5322997416020672,
+          "recall": 0.5770308123249299,
+          "f1": 0.553763440860215,
+          "support": 714
+        },
+        "High": {
+          "precision": 0.755868544600939,
+          "recall": 0.696969696969697,
+          "f1": 0.7252252252252253,
+          "support": 693
+        }
+      },
+      "class_order": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "zero_division_policy": "undefined precision/recall reported as 0.0",
+      "log_loss": 0.7222636166390609,
+      "multiclass_brier": 0.42963294776311345,
+      "ece": 0.0484631073752269,
+      "mean_confidence": 0.6220130831009636,
+      "fold": 4,
+      "fit_seconds": 23.020997999992687,
+      "train_rows": 8400,
+      "valid_rows": 2100
+    }
+  ],
+  "seconds": 85.966,
+  "oof_rows": 10500,
+  "oof_coverage": 10500,
+  "oof_unique": true,
+  "oof_metrics": {
+    "n": 10500,
+    "accuracy": 0.6700952380952381,
+    "macro_precision": 0.673207012101159,
+    "macro_recall": 0.6713182242594008,
+    "macro_f1": 0.6722080304273198,
+    "per_class": {
+      "Low": {
+        "precision": 0.7398491879350348,
+        "recall": 0.7362193362193362,
+        "f1": 0.738029798929553,
+        "support": 3465
+      },
+      "Medium": {
+        "precision": 0.5358119190814653,
+        "recall": 0.5490196078431373,
+        "f1": 0.5423353624792474,
+        "support": 3570
+      },
+      "High": {
+        "precision": 0.7439599292869771,
+        "recall": 0.7287157287157288,
+        "f1": 0.7362589298731593,
+        "support": 3465
+      }
+    },
+    "class_order": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "zero_division_policy": "undefined precision/recall reported as 0.0",
+    "log_loss": 0.724424467409278,
+    "multiclass_brier": 0.43066957507665193,
+    "ece": 0.04425045484759968,
+    "mean_confidence": 0.6258447832476384
+  },
+  "confusion": {
+    "labels": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "raw": [
+      [
+        2551,
+        839,
+        75
+      ],
+      [
+        816,
+        1960,
+        794
+      ],
+      [
+        81,
+        859,
+        2525
+      ]
+    ],
+    "row_normalized": [
+      [
+        0.7362,
+        0.2421,
+        0.0216
+      ],
+      [
+        0.2286,
+        0.549,
+        0.2224
+      ],
+      [
+        0.0234,
+        0.2479,
+        0.7287
+      ]
+    ],
+    "support": [
+      3465,
+      3570,
+      3465
+    ],
+    "total": 10500,
+    "title": "gradient_boosting out-of-fold (development)",
+    "partition": "dev",
+    "normalisation_note": "row-normalised cells are recall per true class"
+  }
+}

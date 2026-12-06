@@ -1,0 +1,105 @@
+{
+  "findings": [],
+  "critical": [],
+  "single_feature_signal": [
+    {
+      "feature": "study_attendance_interaction",
+      "stump_accuracy": 0.5403,
+      "threshold": 0.27002475,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.2221
+    },
+    {
+      "feature": "study_hours_per_week",
+      "stump_accuracy": 0.5348,
+      "threshold": 15.1,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.21217
+    },
+    {
+      "feature": "preparation_consistency",
+      "stump_accuracy": 0.4241,
+      "threshold": 0.4925775,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.03687
+    },
+    {
+      "feature": "previous_score",
+      "stump_accuracy": 0.4094,
+      "threshold": 68.5,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.02633
+    },
+    {
+      "feature": "participation_score",
+      "stump_accuracy": 0.4053,
+      "threshold": 6.2,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.02677
+    },
+    {
+      "feature": "internal_assessment_score",
+      "stump_accuracy": 0.3927,
+      "threshold": 66.8,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.01868
+    },
+    {
+      "feature": "failed_subjects",
+      "stump_accuracy": 0.3845,
+      "threshold": 0.0,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.01373
+    },
+    {
+      "feature": "assignment_completion_pct",
+      "stump_accuracy": 0.3821,
+      "threshold": 75.9,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.01219
+    },
+    {
+      "feature": "attendance_pct",
+      "stump_accuracy": 0.3781,
+      "threshold": 76.5,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.00998
+    },
+    {
+      "feature": "sleep_hours_per_day",
+      "stump_accuracy": 0.3597,
+      "threshold": 7.1,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.00443
+    },
+    {
+      "feature": "extracurricular_hours_per_week",
+      "stump_accuracy": 0.3597,
+      "threshold": 4.1,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.00375
+    },
+    {
+      "feature": "rest_deficit",
+      "stump_accuracy": 0.3597,
+      "threshold": 0.03999999999999997,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.00434
+    },
+    {
+      "feature": "age",
+      "stump_accuracy": 0.3445,
+      "threshold": 22.0,
+      "majority_baseline": 0.34,
+      "mutual_information": 0.00061
+    }
+  ],
+  "target_provenance": "unknown: the supplied file has no label-generation documentation",
+  "prediction_time": "retrospective classification of the current reporting period; internal_assessment_score is same-period, so this is not early warning",
+  "duplicate_group_overlap": 0,
+  "duplicate_groups_kept_together": null,
+  "limitations": [
+    "Automated checks cannot certify that semantic leakage is absent.",
+    "Labels are treated as ground truth for this assignment only."
+  ]
+}

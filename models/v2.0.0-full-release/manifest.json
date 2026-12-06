@@ -1,0 +1,144 @@
+{
+  "model_version": "v2.0.0-full-release",
+  "bundle_schema": "2.0.0",
+  "created_utc": "2026-12-05T22:04:39+00:00",
+  "package_version": "2.0.0",
+  "family": "logistic_regression",
+  "family_label": "logistic_regression",
+  "params": {
+    "C": 0.9846738873614566,
+    "class_weight": null
+  },
+  "class_order": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "features": [
+    "age",
+    "attendance_pct",
+    "study_hours_per_week",
+    "previous_score",
+    "assignment_completion_pct",
+    "internal_assessment_score",
+    "participation_score",
+    "sleep_hours_per_day",
+    "extracurricular_hours_per_week",
+    "failed_subjects"
+  ],
+  "feature_engineering": "engineered features are inside the serialised pipeline",
+  "training_rows": 10500,
+  "dataset_sha256": "58142972568c40817207d13f7c58970de7b6ed6d2e50cc34aaca9ac7799f9074",
+  "split_manifest_sha256": "0074adf9fc404c33d12c350846c5c382770f21905cbcc5154a1964067bf37f4c",
+  "config_hash": "be1361bda053ae01bc8b73a500d910ed6cdbed5be6c0dae15a36c69cde563522",
+  "git_commit": "356e8a4be5c622bc2176e1c8ab1f9de8d9c034f1",
+  "run_id": "full-release",
+  "selection": {
+    "rule": "highest development CV macro F1; ties resolved by simplicity then runtime",
+    "tie_rule": "families within 0.005 macro F1 of the best are treated as tied and the simpler, then faster, family wins",
+    "criterion": "mean development-fold macro F1",
+    "champion": "logistic_regression",
+    "scores": {
+      "ann": 0.6949552100918904,
+      "logistic_regression": 0.694339253947539,
+      "svm": 0.6931273595353497,
+      "xgboost": 0.6846585120331798,
+      "lightgbm": 0.6757310058193887,
+      "random_forest": 0.6723335178241671,
+      "gradient_boosting": 0.6721459616065344,
+      "dummy": 0.1691542288557214
+    },
+    "note": "selection used development evidence only; evaluation partition was not consulted"
+  },
+  "evaluation": {
+    "partition": "evaluation",
+    "rows": 2250,
+    "macro_f1": 0.6802272151164122,
+    "accuracy": 0.6768888888888889,
+    "log_loss": 0.6765865574971085
+  },
+  "calibration": {
+    "method": "temperature",
+    "temperature": 0.999505,
+    "nll_before": 0.6601308674607397,
+    "nll_after": 0.6601308269162034,
+    "fitted_on_rows": 2250
+  },
+  "artifacts": {
+    "base": {
+      "artifact": "model_base.joblib",
+      "bytes": 3089
+    },
+    "base_kind": "sklearn_pipeline",
+    "calibrator_file": "model_calibrator.joblib",
+    "calibrator_bytes": 563,
+    "calibrator": {
+      "method": "temperature",
+      "temperature": 0.999505,
+      "nll_before": 0.6601308674607397,
+      "nll_after": 0.6601308269162034,
+      "fitted_on_rows": 2250
+    }
+  },
+  "serving_contract": {
+    "prediction_fields": [
+      "predicted_category",
+      "probabilities",
+      "confidence",
+      "model_version"
+    ],
+    "class_order": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "validation_tolerance": 1e-06
+  },
+  "provenance": {
+    "labels": "supplied target column; generation method unknown",
+    "data": "approved dataset tracked with DVC; raw file is immutable"
+  },
+  "dependencies": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "not-installed",
+    "scipy": "1.18.1",
+    "tensorflow": "2.22.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "optuna": "5.1.0",
+    "joblib": "1.6.0",
+    "fastapi": "0.165.1",
+    "streamlit": "1.68.0"
+  },
+  "notes": [
+    "Only this validated bundle may be served.",
+    "The manifest distinguishes the evaluated model from any later refit.",
+    "Pickle/joblib artifacts are loaded only from this trusted directory."
+  ],
+  "files": {
+    "imputer.json": {
+      "sha256": "62108aeecd54bc2e0d0667a6e60f1d552dca11faca8dee6d33fbf6b4811f4f3d",
+      "bytes": 459
+    },
+    "model_base.joblib": {
+      "sha256": "f5028c2037be0340bef539f568ca64f2d1f5ee34fabbed1c67bce24711f2ae2e",
+      "bytes": 3089
+    },
+    "model_calibrator.joblib": {
+      "sha256": "bf70592570b42ef45194e79fd951e0ad93cbf8a7b6c492fcdee9d040ed89a3a6",
+      "bytes": 563
+    },
+    "reference_profile.json": {
+      "sha256": "3d518c42abb6c4ed15b2adbb54399840ab507ef156a5e2662ebdc2a1718d432a",
+      "bytes": 8947
+    },
+    "schema.json": {
+      "sha256": "14b13d42ffde31dc173c140586d47abecf64d9b28af58735e8da8c409e68ab0a",
+      "bytes": 5192
+    }
+  }
+}

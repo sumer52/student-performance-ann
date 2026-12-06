@@ -1,0 +1,6 @@
+{
+  "status": "logged",
+  "tracking_uri": "sqlite:///C:/Users/sumer/Downloads/student-performance-ann-20261204T202348Z-1-001/student-performance-ann/reports/mlflow.db",
+  "mlflow_run_id": "1bf122cb592d4764a93e36f8e1c20fbc",
+  "experiment": "student-performance-ann"
+}

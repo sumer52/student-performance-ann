@@ -1,0 +1,37 @@
+{
+  "schema_version": "2.0.0",
+  "ok": true,
+  "rows": 15000,
+  "columns": 12,
+  "checked_features": [
+    "age",
+    "attendance_pct",
+    "study_hours_per_week",
+    "previous_score",
+    "assignment_completion_pct",
+    "internal_assessment_score",
+    "participation_score",
+    "sleep_hours_per_day",
+    "extracurricular_hours_per_week",
+    "failed_subjects"
+  ],
+  "missing_by_column": {
+    "age": 0,
+    "attendance_pct": 0,
+    "study_hours_per_week": 0,
+    "previous_score": 0,
+    "assignment_completion_pct": 0,
+    "internal_assessment_score": 0,
+    "participation_score": 0,
+    "sleep_hours_per_day": 0,
+    "extracurricular_hours_per_week": 0,
+    "failed_subjects": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "class_counts": {
+    "Low": 4950,
+    "Medium": 5100,
+    "High": 4950
+  }
+}

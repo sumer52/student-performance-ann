@@ -1,0 +1,440 @@
+{
+  "validation": {
+    "schema_version": "2.0.0",
+    "ok": true,
+    "rows": 15000,
+    "columns": 12,
+    "checked_features": [
+      "age",
+      "attendance_pct",
+      "study_hours_per_week",
+      "previous_score",
+      "assignment_completion_pct",
+      "internal_assessment_score",
+      "participation_score",
+      "sleep_hours_per_day",
+      "extracurricular_hours_per_week",
+      "failed_subjects"
+    ],
+    "missing_by_column": {
+      "age": 0,
+      "attendance_pct": 0,
+      "study_hours_per_week": 0,
+      "previous_score": 0,
+      "assignment_completion_pct": 0,
+      "internal_assessment_score": 0,
+      "participation_score": 0,
+      "sleep_hours_per_day": 0,
+      "extracurricular_hours_per_week": 0,
+      "failed_subjects": 0
+    },
+    "errors": [],
+    "warnings": [],
+    "class_counts": {
+      "Low": 4950,
+      "Medium": 5100,
+      "High": 4950
+    }
+  },
+  "profile": {
+    "rows": 15000,
+    "columns": 12,
+    "column_names": [
+      "student_id",
+      "age",
+      "attendance_pct",
+      "study_hours_per_week",
+      "previous_score",
+      "assignment_completion_pct",
+      "internal_assessment_score",
+      "participation_score",
+      "sleep_hours_per_day",
+      "extracurricular_hours_per_week",
+      "failed_subjects",
+      "performance_category"
+    ],
+    "dtypes": {
+      "student_id": "str",
+      "age": "int64",
+      "attendance_pct": "float64",
+      "study_hours_per_week": "float64",
+      "previous_score": "float64",
+      "assignment_completion_pct": "float64",
+      "internal_assessment_score": "float64",
+      "participation_score": "float64",
+      "sleep_hours_per_day": "float64",
+      "extracurricular_hours_per_week": "float64",
+      "failed_subjects": "int64",
+      "performance_category": "str"
+    },
+    "missing_by_column": {
+      "age": 0,
+      "attendance_pct": 0,
+      "study_hours_per_week": 0,
+      "previous_score": 0,
+      "assignment_completion_pct": 0,
+      "internal_assessment_score": 0,
+      "participation_score": 0,
+      "sleep_hours_per_day": 0,
+      "extracurricular_hours_per_week": 0,
+      "failed_subjects": 0
+    },
+    "duplicate_rows": 0,
+    "feature_summary": {
+      "age": {
+        "count": 15000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "min": 17.0,
+        "p01": 17.0,
+        "q1": 18.0,
+        "median": 20.0,
+        "q3": 22.0,
+        "p99": 24.0,
+        "max": 24.0,
+        "mean": 20.47286666666667,
+        "std": 2.281697655657956,
+        "unique": 8,
+        "constant": false
+      },
+      "attendance_pct": {
+        "count": 15000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "min": 45.0,
+        "p01": 50.0,
+        "q1": 70.0,
+        "median": 77.9,
+        "q3": 86.1,
+        "p99": 100.0,
+        "max": 100.0,
+        "mean": 77.93707333333334,
+        "std": 11.672369247424111,
+        "unique": 545,
+        "constant": false
+      },
+      "study_hours_per_week": {
+        "count": 15000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "min": 2.0,
+        "p01": 2.0,
+        "q1": 10.3,
+        "median": 15.1,
+        "q3": 19.8,
+        "p99": 31.7,
+        "max": 40.0,
+        "mean": 15.171793333333333,
+        "std": 6.842050908024393,
+        "unique": 353,
+        "constant": false
+      },
+      "previous_score": {
+        "count": 15000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "min": 25.0,
+        "p01": 31.1,
+        "q1": 56.8,
+        "median": 66.6,
+        "q3": 76.6,
+        "p99": 100.0,
+        "max": 100.0,
+        "mean": 66.65412,
+        "std": 14.744212236622383,
+        "unique": 740,
+        "constant": false
+      },
+      "assignment_completion_pct": {
+        "count": 15000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "min": 20.0,
+        "p01": 36.099000000000004,
+        "q1": 64.4,
+        "median": 75.9,
+        "q3": 87.5,
+        "p99": 100.0,
+        "max": 100.0,
+        "mean": 75.34799333333332,
+        "std": 15.88580909392594,
+        "unique": 721,
+        "constant": false
+      },
+      "internal_assessment_score": {
+        "count": 15000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "min": 20.0,
+        "p01": 27.199,
+        "q1": 54.1,
+        "median": 64.7,
+        "q3": 75.8,
+        "p99": 100.0,
+        "max": 100.0,
+        "mean": 64.82598,
+        "std": 15.849282560737969,
+        "unique": 780,
+        "constant": false
+      },
+      "participation_score": {
+        "count": 15000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "min": 1.0,
+        "p01": 1.5,
+        "q1": 4.8,
+        "median": 6.2,
+        "q3": 7.5,
+        "p99": 10.0,
+        "max": 10.0,
+        "mean": 6.151026666666667,
+        "std": 1.9504975199490113,
+        "unique": 91,
+        "constant": false
+      },
+      "sleep_hours_per_day": {
+        "count": 15000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "min": 4.0,
+        "p01": 4.3,
+        "q1": 6.1,
+        "median": 6.8,
+        "q3": 7.5,
+        "p99": 9.4,
+        "max": 10.0,
+        "mean": 6.793886666666667,
+        "std": 1.0951075645162653,
+        "unique": 61,
+        "constant": false
+      },
+      "extracurricular_hours_per_week": {
+        "count": 15000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "min": 0.0,
+        "p01": 0.0,
+        "q1": 2.6,
+        "median": 5.0,
+        "q3": 7.4,
+        "p99": 13.2,
+        "max": 18.0,
+        "mean": 5.1199,
+        "std": 3.289273366254599,
+        "unique": 169,
+        "constant": false
+      },
+      "failed_subjects": {
+        "count": 15000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "min": 0.0,
+        "p01": 0.0,
+        "q1": 0.0,
+        "median": 1.0,
+        "q3": 1.0,
+        "p99": 3.0,
+        "max": 5.0,
+        "mean": 0.7981333333333334,
+        "std": 0.8969411811564824,
+        "unique": 6,
+        "constant": false
+      }
+    },
+    "constant_features": [],
+    "target_counts": {
+      "Low": 4950,
+      "Medium": 5100,
+      "High": 4950
+    },
+    "target_shares_pct": {
+      "Low": 33.0,
+      "Medium": 34.0,
+      "High": 33.0
+    },
+    "majority_baseline_accuracy": 0.34
+  },
+  "duplicates": {
+    "exact_duplicate_rows": 0,
+    "repeated_identifier_rows": 0,
+    "unique_identifiers": 15000,
+    "repeated_predictor_vectors": 0,
+    "predictor_vector_groups": 0,
+    "contradictory_label_groups": 0,
+    "contradictory_examples": [],
+    "policy": "Related predictor vectors are kept in the same partition; no rows are dropped when labels agree.",
+    "longitudinal_note": "No time or term column exists, so repeated vectors cannot be confirmed as valid longitudinal records."
+  },
+  "missing": {
+    "rows": 15000,
+    "by_column": {
+      "age": {
+        "missing": 0,
+        "pct": 0.0
+      },
+      "attendance_pct": {
+        "missing": 0,
+        "pct": 0.0
+      },
+      "study_hours_per_week": {
+        "missing": 0,
+        "pct": 0.0
+      },
+      "previous_score": {
+        "missing": 0,
+        "pct": 0.0
+      },
+      "assignment_completion_pct": {
+        "missing": 0,
+        "pct": 0.0
+      },
+      "internal_assessment_score": {
+        "missing": 0,
+        "pct": 0.0
+      },
+      "participation_score": {
+        "missing": 0,
+        "pct": 0.0
+      },
+      "sleep_hours_per_day": {
+        "missing": 0,
+        "pct": 0.0
+      },
+      "extracurricular_hours_per_week": {
+        "missing": 0,
+        "pct": 0.0
+      },
+      "failed_subjects": {
+        "missing": 0,
+        "pct": 0.0
+      }
+    },
+    "policy": "median imputation fitted on training rows only; targets are never imputed",
+    "unlabeled_policy": "rows without a target label are rejected from training under an explicit policy"
+  },
+  "class_balance": {
+    "partition": "all",
+    "rows": 15000,
+    "counts": {
+      "Low": 4950,
+      "Medium": 5100,
+      "High": 4950
+    },
+    "shares": {
+      "Low": 0.33,
+      "Medium": 0.34,
+      "High": 0.33
+    },
+    "majority_baseline": 0.34,
+    "warnings": []
+  },
+  "outliers": {
+    "method": "flags only; no rows are removed and no evaluation examples are excluded",
+    "iqr": {
+      "age": {
+        "q1": 18.0,
+        "q3": 22.0,
+        "iqr": 4.0,
+        "lower_fence": 12.0,
+        "upper_fence": 28.0,
+        "flagged_train": 0,
+        "flagged_scored": 0
+      },
+      "attendance_pct": {
+        "q1": 70.0,
+        "q3": 86.1,
+        "iqr": 16.099999999999994,
+        "lower_fence": 45.85000000000001,
+        "upper_fence": 110.24999999999999,
+        "flagged_train": 51,
+        "flagged_scored": 51
+      },
+      "study_hours_per_week": {
+        "q1": 10.3,
+        "q3": 19.8,
+        "iqr": 9.5,
+        "lower_fence": -3.9499999999999993,
+        "upper_fence": 34.05,
+        "flagged_train": 58,
+        "flagged_scored": 58
+      },
+      "previous_score": {
+        "q1": 56.8,
+        "q3": 76.6,
+        "iqr": 19.799999999999997,
+        "lower_fence": 27.1,
+        "upper_fence": 106.29999999999998,
+        "flagged_train": 72,
+        "flagged_scored": 72
+      },
+      "assignment_completion_pct": {
+        "q1": 64.4,
+        "q3": 87.5,
+        "iqr": 23.099999999999994,
+        "lower_fence": 29.750000000000014,
+        "upper_fence": 122.14999999999999,
+        "flagged_train": 58,
+        "flagged_scored": 58
+      },
+      "internal_assessment_score": {
+        "q1": 54.1,
+        "q3": 75.8,
+        "iqr": 21.699999999999996,
+        "lower_fence": 21.550000000000004,
+        "upper_fence": 108.35,
+        "flagged_train": 51,
+        "flagged_scored": 51
+      },
+      "participation_score": {
+        "q1": 4.8,
+        "q3": 7.5,
+        "iqr": 2.7,
+        "lower_fence": 0.7499999999999991,
+        "upper_fence": 11.55,
+        "flagged_train": 0,
+        "flagged_scored": 0
+      },
+      "sleep_hours_per_day": {
+        "q1": 6.1,
+        "q3": 7.5,
+        "iqr": 1.4000000000000004,
+        "lower_fence": 3.999999999999999,
+        "upper_fence": 9.600000000000001,
+        "flagged_train": 81,
+        "flagged_scored": 81
+      },
+      "extracurricular_hours_per_week": {
+        "q1": 2.6,
+        "q3": 7.4,
+        "iqr": 4.800000000000001,
+        "lower_fence": -4.600000000000001,
+        "upper_fence": 14.600000000000001,
+        "flagged_train": 42,
+        "flagged_scored": 42
+      },
+      "failed_subjects": {
+        "q1": 0.0,
+        "q3": 1.0,
+        "iqr": 1.0,
+        "lower_fence": -1.5,
+        "upper_fence": 2.5,
+        "flagged_train": 702,
+        "flagged_scored": 702
+      }
+    },
+    "isolation_forest": {
+      "fitted_on": "training rows only",
+      "contamination": 0.02,
+      "flag_share_train": 0.02,
+      "flag_share_scored": 0.02,
+      "flagged_scored_rows": 300,
+      "flagged_class_impact": {
+        "Low": 142,
+        "Medium": 71,
+        "High": 87
+      }
+    },
+    "domain_invalid_values": "reported separately by validate_dataset; never merged with statistical outliers"
+  }
+}

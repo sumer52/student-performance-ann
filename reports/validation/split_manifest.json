@@ -1,0 +1,45 @@
+{
+  "dataset_sha256": "58142972568c40817207d13f7c58970de7b6ed6d2e50cc34aaca9ac7799f9074",
+  "seed": 42,
+  "strategy": "stratified",
+  "policy_used": "stratified row split",
+  "proportions_requested": {
+    "dev": 0.7,
+    "calibration": 0.15,
+    "evaluation": 0.15
+  },
+  "folds": 5,
+  "rows": 15000,
+  "partition_counts": {
+    "dev": 10500,
+    "calibration": 2250,
+    "evaluation": 2250
+  },
+  "partition_class_counts": {
+    "dev": {
+      "Low": 3465,
+      "Medium": 3570,
+      "High": 3465
+    },
+    "calibration": {
+      "Low": 743,
+      "Medium": 765,
+      "High": 742
+    },
+    "evaluation": {
+      "Low": 742,
+      "Medium": 765,
+      "High": 743
+    }
+  },
+  "group_overlap": {
+    "groups": 15000,
+    "groups_crossing_partitions": 0,
+    "duplicate_rows_with_repeats": 0
+  },
+  "manifest_sha256": "0074adf9fc404c33d12c350846c5c382770f21905cbcc5154a1964067bf37f4c",
+  "notes": [
+    "Partitions are derived from row hashes and labels only; outcomes are never used to place rows.",
+    "The historical 70/15/15 split from train.py is a named legacy benchmark, not an untouched test set."
+  ]
+}

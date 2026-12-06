@@ -1,0 +1,10 @@
+{
+  "run_id": "full-release",
+  "profile": "full",
+  "duration_seconds": 5071.94,
+  "champion": "logistic_regression",
+  "model_version": "v2.0.0-full-release",
+  "cv_macro_f1": 0.694339253947539,
+  "evaluation_macro_f1": 0.6802272151164122,
+  "artifacts": "runs\\full-release"
+}

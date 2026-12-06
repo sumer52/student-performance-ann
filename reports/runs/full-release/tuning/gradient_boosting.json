@@ -1,0 +1,101 @@
+{
+  "family": "gradient_boosting",
+  "study_name": "gradient_boosting-42",
+  "storage": "reports\\studies\\full-release.db",
+  "sampler": "TPESampler(multivariate=True)",
+  "sampler_seed": 42,
+  "search_space": [
+    "n_estimators",
+    "learning_rate",
+    "max_depth",
+    "min_samples_leaf",
+    "subsample"
+  ],
+  "trials_requested": 3,
+  "trials_completed": 3,
+  "trials_pruned": 0,
+  "trials_failed": 0,
+  "timeout_seconds": 600,
+  "elapsed_seconds": 512.89,
+  "budget_exhausted": false,
+  "budget_note": "all requested trials completed",
+  "best_params": {
+    "n_estimators": 100,
+    "learning_rate": 0.023406777359270506,
+    "max_depth": 6,
+    "min_samples_leaf": 13,
+    "subsample": 0.9124217733388136
+  },
+  "best_value": 0.6721459616065344,
+  "best_fold_scores": [
+    0.6901523236780097,
+    0.6637286053362543,
+    0.6590032682927299,
+    0.6736899684073426,
+    0.6741556423183351
+  ],
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 0.6558159600348283,
+      "params": {
+        "n_estimators": 150,
+        "learning_rate": 0.262516606324193,
+        "max_depth": 5,
+        "min_samples_leaf": 12,
+        "subsample": 0.7468055921327309
+      },
+      "duration_seconds": 260.36,
+      "fold_scores": [
+        0.6711120511498926,
+        0.6365246824939981,
+        0.6556993020134038,
+        0.6560093128529368,
+        0.6597344516639104
+      ]
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 0.6721459616065344,
+      "params": {
+        "n_estimators": 100,
+        "learning_rate": 0.023406777359270506,
+        "max_depth": 6,
+        "min_samples_leaf": 13,
+        "subsample": 0.9124217733388136
+      },
+      "duration_seconds": 157.74,
+      "fold_scores": [
+        0.6901523236780097,
+        0.6637286053362543,
+        0.6590032682927299,
+        0.6736899684073426,
+        0.6741556423183351
+      ]
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 0.6545107705951405,
+      "params": {
+        "n_estimators": 100,
+        "learning_rate": 0.27652378632447694,
+        "max_depth": 6,
+        "min_samples_leaf": 5,
+        "subsample": 0.7545474901621302
+      },
+      "duration_seconds": 94.18,
+      "fold_scores": [
+        0.6737078985993147,
+        0.6365686030929304,
+        0.6498219357868772,
+        0.6497467411817085,
+        0.6627086743148723
+      ]
+    }
+  ],
+  "objective": "mean development-fold macro F1",
+  "fit_boundary": "every candidate pipeline is fitted inside each fold's training rows only"
+}
