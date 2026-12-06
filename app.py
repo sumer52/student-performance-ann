@@ -1,35 +1,445 @@
-"""Simple Streamlit UI for interactive ANN inference."""
+"""Streamlit application: Overview · Predict · Batch · Model Insights · About/Data.
+
+Run with: streamlit run app.py
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+
+import numpy as np
+import pandas as pd
 import streamlit as st
-from inference import FEATURES, METADATA, predict_features
 
-st.set_page_config(page_title='Student Performance Predictor', page_icon='🎓', layout='centered')
-st.title('AI-Based Student Performance Risk Predictor')
-st.caption('Educational demo only — do not use as the sole basis for decisions about a student.')
-st.write('Enter the numeric features used during training. The model accepts values outside the observed dataset range, but flags them.')
+from student_performance import batch as batch_module
+from student_performance import ui
+from student_performance.schema import BY_NAME, FEATURE_NAMES, LABELS, SCHEMA_VERSION
+from student_performance.service import get_service
 
-with st.form('student_features'):
-    values = {}
-    left, right = st.columns(2)
-    for i, name in enumerate(FEATURES):
-        bounds = METADATA['feature_bounds'][name]
-        step = 1.0 if name in {'age', 'failed_subjects'} else 0.1
-        column = left if i % 2 == 0 else right
-        label = name.replace('_', ' ').title()
-        values[name] = column.number_input(
-            label, min_value=float(bounds['min']), max_value=float(bounds['max']),
-            value=float(bounds['median']), step=step, key=name,
-            help=f"Observed range in this dataset: {bounds['min']:g}–{bounds['max']:g}"
-        )
-    submitted = st.form_submit_button('Predict performance', type='primary')
+st.set_page_config(
+    page_title="Student Performance Predictor",
+    page_icon="🎓",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
 
-if submitted:
-    result = predict_features(values)
-    st.subheader(f"Predicted category: {result['predicted_category']}")
-    st.metric('Model confidence (uncalibrated)', f"{result['confidence']:.1%}")
-    st.write('Class probabilities')
-    for label, probability in result['probabilities'].items():
-        st.write(f'{label}: {probability:.1%}')
-        st.progress(probability)
-    if result['out_of_dataset_range_features']:
-        st.warning('Outside the supplied dataset ranges: ' + ', '.join(result['out_of_dataset_range_features']))
-    st.caption(result['confidence_note'])
+
+@st.cache_resource(show_spinner=False)
+def service():
+    return get_service()
+
+
+def _status() -> dict:
+    return service().status()
+
+
+def _ready() -> bool:
+    status = _status()
+    if not status["ready"]:
+        st.error("No validated model is available, so predictions are disabled.")
+        st.caption(status.get("reason", ""))
+        st.code("python -m student_performance.cli benchmark --config configs/full.yaml", language="bash")
+        return False
+    return True
+
+
+# ---------------------------------------------------------------------- Overview
+def page_overview() -> None:
+    ui.page_header("Student performance, explained",
+                   "An educational prototype that classifies a supplied performance category and shows "
+                   "which inputs moved the estimate.", status=_status())
+    run = ui.saved_run()
+    left, right = st.columns([1.6, 1])
+    with left:
+        st.markdown(
+            "This workspace turns a tabular student dataset into a reviewable experiment: a frozen "
+            "evaluation protocol, eight model families compared on identical folds, calibrated "
+            "probabilities, SHAP explanations and a release bundle whose checksums are verified before "
+            "serving.")
+        st.markdown("**What you can do here**")
+        st.markdown(
+            "- Generate a prediction for one synthetic student profile\n"
+            "- Score a CSV batch and download a report\n"
+            "- Inspect model comparison, calibration and data quality evidence\n"
+            "- Check provenance and the responsible-use limits")
+        st.page_link(PAGES["predict"], label="Generate a prediction", icon="🎯")
+    with right:
+        st.markdown("#### At a glance")
+        if run["available"]:
+            summary = run["evidence"]
+            st.metric("Champion", summary.get("champion", "n/a"))
+            st.metric("Development CV macro F1", f"{summary.get('cv_macro_f1', float('nan')):.3f}")
+            evaluation_f1 = summary.get("evaluation_macro_f1")
+            st.metric("Frozen evaluation macro F1",
+                      "n/a" if evaluation_f1 is None else f"{evaluation_f1:.3f}")
+            st.caption(f"Run `{summary.get('run_id')}` · {summary.get('duration_seconds')}s · "
+                       f"profile `{summary.get('profile')}`")
+        else:
+            ui.empty_state("No completed run found.",
+                           "Run the benchmark to create evidence; this screen never invents numbers.")
+    st.divider()
+    st.markdown("### Approved dataset")
+    quality = (run.get("data_quality") or {}).get("profile", {}) if run["available"] else {}
+    cols = st.columns(4)
+    cols[0].metric("Rows", f"{quality.get('rows', 0):,}" if quality else "n/a")
+    cols[1].metric("Features", len(FEATURE_NAMES))
+    cols[2].metric("Classes", len(LABELS))
+    cols[3].metric("Split", "70 / 15 / 15")
+    st.caption("Labels are supplied with the dataset; their generation method is undocumented. "
+               "Predictions describe model output, not a judgement about a student.")
+    if quality:
+        counts = quality.get("target_counts", {})
+        st.dataframe(pd.DataFrame([{"Class": label, "Rows": counts.get(label, 0)} for label in LABELS]),
+                     hide_index=True, use_container_width=True)
+
+
+# ----------------------------------------------------------------------- Predict
+def _current_inputs(values: dict) -> dict:
+    return {name: float(values[name]) for name in FEATURE_NAMES}
+
+
+def page_predict() -> None:
+    ui.page_header("Predict", "Enter one student profile, review the class probabilities and inspect the "
+                               "factors behind the estimate.", status=_status())
+    if not _ready():
+        return
+    st.caption("All fields are synthetic by default. Nothing you type is stored or sent anywhere except "
+               "to the local model.")
+
+    initial = st.session_state.get("prediction_inputs")
+    values = ui.grouped_feature_inputs(initial)
+    current = _current_inputs(values)
+
+    action, sample, reset = st.columns([2, 1, 1])
+    generate = action.button("Generate prediction", type="primary", use_container_width=True)
+    if sample.button("Load sample profile", use_container_width=True):
+        for name, value in ui.SYNTHETIC_SAMPLE.items():
+            st.session_state[f"feature_{name}"] = float(value)
+        st.session_state.pop("prediction", None)
+        st.session_state.pop("explanation", None)
+        st.rerun()
+    if reset.button("Reset form", use_container_width=True):
+        for name in FEATURE_NAMES:
+            st.session_state.pop(f"feature_{name}", None)
+        st.session_state.pop("prediction", None)
+        st.session_state.pop("explanation", None)
+        st.session_state.pop("prediction_inputs", None)
+        st.rerun()
+
+    if generate:
+        try:
+            with st.spinner("Scoring the profile…"):
+                prediction = service().predict(current)
+            st.session_state["prediction"] = prediction
+            st.session_state["prediction_inputs"] = current
+            st.session_state.pop("explanation", None)
+        except ValueError as exc:
+            st.error(f"That input could not be scored: {exc}")
+            st.caption("Correct the highlighted values and submit again. Valid entries are preserved.")
+        except Exception as exc:  # service failure must be actionable, never a traceback
+            st.error("The prediction service is temporarily unavailable. Your inputs have been kept.")
+            st.caption(f"Reason: {type(exc).__name__}. Retry when the model status shows 'verified bundle'.")
+
+    prediction = st.session_state.get("prediction")
+    if prediction:
+        stale = st.session_state.get("prediction_inputs") != current
+        st.divider()
+        ui.result_summary(prediction, stale=stale)
+        if not stale:
+            if st.button("Explain this prediction", use_container_width=False):
+                with st.spinner("Computing SHAP contributions…"):
+                    st.session_state["explanation"] = service().explain(current)
+            explanation = st.session_state.get("explanation")
+            if explanation:
+                st.divider()
+                ui.explanation_panel(explanation)
+                if st.button("Retry explanation"):
+                    st.session_state["explanation"] = service().explain(current)
+                    st.rerun()
+    else:
+        st.info("Nothing predicted yet. Generate a prediction to see the class probabilities and flags.")
+
+
+# ------------------------------------------------------------------------- Batch
+def _batch_template() -> str:
+    header = ",".join(["row_id"] + FEATURE_NAMES)
+    values = ",".join(str(ui.SYNTHETIC_SAMPLE[name]) for name in FEATURE_NAMES)
+    return f"{header}\nrow-1,{values}\n"
+
+
+def page_batch() -> None:
+    ui.page_header("Batch predictions", "Validate a CSV, review rejected rows, score the valid ones and "
+                                        "download a report that matches what you see.", status=_status())
+    if not _ready():
+        return
+    st.download_button("Download CSV template", data=_batch_template(),
+                       file_name="student-performance-template.csv", mime="text/csv")
+    st.caption("Required columns: " + ", ".join(FEATURE_NAMES) + ". Optional: row_id. "
+               "Limits: 5,000 rows, 2 MB, UTF-8. Extra or duplicated columns are rejected.")
+
+    upload = st.file_uploader("Upload a CSV", type=["csv"], accept_multiple_files=False,
+                              key="batch_upload")
+    if upload is None:
+        if st.session_state.get("batch_report"):
+            st.info("Previous results are still shown below. Upload a new file to replace them.")
+        else:
+            st.info("No file selected. Start from the template to keep the column names exact.")
+    else:
+        payload = upload.getvalue()
+        digest = hashlib.sha256(payload).hexdigest()
+        if st.session_state.get("batch_digest") != digest:
+            st.session_state["batch_digest"] = digest
+            st.session_state.pop("batch_report", None)
+            st.session_state.pop("batch_predictions", None)
+            st.session_state.pop("batch_parsed", None)
+        if st.session_state.get("batch_parsed") is None:
+            try:
+                parsed = batch_module.read_batch(payload, max_rows=5000)
+                st.session_state["batch_parsed"] = parsed
+            except batch_module.BatchError as exc:
+                st.error(f"The file was rejected: {exc}")
+                if exc.issues:
+                    st.dataframe(pd.DataFrame(exc.issues), hide_index=True, use_container_width=True)
+                st.caption("Fix the rows in the file and upload it again; nothing was processed.")
+                return
+        parsed = st.session_state["batch_parsed"]
+        summary = st.columns(4)
+        summary[0].metric("Rows", parsed["rows_received"])
+        summary[1].metric("Valid", parsed["rows_valid"])
+        summary[2].metric("Rejected", parsed["rows_rejected"])
+        summary[3].metric("Status", parsed["status"])
+        if parsed["columns_reordered"]:
+            st.caption("Column order differs from the template and was mapped by name.")
+        preview = pd.DataFrame(parsed["valid_rows"][:10])
+        st.markdown("#### Preview (first 10 valid rows)")
+        st.dataframe(preview, hide_index=True, use_container_width=True)
+        if st.button("Run batch prediction", type="primary", disabled=st.session_state.get("batch_report") is not None):
+            with st.spinner("Scoring rows…"):
+                predictions = service().predict_many(parsed["valid_rows"])
+                report = batch_module.build_report(
+                    parsed["valid_rows"], predictions,
+                    model_version=_status()["model_version"], schema_version=SCHEMA_VERSION,
+                    scope="all valid rows")
+            st.session_state["batch_predictions"] = predictions
+            st.session_state["batch_report"] = report
+            st.rerun()
+
+    report = st.session_state.get("batch_report")
+    if not report:
+        return
+    st.divider()
+    st.markdown(f"### Results · {report['record_count']} rows · model `{report['model_version']}`")
+    frame = pd.DataFrame(report["rows"])
+    left, right = st.columns([1, 1])
+    search = left.text_input("Search rows", placeholder="Filter by class, flag or row number")
+    sort_key = right.selectbox("Sort by", ["row", "confidence", "predicted_category"], index=0)
+    filtered = frame
+    if search:
+        mask = frame.astype(str).apply(lambda column: column.str.contains(search, case=False, na=False)).any(axis=1)
+        filtered = frame[mask]
+    filtered = filtered.sort_values(sort_key, ascending=sort_key == "row")
+    page_size = 25
+    total_pages = max(1, int(np.ceil(len(filtered) / page_size)))
+    page = st.number_input("Page", min_value=1, max_value=total_pages, value=1, step=1) if total_pages > 1 else 1
+    start = (int(page) - 1) * page_size
+    st.dataframe(filtered.iloc[start:start + page_size], hide_index=True, use_container_width=True)
+    st.caption(f"Showing rows {start + 1}–{min(start + page_size, len(filtered))} of {len(filtered)} "
+               f"(filtered from {len(frame)}). Rejected rows are never scored.")
+    scope = st.radio("Report scope", ["All valid rows", "Currently filtered rows"], horizontal=True)
+    selected = frame if scope == "All valid rows" else filtered
+    export = dict(report)
+    if scope != "All valid rows":
+        export_rows = selected.to_dict(orient="records")
+        export = {**report, "scope": f"filtered rows ({len(export_rows)})", "record_count": len(export_rows)}
+        export["csv"] = batch_module.build_report(
+            [{"row": index} for index in range(len(export_rows))],
+            [{"predicted_category": row["predicted_category"], "confidence": row["confidence"],
+              "probabilities": {label: row[f"prob_{label.lower()}"] for label in LABELS},
+              "uncertainty": {"abstained": bool(row["abstained"])},
+              "out_of_dataset_range_features": [value for value in str(row["range_flag"]).split(",") if value]}
+             for row in export_rows],
+            model_version=report["model_version"], schema_version=report["schema_version"],
+            scope=f"filtered rows ({len(export_rows)})")["csv"]
+    ui.download_buttons(export, "student-performance-batch")
+    st.caption(report["caveat"] + " " + report["retention"])
+    if st.button("Clear session"):
+        for key in ("batch_report", "batch_predictions", "batch_parsed", "batch_digest",
+                    "prediction", "prediction_inputs", "explanation"):
+            st.session_state.pop(key, None)
+        st.rerun()
+
+
+# ------------------------------------------------------------------- Model insights
+def page_insights() -> None:
+    ui.page_header("Model insights", "Every number here is read from stored evidence for one completed run.",
+                   status=_status())
+    run = ui.saved_run()
+    if not run["available"]:
+        ui.empty_state("No completed run yet.",
+                       "Run `python -m student_performance.cli benchmark` and reload this page.")
+        return
+    comparison = run.get("comparison") or {}
+    rows = comparison.get("rows", [])
+    evaluation = run.get("evaluation") or {}
+    st.caption(f"Run `{run['run'].get('run_id')}` · champion `{run['run'].get('champion')}` · "
+               f"model `{run['run'].get('model_version')}`")
+
+    st.markdown("### Model comparison (development cross-validation)")
+    if rows:
+        families = [row["family"] for row in rows]
+        chosen = st.multiselect("Filter families", families, default=families)
+        metric = st.selectbox("Sort development table by", ["cv_macro_f1_mean", "cv_accuracy_mean", "cv_log_loss_mean"],
+                             format_func=lambda value: value.replace("cv_", "").replace("_", " "))
+        table = pd.DataFrame([{
+            "Family": row["label"],
+            "CV macro F1": round(row["cv_macro_f1_mean"], 3) if row["cv_macro_f1_mean"] is not None else None,
+            "SD": round(row["cv_macro_f1_std"], 3) if row["cv_macro_f1_std"] else None,
+            "CV accuracy": round(row["cv_accuracy_mean"], 3) if row["cv_accuracy_mean"] is not None else None,
+            "CV log loss": round(row["cv_log_loss_mean"], 3) if row["cv_log_loss_mean"] is not None else None,
+            "Folds": row["folds"], "Trials": row["trials"], "Selected": row["selected"],
+        } for row in rows if row["family"] in chosen])
+        table = table.sort_values(metric.replace("cv_", "").replace("_mean", ""), ascending=False) \
+            if metric == "cv_macro_f1_mean" else table
+        st.dataframe(table, hide_index=True, use_container_width=True)
+        st.caption("Development cross-validation = selection estimates (folds were reused for selection). "
+                   "Frozen evaluation is reported separately below and was not used to choose the model.")
+        image = ui.repo_path(f"{run['base']}/figures/model_comparison.png")
+        if image.exists():
+            st.image(str(image), caption="Development CV macro F1 with fold standard deviation")
+            st.caption("Text alternative: " + "; ".join(
+                f"{row['label']} {row['cv_macro_f1_mean']:.3f}" for row in rows) + ".")
+    else:
+        ui.empty_state("No comparison table in this run's evidence.")
+
+    st.divider()
+    st.markdown("### Frozen evaluation")
+    if evaluation:
+        cols = st.columns(4)
+        cols[0].metric("Macro F1", f"{evaluation.get('macro_f1', 0):.3f}")
+        cols[1].metric("Accuracy", f"{evaluation.get('accuracy', 0):.3f}")
+        cols[2].metric("Log loss", f"{evaluation.get('log_loss', 0):.3f}")
+        cols[3].metric("Rows", evaluation.get("rows"))
+        per_class = pd.DataFrame([{"Class": label, **{key.capitalize(): round(value, 3)
+                                                      for key, value in stats.items()}}
+                                  for label, stats in evaluation.get("per_class", {}).items()])
+        st.dataframe(per_class, hide_index=True, use_container_width=True)
+        confusion = ui.repo_path(f"{run['base']}/figures/evaluation_confusion.png")
+        if confusion.exists():
+            st.image(str(confusion), caption="Confusion matrix — frozen evaluation partition")
+            raw = np.array(evaluation["confusion"]["raw"])
+            st.caption("Text alternative: " + "; ".join(
+                f"true {LABELS[i]} → {LABELS[j]}: {raw[i, j]}" for i in range(3) for j in range(3)) + ".")
+        reliability = ui.repo_path(f"{run['base']}/figures/calibration_reliability.png")
+        calibration = evaluation.get("calibration", {})
+        if reliability.exists():
+            st.markdown(f"**Calibration** — `{calibration.get('method')}` · log loss "
+                        f"{calibration.get('before_log_loss', float('nan')):.3f} → "
+                        f"{calibration.get('after_log_loss', float('nan')):.3f} · ECE "
+                        f"{calibration.get('before_ece', float('nan')):.3f} → "
+                        f"{calibration.get('after_ece', float('nan')):.3f}")
+            st.image(str(reliability), caption="Reliability plot (before vs after calibration)")
+        interval = evaluation.get("bootstrap_macro_f1", {})
+        st.caption(f"95% bootstrap interval for macro F1: {interval.get('lower', 0):.3f}–"
+                   f"{interval.get('upper', 0):.3f} (resampling unit: {interval.get('unit', 'student row')}).")
+    else:
+        ui.empty_state("This run skipped the evaluation partition.", "Use `cli evaluate --run-id` to score it.")
+
+    st.divider()
+    st.markdown("### Data quality and features")
+    profile = (run.get("data_quality") or {}).get("profile", {})
+    if profile:
+        st.dataframe(pd.DataFrame([{"Feature": name, **{key: stats[key] for key in ("min", "median", "max", "missing")}}
+                                   for name, stats in profile.get("feature_summary", {}).items()]),
+                     hide_index=True, use_container_width=True)
+        balance = ui.repo_path(f"{run['base']}/figures/class_balance.png")
+        if balance.exists():
+            st.image(str(balance), caption="Class balance in the approved dataset")
+    else:
+        ui.empty_state("No data-quality evidence in this run.")
+    importance = ui.repo_path(f"{run['base']}/figures/permutation_importance.png")
+    if importance.exists():
+        st.image(str(importance), caption="Permutation importance (macro F1, development fold 0, repetitions "
+                                          "from the run config)")
+    shap_image = ui.repo_path(f"{run['base']}/figures/shap_global.png")
+    if shap_image.exists():
+        st.image(str(shap_image), caption="Mean |SHAP| per feature per class, in probability units")
+    if run.get("ablation"):
+        st.markdown("#### Feature engineering ablation")
+        st.json(run["ablation"].get("results", {}), expanded=False)
+
+
+# ------------------------------------------------------------------ About / Data
+def page_about() -> None:
+    ui.page_header("About the data and model", "Provenance, provenance limits and how to reproduce the run.",
+                   status=_status())
+    st.markdown("### Target and prediction time")
+    st.markdown(
+        f"The target is `performance_category` with the fixed class order "
+        f"**{' · '.join(LABELS)}**. It is treated as nominal: the label order is never used as a numeric "
+        "score. The prediction moment is the end of the current reporting period, because "
+        "`internal_assessment_score` and assignment completion are same-period measures. This is "
+        "retrospective classification, not early warning.")
+    st.markdown("### Dataset")
+    st.markdown(
+        "`data/student_data.csv` — 15,000 rows, 10 numeric predictors and one identifier. The raw file is "
+        "tracked with DVC and never rewritten by the pipeline. Class counts are approximately balanced. "
+        "The label-generation process is not documented in the supplied material, so it must be treated "
+        "as unknown; it may be synthetic or rule-based.")
+    st.dataframe(pd.DataFrame([{"Feature": name, "Unit": BY_NAME[name].unit, "Group": BY_NAME[name].group,
+                                "Domain": f"{BY_NAME[name].minimum:g}–{BY_NAME[name].maximum:g}"}
+                               for name in FEATURE_NAMES]), hide_index=True, use_container_width=True)
+    st.markdown("### Model and release")
+    status = _status()
+    st.json({"model_version": status["model_version"], "mode": status["mode"],
+             "calibration": status["calibration_method"], "schema_version": SCHEMA_VERSION,
+             "ready": status["ready"]})
+    st.markdown("### Responsible use")
+    st.markdown(
+        "- This is an educational prototype, not a validated decision system.\n"
+        "- Never use it for admissions, streaming, discipline, scholarships or similar decisions.\n"
+        "- Probabilities are model outputs; high confidence is not evidence about a person.\n"
+        "- Explanations are associations in this model, not causes of a student's performance.\n"
+        "- Public demos use synthetic inputs; no student records are stored.")
+    st.markdown("### Reproduce")
+    st.code("\n".join([
+        "python -m student_performance.cli validate --config configs/full.yaml",
+        "python -m student_performance.cli benchmark --config configs/full.yaml",
+        "python -m student_performance.cli verify",
+        "streamlit run app.py",
+        "uvicorn api:app --host 127.0.0.1 --port 8000",
+    ]), language="bash")
+    run = ui.saved_run()
+    if run["available"]:
+        st.markdown("### Evidence files")
+        st.markdown("\n".join([
+            f"- Comparison: `{run['base']}/model_comparison.md`",
+            f"- Split manifest: `reports/splits/split_manifest.json`",
+            f"- Data card: `docs/data_card.md`",
+            f"- Model card: `docs/model_card.md`",
+            f"- Error analysis: `reports/error_analysis.md`",
+            f"- Evaluation: `reports/evaluation_report_v2.md`",
+        ]))
+    st.caption("API documentation is served at http://127.0.0.1:8000/docs when uvicorn is running.")
+
+
+PAGES = {
+    "overview": st.Page(page_overview, title="Overview", icon="🏠", url_path="overview", default=True),
+    "predict": st.Page(page_predict, title="Predict", icon="🎯", url_path="predict"),
+    "batch": st.Page(page_batch, title="Batch predictions", icon="📄", url_path="batch"),
+    "insights": st.Page(page_insights, title="Model insights", icon="📊", url_path="insights"),
+    "about": st.Page(page_about, title="About / Data", icon="ℹ️", url_path="about"),
+}
+
+with st.sidebar:
+    st.markdown("### Student performance")
+    st.caption("Educational prototype · three-class classifier")
+    status = _status()
+    st.caption(f"Model: `{status['model_version'] or 'not released'}`")
+    if status["mode"] == "legacy":
+        st.warning("Serving the legacy artifact. Run the benchmark to release a calibrated bundle.")
+    elif not status["ready"]:
+        st.error("Model unavailable")
+
+navigation = st.navigation(list(PAGES.values()), position="sidebar")
+navigation.run()
+del json
