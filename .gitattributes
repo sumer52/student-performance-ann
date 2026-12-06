@@ -1,2 +1,4 @@
 # DVC blobs are content-addressed: never rewrite their line endings
 .dvc-remote/** -text
+# Bundle bytes are hashed by manifest.json: never rewrite line endings or encoding
+models/** -text

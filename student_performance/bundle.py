@@ -58,10 +58,13 @@ def create_bundle(directory: Path, *, model: CalibratedModel, family: str, param
     directory.mkdir(parents=True, exist_ok=True)
     save_info = model.save(directory, stem="model")
     version = f"v2.0.0-{run_id}"
+    # newline="\n" keeps the bytes identical on every platform: the manifest hashes
+    # these files, and a checkout that rewrites CRLF would break the checksums.
     (directory / "schema.json").write_text(json.dumps(schema_payload(training_bounds), indent=2) + "\n",
-                                           encoding="utf-8")
-    (directory / "reference_profile.json").write_text(json.dumps(reference, indent=2) + "\n", encoding="utf-8")
-    (directory / "imputer.json").write_text(json.dumps(imputer, indent=2) + "\n", encoding="utf-8")
+                                           encoding="utf-8", newline="\n")
+    (directory / "reference_profile.json").write_text(json.dumps(reference, indent=2) + "\n", encoding="utf-8",
+                                                    newline="\n")
+    (directory / "imputer.json").write_text(json.dumps(imputer, indent=2) + "\n", encoding="utf-8", newline="\n")
     manifest = {
         "model_version": version,
         "bundle_schema": SCHEMA_VERSION,
@@ -104,7 +107,8 @@ def create_bundle(directory: Path, *, model: CalibratedModel, family: str, param
         if path.is_file() and path.name != "manifest.json":
             files[path.name] = {"sha256": sha256(path), "bytes": path.stat().st_size}
     manifest["files"] = files
-    (directory / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (directory / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8",
+                                            newline="\n")
     del artifacts
     return manifest
 
@@ -155,7 +159,8 @@ def activate(models_root: Path, version_dir: Path) -> dict:
         "activated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "run_id": manifest["run_id"],
     }
-    (models_root / "active.json").write_text(json.dumps(pointer, indent=2) + "\n", encoding="utf-8")
+    (models_root / "active.json").write_text(json.dumps(pointer, indent=2) + "\n", encoding="utf-8",
+                                               newline="\n")
     return pointer
 
 
