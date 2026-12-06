@@ -7,8 +7,12 @@ stages:
       - configs/full.yaml
       - student_performance
     outs:
-      - reports/validation
-      - reports/splits
+      # The reports are committed as release evidence, so DVC must not cache or
+      # remove them: `cache: false` keeps them as declared, git-tracked outputs.
+      - reports/validation:
+          cache: false
+      - reports/splits:
+          cache: false
 
   benchmark:
     desc: Full experiment (tuning, CV, calibration, evaluation, release bundle).
@@ -24,7 +28,8 @@ stages:
           - cv.folds
           - tuning.trials
     outs:
-      - reports/runs
+      - reports/runs:
+          cache: false
     metrics:
       - reports/current_run.json:
           cache: false
