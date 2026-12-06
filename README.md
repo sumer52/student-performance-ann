@@ -1,7 +1,12 @@
 # Student Performance ANN → Explainable Prediction System
 
-[![Tests](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml/badge.svg?branch=feature%2Fstudent-performance-mlops)](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml)
-[![Accessibility](https://img.shields.io/badge/axe--core-WCAG%202.2%20AA%20%C2%B7%200%20violations-0E7C6B)](docs/accessibility_audit.json)
+[![Tests](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml/badge.svg)](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml)
+[![axe-core audit](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsumer52%2Fstudent-performance-ann%2Fmain%2Fdocs%2Faccessibility_badge.json)](docs/accessibility_audit.json)
+
+*The Tests badge follows the default branch (it stays grey until the first run lands there). The
+audit badge is rendered from `docs/accessibility_badge.json`, which
+`scripts/build_audit_badge.py` derives from the committed axe reports — it counts findings in the
+six audited states and is not a WCAG conformance certificate.*
 
 An explainable, reproducible three-class student-performance classifier built from a 15,000-row
 tabular dataset: eight model families compared on identical folds, isolated calibration, a frozen
@@ -42,7 +47,7 @@ accessibility audit and a keyboard-only journey rather than an accessibility cla
 | Families | Dummy, Logistic Regression, Random Forest, XGBoost, LightGBM, SVM, Gradient Boosting, ANN |
 | Serving | One verified bundle → FastAPI, Streamlit, batch CSV, downloadable CSV/JSON reports |
 | Interface | Five Streamlit screens built from one design system (`student_performance/ui.py`): Material Symbols icons, hero/status chips, probability and factor meters, explicit focus rings |
-| Tests | 84 unit/integration/API/leakage tests (all passing) plus 7 Playwright browser journeys (including a keyboard-only pass) and 5 axe-core accessibility audits |
+| Tests | 88 unit/integration/API/leakage tests (all passing) plus 7 Playwright browser journeys (including a keyboard-only pass) and 5 axe-core accessibility audits |
 | Accessibility | axe-core 4.10.2 over WCAG 2.0–2.2 A/AA: **0 violations** on all six audited states in Chromium and Firefox; Tab/Enter-only journey, live-region result announcement |
 
 <!-- BENCHMARK_RESULTS -->
@@ -330,7 +335,9 @@ was not tested, are in [`docs/frontend_validation.md`](docs/frontend_validation.
 
 ## Accessibility
 
-Accessibility is measured, not asserted. `e2e/test_accessibility.py` injects a vendored axe-core 4.10.2
+Accessibility is measured, not asserted. The badge above is generated from the reports quoted in this
+section (`python scripts/build_audit_badge.py`), so it cannot drift into a stronger claim than the
+audit supports. `e2e/test_accessibility.py` injects a vendored axe-core 4.10.2
 into the running app and audits six rendered states — overview, predict form, prediction result,
 explanation, model insights, about — against the WCAG 2.0, 2.1 and 2.2 A/AA rule tags. The last run on
 both engines reported **zero violations**; the raw output is committed as
@@ -369,7 +376,7 @@ keyboard journey walks the predict screen but not batch upload, the insights fil
 
 | Layer | What it proves | How to run it |
 | --- | --- | --- |
-| `tests/` (84) | Feature contract, fold isolation, leakage probes, calibration, probability validity, bundle verification, batch validation, report escaping, monitoring states, API errors, service/bundle parity, and an end-to-end fit → export → reload → infer path | `python -m pytest -q` |
+| `tests/` (88) | Feature contract, fold isolation, leakage probes, calibration, probability validity, bundle verification, batch validation, report escaping, monitoring states, API errors, service/bundle parity, an end-to-end fit → export → reload → infer path, and badge/report consistency | `python -m pytest -q` |
 | `e2e/test_app.py` (7) | Navigation, prediction, explanation, rejected upload, batch download, 360 px layout, keyboard-only completion | `python -m pytest e2e -m browser -q` |
 | `e2e/test_accessibility.py` (5) | axe-core 4.10.2, WCAG 2.0–2.2 A/AA, six rendered states, zero serious/critical findings | same command, or the file on its own |
 | `cli verify` | Bundle checksums and every ledger row's evidence path | `python -m student_performance.cli verify` |
@@ -391,8 +398,8 @@ per-journey results live in [`docs/frontend_validation.md`](docs/frontend_valida
 `.github/workflows/tests.yml` runs byte-compilation, DVC dataset restore, validation, the unit suite,
 the bundle/ledger verification and the API container build on Python 3.13;
 `.github/workflows/benchmark.yml` is a manual full run that uploads evidence and never replaces a
-champion artifact. The badge above follows `feature/student-performance-mlops` because that is where
-the runs are; every run is recorded in [`docs/ci_status.md`](docs/ci_status.md).
+champion artifact. The Tests badge follows the default branch, so it reflects `main` once these
+commits land there; every run so far is recorded in [`docs/ci_status.md`](docs/ci_status.md).
 
 ## Repository map
 
@@ -407,7 +414,7 @@ student_performance/       package: schema, data, splits, features, models, tuni
   ui.py                    design system: tokens, hero, section headings, meters, badges
 .streamlit/config.toml     theme: colours, Inter typography, radii, chart palette
 e2e/                       Playwright journeys, axe-core audits, vendored axe-core, screenshots
-scripts/                   build_ledger.py, measure_frontend.py, verify_api.sh
+scripts/                   build_ledger.py, build_audit_badge.py, measure_frontend.py, verify_api.sh
 configs/                   full and smoke profiles
 reports/                   runs, validation, splits, legacy evidence, markdown reports
 models/                    legacy artifact + active v2 bundles

@@ -64,7 +64,7 @@ Material Symbols icons everywhere an emoji used to be. `DESIGN.md` documents the
 
 Both engines were re-run against the redesigned app on port 8523 with the results above, and every
 screenshot in `docs/screenshots/` and `docs/screenshots/firefox/` was regenerated from those runs. Unit
-suite: `84 passed`.
+suite: `88 passed`.
 
 Three defects surfaced while re-running the journeys and were fixed in the same pass:
 
@@ -143,6 +143,12 @@ Raw output: `docs/accessibility_audit.json` (Chromium) and `docs/accessibility_a
 with axe version, rule tags, timestamp and, for any finding, its impact, target selector and failure
 summary. The test fails on `serious` or `critical` impact and records lower impacts so they cannot pass
 unnoticed.
+
+The README badge is generated from those two files by `python scripts/build_audit_badge.py`, which
+writes `docs/accessibility_badge.json` (a shields.io endpoint document): the label names the rule set,
+the message is the violation count over the audited states, and the worse engine wins so one browser
+cannot hide the other's findings. `tests/test_audit_badge.py` fails when the committed badge no longer
+matches the committed reports, so the badge cannot drift into a claim the audit does not support.
 
 ### Findings and fixes
 

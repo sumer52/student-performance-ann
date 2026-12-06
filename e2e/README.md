@@ -42,6 +42,15 @@ The run writes `docs/accessibility_audit.json` (Chromium) or
 violation with its impact, target selector and failure summary. Any `serious` or `critical`
 violation fails the test; lower impacts are recorded in the report so they cannot disappear quietly.
 
+After both engine runs, refresh the README badge from the reports:
+
+```bash
+python scripts/build_audit_badge.py     # writes docs/accessibility_badge.json
+```
+
+`tests/test_audit_badge.py` fails when that committed badge no longer matches the reports, so the
+badge cannot outlive the evidence behind it.
+
 Chromium 140 and Firefox 141 have both run the full suite green (12 passed each: 7 journeys and 5
 audits, 78 s and 179 s on this host) with zero axe violations; `docs/frontend_validation.md` records
 the per-journey result. WebKit has not been run. axe checks machine-detectable rules only; the
