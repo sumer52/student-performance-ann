@@ -7,6 +7,7 @@ helpers instead of hand-rolling HTML, so one change restyles every screen.
 from __future__ import annotations
 
 import json
+from html import escape
 from pathlib import Path
 from typing import Any
 
@@ -189,6 +190,33 @@ code, kbd, pre code { color: #0B4F46 !important; }
 }
 [data-testid="stMultiSelect"] span[data-baseweb="tag"] svg { fill: #0B5F53; }
 [data-testid="stRadio"] label { font-weight: 550; }
+
+/* Keyboard focus: Streamlit rings buttons but not inputs or nav links ---- */
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--sp-brand); outline-offset: 2px;
+}
+[data-testid="stSidebarNav"] a:focus-visible, [data-testid="stSidebarNav"] a:focus {
+  outline: 2px solid var(--sp-brand); outline-offset: 2px; border-radius: 8px;
+}
+/* The scrollable main region is a tab stop (it scrolls with the arrow keys), so
+   it needs a focus ring of its own. */
+main:focus-visible, [data-testid="stMain"]:focus-visible {
+  outline: 2px solid var(--sp-brand); outline-offset: -2px;
+}
+/* The default teal ring is invisible on a teal primary button: give it an ink ring. */
+[data-testid="stBaseButton-primary"]:focus-visible, [data-testid="stBaseButton-primaryFormSubmit"]:focus-visible {
+  outline: 2px solid var(--sp-ink); outline-offset: 3px;
+}
+[data-testid="stNumberInput"] > div > div:focus-within, .stNumberInput > div > div:focus-within {
+  border-color: var(--sp-brand) !important;
+  box-shadow: 0 0 0 3px rgba(14, 124, 107, .22);
+}
+
+/* Visually hidden live region used to announce results ------------------- */
+.sp-live {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 
 /* Tables and downloads -------------------------------------------------- */
 [data-testid="stDataFrame"] { border-radius: 12px; overflow: hidden; border: 1px solid var(--sp-line); }
@@ -437,6 +465,18 @@ def figure(path: Path | str, caption: str, alt: str | None = None) -> None:
     an explicit description; the caption stays the visible label.
     """
     st.image(str(path), caption=caption, alt=alt or caption, width="stretch")
+
+
+def announce(placeholder, text: str) -> None:
+    """Write a polite live-region announcement into an `st.empty()` slot.
+
+    The slot is rendered before the form, so on a rerun the same element is
+    updated rather than a new hidden node appearing; screen readers announce a
+    changed `role="status"` region, not a freshly mounted one.
+    """
+    placeholder.markdown(
+        f"<div class='sp-live' role='status' aria-live='polite' aria-atomic='true'>{escape(text)}</div>",
+        unsafe_allow_html=True)
 
 
 def empty_state(message: str, hint: str = "") -> None:

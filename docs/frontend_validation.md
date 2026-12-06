@@ -23,9 +23,10 @@ SPA_UI_URL=http://127.0.0.1:8520 python -m pytest e2e -m browser -q             
 SPA_BROWSER=firefox SPA_UI_URL=http://127.0.0.1:8520 python -m pytest e2e -m browser -q
 ```
 
-Results after the visual redesign: `6 passed in 52.76s` (Chromium) and `6 passed in 127.64s`
-(Firefox). The engine is selected with `SPA_BROWSER`; screenshots from a non-default engine are written
-to `docs/screenshots/<engine>/`, so the committed set stays one consistent browser.
+Results after the keyboard journey: `12 passed in 78.06s` (Chromium) and `12 passed in 179.30s`
+(Firefox) — 7 journeys and 5 accessibility audits per engine. The engine is selected with
+`SPA_BROWSER`; screenshots from a non-default engine are written to `docs/screenshots/<engine>/`, so
+the committed set stays one consistent browser.
 
 | Test | What it proves |
 | --- | --- |
@@ -35,6 +36,7 @@ to `docs/screenshots/<engine>/`, so the committed set stays one consistent brows
 | `test_batch_rejection_is_explained` | A CSV missing required columns is rejected with a message and nothing is scored; screenshot `04-batch-rejected` |
 | `test_valid_batch_and_download` | A valid CSV is validated, scored, and the CSV report downloads with a `.csv` filename; screenshot `05-batch-results` |
 | `test_phone_width_layout_has_no_horizontal_overflow` | At 360 px wide the predict page does not scroll horizontally; screenshot `06-predict-phone-360` |
+| `test_keyboard_only_prediction` | Tab reaches all 10 fields in reading order with a visible focus ring, ArrowUp edits each value, Enter submits, and the result is announced in a live region; screenshot `07-keyboard-focus` |
 
 ## Screenshots in this repository
 
@@ -51,6 +53,7 @@ journeys were then re-run on Firefox and wrote their captures to `docs/screensho
 | `05-batch-results.png` | Batch results table, report scope and download buttons |
 | `05-about.png` | About / Data screen with provenance and responsible-use limits |
 | `06-predict-phone-360.png` | Predict page at 360 px width |
+| `07-keyboard-focus.png` | Predict form completed with the keyboard, Generate prediction focused (ink focus ring) |
 
 ## Visual redesign pass (2026-12-07)
 
@@ -101,8 +104,9 @@ running server, model bundle and test file; nothing in the application changed b
 | `test_batch_rejection_is_explained` | pass | pass |
 | `test_valid_batch_and_download` | pass | pass |
 | `test_phone_width_layout_has_no_horizontal_overflow` | pass | pass |
+| `test_keyboard_only_prediction` | pass | pass |
 | Accessibility audits (`test_accessibility.py`, below) | 5 pass | 5 pass |
-| Whole run | 11 passed in 73.61s | 11 passed in 195.58s |
+| Whole run | 12 passed in 78.06s | 12 passed in 179.30s |
 
 What the Firefox run establishes: the same labels, headings and download names resolve, the
 rejection message and result tables render, the batch CSV download still produces a `.csv` file, and
@@ -153,6 +157,48 @@ The first run against the redesigned interface failed with **5 violations across
 The re-run is green on both engines. The fixes are visual/structural only: the journey suite still
 passes unchanged on both browsers, and the committed screenshots were regenerated afterwards.
 
+## Keyboard-only journey
+
+`test_keyboard_only_prediction` drives the predict form with the keyboard alone — no clicks, no
+`fill()`, no mouse scroll — and asserts the whole path end to end:
+
+* **Reachability and order.** Tab alone reaches Generate prediction; along the way all 10 feature
+  inputs are focused exactly once, in document order (`inputIndex` 0–9). The form's theme groups are
+  walked top to bottom and, inside each group, each column top to bottom, so focus order matches the
+  visual reading order of the two-column layout rather than jumping between columns.
+* **Visible focus.** Every stop is checked against a focus-indicator probe: the element or one of its
+  four ancestors must have a non-`none` `box-shadow` ring or a non-zero outline. The list of stops
+  covers the skip link, sidebar navigation, heading anchors, help buttons, inputs and the three action
+  buttons.
+* **Editing.** Each input is changed with ArrowUp (the native stepper, always inside the declared
+  range) and the value must change before focus moves on; the values are then committed by Streamlit
+  on blur, so the submitted form is the one the keyboard built.
+* **Submission and announcement.** Enter on the focused primary button generates the prediction; the
+  heading `Predicted category: …` appears and a `role="status"` / `aria-live="polite"` region carries
+  the same category with its confidence, so the result is announced without moving focus.
+
+### Defects this journey found and fixed
+
+A probe of the focus indicator before writing the assertions showed three gaps the mouse journeys could
+never reveal:
+
+| Element | Before | Fix |
+| --- | --- | --- |
+| Number inputs (10) | No outline and no ring on the input or its wrapper; a keyboard user could not see which field had focus | teal outline on `input:focus-visible` plus a teal `:focus-within` ring on the number-input wrapper |
+| Sidebar navigation links | Only a faint background tint on focus | 2 px teal outline with 2 px offset |
+| Scrollable main region | Focusable (arrow keys scroll it) but no indicator | inset teal outline |
+| Primary button | Streamlit's teal ring was invisible against the teal fill | ink outline with 3 px offset, visible in `07-keyboard-focus.png` |
+| Result region | Painted only; nothing announced | `ui.announce()` writes to a polite live region rendered before the form, so the same node is updated on rerun |
+
+### What the keyboard journey does not cover
+
+* It exercises the predict screen only; batch upload, the insights filters and the download buttons
+  are reached by mouse in their own journeys and were not tab-walked.
+* It checks that a live region exists, is polite and carries the result text. Whether a specific screen
+  reader speaks it — and how it sounds — needs an assistive-technology session, which has not been run.
+* Arrow keys are used for editing; free typing is covered indirectly (Streamlit commits typed values on
+  blur, which the journey triggers by tabbing away).
+
 ### What the audit does not cover
 
 * axe checks machine-detectable rules; it cannot judge whether a label is meaningful, whether reading
@@ -172,8 +218,8 @@ click-to-result time, including the caveats that apply to local single-user meas
 * **Third engine.** WebKit (Safari) was not installed or run, so behaviour there is unverified.
 * **Screen-reader session.** No assistive-technology walkthrough has been performed; the axe audit
   (above) is the automated evidence and does not substitute for one.
-* **Keyboard-only walkthrough** beyond what the tests do (they click and type, they do not tab through
-  every control).
+* **Keyboard-only walkthrough of the other screens.** The predict form is walked end to end by
+  `test_keyboard_only_prediction`; batch upload, insights filters and downloads were not tab-walked.
 * **WCAG conformance claim.** Passing axe at A/AA is not a certification; only the audited rules on the
   audited states were tested.
 * **Load or concurrency testing.** The UI is a single-user demonstration.

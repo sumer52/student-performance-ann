@@ -133,6 +133,97 @@ def test_valid_batch_and_download(page, tmp_path):
     assert template  # the template download button exists
 
 
+FOCUS_STATE = r"""() => {
+  const el = document.activeElement;
+  if (!el || el === document.body) return null;
+  const ring = (node) => {
+    for (let n = node, i = 0; n && i < 4; n = n.parentElement, i++) {
+      const cs = getComputedStyle(n);
+      if (cs.boxShadow && cs.boxShadow !== 'none') return 'box-shadow';
+      if (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) return 'outline';
+    }
+    return '';
+  };
+  const inputs = Array.from(document.querySelectorAll('input[type=number]'));
+  const headings = Array.from(document.querySelectorAll('h3'));
+  const groupIndex = headings.filter((h) => h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING).length;
+  const rect = el.getBoundingClientRect();
+  const raw = el.getAttribute('aria-label') || el.innerText || el.value || '';
+  return {
+    tag: el.tagName,
+    type: el.type || '',
+    name: raw.replace(/\s+/g, ' ').trim().slice(0, 60),
+    top: Math.round(rect.top + window.scrollY),
+    left: Math.round(rect.left),
+    indicator: ring(el),
+    inputIndex: inputs.indexOf(el),
+    groupIndex,
+    value: el.value ?? null,
+  };
+}"""
+
+
+def test_keyboard_only_prediction(page):
+    """Complete the predict form with the keyboard alone.
+
+    Proves three things a mouse-driven journey cannot: every control is reachable
+    with Tab in DOM/reading order, each stop shows a visible focus indicator, and
+    Enter on the focused submit button produces a result that is announced through
+    a polite live region rather than only painted on screen.
+    """
+    _open(page, "predict")
+    page.evaluate("window.scrollTo(0, 0)")
+
+    stops: list[dict] = []
+    fields: list[dict] = []
+    for _ in range(140):
+        page.keyboard.press("Tab")
+        state = page.evaluate(FOCUS_STATE)
+        if state is None:  # Tab wrapped past the last control: keep going, do not record
+            continue
+        stops.append(state)
+        if state["tag"] == "INPUT" and state["type"] == "number":
+            before = state["value"]
+            page.keyboard.press("ArrowUp")  # keyboard stepper, always inside the valid range
+            page.wait_for_timeout(250)
+            after = page.evaluate("document.activeElement.value")
+            assert after != before, f"{state['name']} did not respond to ArrowUp (stuck at {before})"
+            state["value"] = after
+            fields.append(state)
+        # innerText carries the material icon ligature; the accessible name does not.
+        if state["tag"] == "BUTTON" and state["name"].endswith("Generate prediction"):
+            break
+    else:
+        pytest.fail("Tab never reached the Generate prediction button")
+
+    assert len(fields) == 10, f"expected the 10 feature inputs, reached {len(fields)}"
+    assert [f["inputIndex"] for f in fields] == list(range(10)), \
+        "form fields were not reached in document order"
+    # Reading order: the form is grouped by theme, and each group is two columns.
+    # Tab order must therefore walk group blocks top to bottom, and within a group
+    # each column top to bottom.
+    group_ids = [field["groupIndex"] for field in fields]
+    assert group_ids == sorted(group_ids), f"theme groups are out of order: {group_ids}"
+    columns: dict[tuple[int, int], list[int]] = {}
+    for field in fields:
+        columns.setdefault((field["groupIndex"], field["left"]), []).append(field["top"])
+    for (group, left), tops in columns.items():
+        assert tops == sorted(tops), f"group {group}, column x={left} is out of reading order: {tops}"
+    group_heading_tops = page.evaluate("Array.from(document.querySelectorAll('h3')).map((h) => Math.round(h.getBoundingClientRect().top + window.scrollY))")
+    assert group_heading_tops == sorted(group_heading_tops), f"group headings are not in visual order: {group_heading_tops}"
+
+    unmarked = [stop["name"] or stop["tag"] for stop in stops if not stop["indicator"]]
+    assert not unmarked, f"no visible focus indicator on: {unmarked}"
+
+    _shot(page, "07-keyboard-focus")
+    page.keyboard.press("Enter")
+    page.wait_for_selector("text=Predicted category", timeout=60000)
+    heading = page.get_by_role("heading", name="Predicted category", exact=False).first.inner_text()
+    announced = page.locator("[role='status']").first.inner_text()
+    assert "Prediction ready" in announced, announced
+    assert heading.split(":")[-1].strip() in announced, (heading, announced)
+
+
 def test_phone_width_layout_has_no_horizontal_overflow(page):
     page.set_viewport_size({"width": 360, "height": 780})
     _open(page, "predict")

@@ -19,9 +19,10 @@ Environment:
 | `SPA_BROWSER` | `chromium` | Browser channel |
 
 Covered journeys: navigation across all five screens, sample-profile prediction, explanation
-panel, rejected CSV, successful batch with a downloaded report, and a 360px-wide layout check for
-horizontal overflow. Screenshots are written to `docs/screenshots/` for Chromium and to
-`docs/screenshots/<engine>/` for any other engine, so the committed set stays one browser.
+panel, rejected CSV, successful batch with a downloaded report, a 360px-wide layout check for
+horizontal overflow, and a keyboard-only run through the predict form. Screenshots are written to
+`docs/screenshots/` for Chromium and to `docs/screenshots/<engine>/` for any other engine, so the
+committed set stays one browser.
 
 ## Accessibility audit
 
@@ -41,7 +42,8 @@ The run writes `docs/accessibility_audit.json` (Chromium) or
 violation with its impact, target selector and failure summary. Any `serious` or `critical`
 violation fails the test; lower impacts are recorded in the report so they cannot disappear quietly.
 
-Chromium 140 and Firefox 141 have both run the full suite green (11 passed each: 6 journeys and 5
-audits, 74 s and 196 s on this host) with zero axe violations; `docs/frontend_validation.md` records
-the per-journey result. WebKit has not been run. axe checks machine-detectable rules only — the
-manual keyboard and screen-reader pass remains outstanding and is listed as such.
+Chromium 140 and Firefox 141 have both run the full suite green (12 passed each: 7 journeys and 5
+audits, 78 s and 179 s on this host) with zero axe violations; `docs/frontend_validation.md` records
+the per-journey result. WebKit has not been run. axe checks machine-detectable rules only; the
+keyboard path is covered by `test_keyboard_only_prediction`, but no screen-reader session has been
+performed and that remains listed as outstanding.

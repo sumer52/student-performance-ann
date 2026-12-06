@@ -123,9 +123,14 @@ Targets: 44px minimum touch height for primary actions; 200% zoom must not clip 
 ## Accessibility targets (WCAG 2.2 AA)
 
 Semantic page titles and heading levels; persistent input labels with units; keyboard-reachable
-controls in reading order; visible focus from the theme; text alternatives under every chart; error
-messages that name the field and keep the valid values; reduced motion respected (Streamlit's default
-transitions only).
+controls in reading order; a visible focus ring on every stop; text alternatives under every chart;
+error messages that name the field and keep the valid values; reduced motion respected (Streamlit's
+default transitions only).
+
+Focus is explicit rather than inherited: inputs, the sidebar navigation and the scrollable main region
+get a 2 px teal outline (the main region inset, since it is the scroll container), and the primary
+button — where Streamlit's teal ring vanished against the teal fill — gets an ink outline with a 3 px
+offset. `07-keyboard-focus.png` shows the primary button focused after a keyboard-only pass.
 
 Contrast of the rendered tokens, calculated from the hex values: ink on canvas 17.4:1, muted on canvas
 5.2:1, white on brand 5.1:1, eyebrow text 6.6:1, inline code 8.6:1, class badges 4.6–8.8:1.
@@ -136,8 +141,15 @@ screens; the run is green on Chromium and Firefox with zero violations, and the 
 in `docs/accessibility_audit.json` and `docs/accessibility_audit-firefox.json`. The audit found and
 fixed three real defects: caption text was dimmed to 60 % opacity by Streamlit's default (below the
 4.5:1 ratio for small text), the eyebrow pill used brand teal on its own tint (3.2:1), and the six
-evidence figures had no `alt` text. axe covers machine-checkable rules only; the manual keyboard and
-screen-reader pass is still outstanding and is recorded as such in `docs/frontend_validation.md`.
+evidence figures had no `alt` text.
+
+**Keyboard journey.** `test_keyboard_only_prediction` completes the predict form with Tab, ArrowUp and
+Enter only: it asserts every field is reached once in document order with a visible focus indicator,
+that the edits commit, and that Enter produces a result announced through a `role="status"` live region
+(`ui.announce()`, written into an `st.empty()` slot so the same node is updated on rerun rather than a
+hidden node being mounted). That journey is what added the focus rings above; it runs on Chromium and
+Firefox. axe covers machine-checkable rules only, and no screen-reader session has been run — both
+limits are recorded in `docs/frontend_validation.md`.
 
 ## Framework limitations recorded
 

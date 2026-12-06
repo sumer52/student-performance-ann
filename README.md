@@ -23,7 +23,7 @@ and a five-screen Streamlit application behind one shared FastAPI contract.
 | Model selection | Mean development-fold macro F1 with a predeclared tie rule; evaluation rows never consulted |
 | Families | Dummy, Logistic Regression, Random Forest, XGBoost, LightGBM, SVM, Gradient Boosting, ANN |
 | Serving | One verified bundle → FastAPI, Streamlit, batch CSV, downloadable CSV/JSON reports |
-| Tests | 84 unit/integration/API/leakage tests (all passing) plus 6 Playwright browser journeys and 5 axe-core accessibility audits |
+| Tests | 84 unit/integration/API/leakage tests (all passing) plus 7 Playwright browser journeys (including a keyboard-only pass) and 5 axe-core accessibility audits |
 
 <!-- BENCHMARK_RESULTS -->
 

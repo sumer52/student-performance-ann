@@ -110,6 +110,7 @@ def page_predict() -> None:
         return
     st.caption("All fields are synthetic by default. Nothing you type is stored or sent anywhere except "
                "to the local model.")
+    announcer = st.empty()  # polite live region: keyboard users hear the result without moving focus
 
     initial = st.session_state.get("prediction_inputs")
     values = ui.grouped_feature_inputs(initial)
@@ -153,6 +154,10 @@ def page_predict() -> None:
         st.divider()
         ui.result_summary(prediction, stale=stale)
         if not stale:
+            status_word = "low confidence" if prediction["uncertainty"]["abstained"] else "confident"
+            ui.announce(announcer, f"Prediction ready: {prediction['predicted_category']}. "
+                                   f"Confidence {prediction['confidence']:.1%}, {status_word}. "
+                                   "Class probabilities and top factors follow below.")
             if st.button("Explain this prediction", width="content",
                          icon=":material/account_tree:"):
                 with st.spinner("Computing SHAP contributions…"):
