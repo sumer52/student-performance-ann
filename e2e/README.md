@@ -45,7 +45,7 @@ violation fails the test; lower impacts are recorded in the report so they canno
 After both engine runs, refresh the README badge from the reports:
 
 ```bash
-python scripts/build_audit_badge.py     # writes docs/accessibility_badge.json
+python scripts/build_audit_badge.py     # writes docs/accessibility_badge.svg
 ```
 
 `tests/test_audit_badge.py` fails when that committed badge no longer matches the reports, so the

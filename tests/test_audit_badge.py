@@ -6,12 +6,19 @@ from pathlib import Path
 
 import pytest
 
-from student_performance.accessibility import BADGE, DOCS, badge_problems, collect
+from student_performance.accessibility import (
+    BADGE,
+    CLEAN_COLOUR,
+    DOCS,
+    FAILING_COLOUR,
+    badge_problems,
+    collect,
+    svg,
+)
 
 
 def _report(violations_per_screen: dict[str, int]) -> dict:
     return {
-        "schemaVersion": 1,
         "screens": [
             {
                 "screen": screen,
@@ -19,7 +26,7 @@ def _report(violations_per_screen: dict[str, int]) -> dict:
                 "violations": [{"id": f"rule-{index}"} for index in range(count)],
             }
             for screen, count in violations_per_screen.items()
-        ],
+        ]
     }
 
 
@@ -33,24 +40,35 @@ def test_badge_counts_the_worst_engine_and_the_audited_states(tmp_path):
 
     badge = collect(tmp_path)
 
-    # Two findings in one engine are reported, not averaged away, and states are unioned.
+    # Two findings in one engine are reported, not averaged away; states are unioned.
     assert badge["message"] == "2 violations / 3 states"
-    assert badge["color"] == "red"
-    assert badge["label"].startswith("axe-core")
+    assert badge["colour"] == FAILING_COLOUR
+    assert "axe-core" in badge["label"]
 
 
-def test_badge_is_green_only_when_every_engine_is_clean(tmp_path):
+def test_badge_is_clean_only_when_every_engine_is_clean(tmp_path):
     _write(tmp_path, "accessibility_audit.json", _report({"overview": 0, "predict-form": 0}))
 
     badge = collect(tmp_path)
 
     assert badge["message"] == "0 violations / 2 states"
-    assert badge["color"] == "brightgreen"
+    assert badge["colour"] == CLEAN_COLOUR
 
 
 def test_badge_without_reports_is_an_error(tmp_path):
     with pytest.raises(FileNotFoundError):
         collect(tmp_path)
+
+
+def test_svg_carries_the_audit_text_and_colour(tmp_path):
+    _write(tmp_path, "accessibility_audit.json", _report({"overview": 0}))
+
+    markup = svg(collect(tmp_path))
+
+    assert markup.startswith("<svg")
+    assert "axe-core" in markup and "0 violations / 1 state" in markup
+    assert CLEAN_COLOUR in markup
+    assert 'role="img"' in markup and "<title>" in markup
 
 
 def test_committed_badge_matches_the_committed_reports():

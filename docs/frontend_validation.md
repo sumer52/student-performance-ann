@@ -64,7 +64,7 @@ Material Symbols icons everywhere an emoji used to be. `DESIGN.md` documents the
 
 Both engines were re-run against the redesigned app on port 8523 with the results above, and every
 screenshot in `docs/screenshots/` and `docs/screenshots/firefox/` was regenerated from those runs. Unit
-suite: `88 passed`.
+suite: `89 passed`.
 
 Three defects surfaced while re-running the journeys and were fixed in the same pass:
 
@@ -145,10 +145,12 @@ summary. The test fails on `serious` or `critical` impact and records lower impa
 unnoticed.
 
 The README badge is generated from those two files by `python scripts/build_audit_badge.py`, which
-writes `docs/accessibility_badge.json` (a shields.io endpoint document): the label names the rule set,
-the message is the violation count over the audited states, and the worse engine wins so one browser
-cannot hide the other's findings. `tests/test_audit_badge.py` fails when the committed badge no longer
-matches the committed reports, so the badge cannot drift into a claim the audit does not support.
+writes `docs/accessibility_badge.svg`: the label names the rule set, the message is the violation
+count over the audited states, and the worse engine wins so one browser cannot hide the other's
+findings. The SVG is committed and served from the repository, so it renders on the feature branch
+and on `main` without a third-party badge service. `tests/test_audit_badge.py` fails when the
+committed badge no longer matches the committed reports, so the badge cannot drift into a claim the
+audit does not support.
 
 ### Findings and fixes
 
