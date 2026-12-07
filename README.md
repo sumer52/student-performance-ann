@@ -2,6 +2,7 @@
 
 [![Tests](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml/badge.svg)](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml)
 [![axe-core audit](docs/accessibility_badge.svg)](docs/accessibility_audit.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0E7C6B.svg)](LICENSE)
 
 *The Tests badge follows the default branch (it stays grey until the first run lands there). The
 audit badge is a committed SVG that `scripts/build_audit_badge.py` generates from the axe reports in
@@ -33,6 +34,7 @@ accessibility audit and a keyboard-only journey rather than an accessibility cla
 | [Operations](#operations) | Bundles, rollback, drift, tracking, runbook |
 | [Tests and CI](#tests-and-ci) · [Repository map](#repository-map) | How to verify it, and where everything lives |
 | [Limitations](#limitations) · [Documentation](#documentation) | What it cannot do, and the full document set |
+| [License](#license) | MIT for the code in this repository, and what it does not cover |
 
 ---
 
@@ -454,3 +456,18 @@ docs/                      data card, model card, runbook, ledger, API examples,
 | [`docs/ci_status.md`](docs/ci_status.md) | CI runs, jobs and the bundle-newline failure kept for the record |
 | [`docs/upgrade_status.csv`](docs/upgrade_status.csv) | 65-row ledger with status, paths, commands and evidence |
 | [`docs/implementation_plan.md`](docs/implementation_plan.md) | Protocol, architecture and deviations |
+| [`LICENSE`](LICENSE) | MIT terms for the code in this repository |
+
+## License
+
+Released under the [MIT License](LICENSE) — © 2026 sumer52. The grant covers the source code,
+configuration, tests, documentation and the reports and model bundle produced by that code.
+
+Two things sit outside it, so check before redistributing:
+
+* `data/student_data.csv` itself is gitignored and only referenced by the DVC pointer
+  `data/student_data.csv.dvc`; its provenance is undocumented (see
+  [Data and target provenance](#data-and-target-provenance)), so the MIT grant makes no claim about
+  the rights to that file or to the model trained on it.
+* `e2e/vendor/axe.min.js` is axe-core, licensed MPL-2.0, with its licence text beside it in
+  `e2e/vendor/axe-core.LICENSE`.
