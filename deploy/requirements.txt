@@ -1,0 +1,14 @@
+# Runtime-only set for the hosted Streamlit app (deploy/cloud_app.py).
+#
+# The released bundle serves a scikit-learn pipeline, so the interface needs only
+# these packages. TensorFlow, XGBoost, LightGBM, MLflow, DVC, Optuna, Jupyter and
+# pytest are used by training, experiments and tests, never by the UI, so they are
+# installed by the repository's own requirements.txt instead.
+numpy>=1.26,<3
+pandas>=2.2,<4
+scikit-learn>=1.5,<2.0
+scipy>=1.12,<2
+joblib>=1.3,<2
+# Loaded lazily by the "Explain this prediction" button.
+shap>=0.45,<1
+streamlit>=1.40,<2

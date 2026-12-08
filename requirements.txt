@@ -1,3 +1,6 @@
+# Full development environment: training, experiments, tracking, tests and notebooks.
+# Hosted instances install deploy/requirements.txt instead (see README -> Deployment).
+#
 # Python 3.11-3.13. CPU-only TensorFlow is sufficient for this tabular project.
 numpy>=1.26,<3
 pandas>=2.2,<4

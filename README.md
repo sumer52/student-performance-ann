@@ -31,7 +31,7 @@ accessibility audit and a keyboard-only journey rather than an accessibility cla
 | [Data and target provenance](#data-and-target-provenance) · [Evaluation design](#evaluation-design) | What the data is, and how it is measured |
 | [Results](#results) | Model comparison, frozen evaluation, calibration, ablations, drift |
 | [API](#api) · [Application](#application) · [Accessibility](#accessibility) | How the model is served and what the interface does |
-| [Operations](#operations) | Bundles, rollback, drift, tracking, runbook |
+| [Operations](#operations) · [Deployment](#deployment) | Bundles, rollback, drift, tracking, runbook; the single-frontend hosting path |
 | [Tests and CI](#tests-and-ci) · [Repository map](#repository-map) | How to verify it, and where everything lives |
 | [Limitations](#limitations) · [Documentation](#documentation) | What it cannot do, and the full document set |
 | [License](#license) | MIT for the code in this repository, and what it does not cover |
@@ -88,6 +88,11 @@ configs/full.yaml ─┐
 One pipeline (`EngineeredFeatures → SimpleImputer → StandardScaler → estimator`) is fitted inside
 each training fold, serialised into the bundle, and reused unchanged by the API, UI, batch path and
 offline inference. There is no second preprocessing implementation.
+
+There is exactly one user interface: `app.py`, a Streamlit application whose five screens are
+`st.navigation` pages. `api.py` is an optional JSON API over the same service, not a second interface;
+the repository contains no React, Vue, Next.js, Svelte, template-engine or static-HTML frontend, and no
+page is implemented twice.
 
 ## Quick start
 
@@ -390,6 +395,41 @@ keyboard journey walks the predict screen but not batch upload, the insights fil
   a local SQLite store (`reports/mlflow.db`).
 * **Runbook.** [`docs/runbook.md`](docs/runbook.md).
 
+## Deployment
+
+Hosted instances run the same Streamlit application; nothing is reimplemented for the web. Point the
+platform at `deploy/cloud_app.py`: it puts the repository root on the path and runs `app.py` unchanged.
+That file sits beside `deploy/requirements.txt`, the runtime-only set (`numpy`, `pandas`,
+`scikit-learn`, `scipy`, `joblib`, `shap`, `streamlit`) used for hosting. Platforms install the
+`requirements.txt` beside the main file, so this keeps TensorFlow, MLflow, DVC, Optuna, Jupyter and
+pytest out of the deployment; the root `requirements.txt` stays the full training and test environment.
+
+**Streamlit Community Cloud.** Push the branch, create an app from this repository, then set:
+
+| Field | Value |
+| --- | --- |
+| Main file path | `deploy/cloud_app.py` |
+| Python version | 3.12 (3.11–3.13 all work; the choice cannot be changed after the first deploy) |
+| Secrets | none — the app reads only committed files |
+
+Community Cloud copies the repository and runs from its root, so `models/`, `reports/` and
+`.streamlit/config.toml` resolve exactly as they do locally. The released bundle
+`models/v2.0.0-full-release` and the evidence in `reports/runs/full-release/` are committed, and
+`models/active.json` is verified against its manifest checksums at start-up.
+
+Verified on a clean `git archive` of this branch in a fresh virtual environment containing only
+`deploy/requirements.txt` (44 packages, no TensorFlow): `/_stcore/health` answered 200 and the full
+browser suite passed against it (12 passed, Chromium), covering navigation, prediction, the SHAP
+explanation, batch upload and download, the 360 px layout, the keyboard-only journey and the axe audits.
+Free-tier limits (about 2.7 GB RAM, sleep after 12 h of no traffic) are the platform's published
+numbers, not measurements taken here; the served bundle is a scikit-learn pipeline, not the ANN.
+
+Differences from a local checkout on a hosted instance: `data/student_data.csv` is DVC-tracked and not
+committed, so the SHAP background sample falls back to a single midpoint profile and the "Explain this
+prediction" factors are coarser than locally; the batch upload, downloads and every evidence screen are
+unaffected. No public URL is claimed from this repository — publishing needs the owner's platform
+account, and the ledger's live-demo item stays open until one exists.
+
 ## Tests and CI
 
 | Layer | What it proves | How to run it |
@@ -431,6 +471,7 @@ student_performance/       package: schema, data, splits, features, models, tuni
                            monitoring, api, ui, pipeline, cli
   ui.py                    design system: tokens, hero, section headings, meters, badges
 .streamlit/config.toml     theme: colours, Inter typography, radii, chart palette
+deploy/                    hosted entry point (cloud_app.py) and its runtime-only requirements
 e2e/                       Playwright journeys, axe-core audits, vendored axe-core, screenshots
 scripts/                   build_ledger.py, build_audit_badge.py, measure_frontend.py, verify_api.sh
 configs/                   full and smoke profiles (copies ship inside the package)
@@ -451,8 +492,9 @@ docs/                      data card, model card, runbook, ledger, API examples,
   interventions.
 * A single dataset with no time column cannot support drift-in-accuracy claims; only input and
   prediction drift are monitored.
-* No hosted deployment is claimed: item 50 ships a deployable package and runbook, and stays blocked
-  until a destination is authorised.
+* No public hosting URL is claimed: [`deploy/cloud_app.py`](deploy/cloud_app.py) is a verified hosting
+  entry point (see [Deployment](#deployment)), but no destination is authorised, so the ledger's
+  live-demo item stays blocked.
 
 ## Documentation
 
