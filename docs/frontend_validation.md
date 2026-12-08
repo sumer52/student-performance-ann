@@ -64,7 +64,7 @@ Material Symbols icons everywhere an emoji used to be. `DESIGN.md` documents the
 
 Both engines were re-run against the redesigned app on port 8523 with the results above, and every
 screenshot in `docs/screenshots/` and `docs/screenshots/firefox/` was regenerated from those runs. Unit
-suite: `89 passed`.
+suite: `95 passed`.
 
 Three defects surfaced while re-running the journeys and were fixed in the same pass:
 

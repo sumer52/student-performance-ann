@@ -11,13 +11,15 @@ import pandas as pd
 
 from . import data, evaluation, features, reporting, splits
 from .bundle import (BundleError, active_pointer, list_bundles, load_bundle, rollback, verify_bundle)
-from .config import ConfigError, REPO_ROOT, load_config
+from .config import ConfigError, load_config, project_root
 from .models import encode_labels
 from .monitoring import monitor, write_monitor_html
 from .pipeline import run_benchmark, run_validation
 from .schema import LABELS, TARGET
 
-UPGRADE_LEDGER = REPO_ROOT / "docs" / "upgrade_status.csv"
+def _upgrade_ledger() -> Path:
+    """Ledger of the project the CLI runs in, never a path inside the installed package."""
+    return project_root() / "docs" / "upgrade_status.csv"
 VALID_STATUSES = {"not_started", "in_progress", "passed", "blocked"}
 
 
@@ -166,9 +168,10 @@ def cmd_verify(args: argparse.Namespace) -> int:
 
 
 def _verify_ledger() -> dict:
-    if not UPGRADE_LEDGER.exists():
-        return {"problems": [f"ledger not found: {UPGRADE_LEDGER}"], "rows": 0}
-    frame = pd.read_csv(UPGRADE_LEDGER, keep_default_na=False, dtype={"id": str})
+    ledger_path = _upgrade_ledger()
+    if not ledger_path.exists():
+        return {"problems": [f"ledger not found: {ledger_path}"], "rows": 0}
+    frame = pd.read_csv(ledger_path, keep_default_na=False, dtype={"id": str})
     problems = []
     expected_ids = [f"{index:02d}" for index in range(1, 66)]
     if list(frame.get("id", [])) != expected_ids:
@@ -178,7 +181,7 @@ def _verify_ledger() -> dict:
             problems.append(f"upgrade {row.get('id')}: invalid status {row.get('status')!r}")
         evidence = str(row.get("evidence_path", "")).split(";")
         for item in [path.strip() for path in evidence if path.strip()]:
-            candidate = REPO_ROOT / item
+            candidate = project_root() / item
             if not candidate.exists():
                 problems.append(f"upgrade {row.get('id')}: evidence path missing ({item})")
         if row.get("status") == "passed" and not str(row.get("validation_command", "")).strip():
@@ -197,7 +200,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m student_performance.cli",
                                      description="Explainable student-performance prediction system")
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--config", help="path to a YAML profile (default: configs/full.yaml)")
+    common.add_argument("--config", help="path to a YAML profile (default: configs/<profile>.yaml, "
+                                               "then the copy shipped in the package)")
     parser.add_argument("--config", dest="config_global", help=argparse.SUPPRESS)
     sub = parser.add_subparsers(dest="command", required=True)
 

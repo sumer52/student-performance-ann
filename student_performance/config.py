@@ -16,6 +16,8 @@ import yaml
 PACKAGE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = PACKAGE_DIR.parent
 CONFIG_DIR = REPO_ROOT / "configs"
+# Copies shipped inside the wheel so `pip install` has defaults without a checkout.
+BUNDLED_CONFIG_DIR = PACKAGE_DIR / "configs"
 
 _ALLOWED_PROFILES = {"smoke", "full"}
 
@@ -93,14 +95,54 @@ class Config:
         }
 
 
+def project_root() -> Path:
+    """Directory holding repository-level assets (``docs/``, ``data/``, ``models/``).
+
+    A source checkout is recognised by its upgrade ledger, in the current directory
+    first and then above the package; anything else is treated as the caller's own
+    project folder, so an installed build never points inside ``site-packages``.
+    """
+    ledger = Path("docs") / "upgrade_status.csv"
+    for root in (Path.cwd(), REPO_ROOT):
+        if (root / ledger).exists():
+            return root
+    return Path.cwd()
+
+
+def _default_config(profile: str) -> Path:
+    """Bundled profile, preferring a ``configs/`` copy in the working directory."""
+    candidates = (Path.cwd() / "configs" / f"{profile}.yaml", BUNDLED_CONFIG_DIR / f"{profile}.yaml")
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate.resolve()
+    raise ConfigError(f"configuration file not found for profile '{profile}' "
+                      f"(looked in {', '.join(str(candidate) for candidate in candidates)})")
+
+
+def _path_base(source: Path) -> Path:
+    """Directory that relative ``paths`` entries resolve against.
+
+    A profile in a ``configs/`` folder anchors at that folder's parent; a profile
+    kept elsewhere anchors next to itself. The bundled copy anchors at the working
+    directory, because the package directory is read-only after installation.
+    """
+    if PACKAGE_DIR in source.parents:
+        return Path.cwd()
+    parent = source.parent
+    return parent.parent if parent.name == "configs" else parent
+
+
 def load_config(path: str | Path | None = None, profile: str | None = None) -> Config:
-    """Load a YAML profile, resolve paths against the repository root and validate it."""
+    """Load a YAML profile and resolve its paths against the profile's project."""
     if path is None:
-        chosen = profile or os.environ.get("SPA_PROFILE", "full")
-        path = CONFIG_DIR / f"{chosen}.yaml"
-    source = Path(path)
-    if not source.is_absolute():
-        source = (REPO_ROOT / source) if not source.exists() else source.resolve()
+        source = _default_config(profile or os.environ.get("SPA_PROFILE", "full"))
+    else:
+        source = Path(path)
+        if not source.is_absolute():
+            local = Path.cwd() / source
+            source = local if local.exists() else REPO_ROOT / source
+    source = source.resolve()
+    base = _path_base(source)
     raw = _read_yaml(source)
     prof = str(raw.get("profile") or profile or source.stem)
     if prof not in _ALLOWED_PROFILES:
@@ -119,7 +161,7 @@ def load_config(path: str | Path | None = None, profile: str | None = None) -> C
     resolved: dict[str, Path] = {}
     for name, value in raw_paths.items():
         candidate = Path(value)
-        resolved[name] = candidate if candidate.is_absolute() else (REPO_ROOT / candidate)
+        resolved[name] = candidate if candidate.is_absolute() else (base / candidate)
 
     split = raw.get("split", {})
     total = float(split.get("dev", 0.7)) + float(split.get("calibration", 0.15)) + float(

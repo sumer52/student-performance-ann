@@ -1,0 +1,115 @@
+# Full benchmark profile: the predeclared experiment budget.
+# Smoke overrides below this file live in configs/smoke.yaml.
+profile: full
+
+seed: 42
+seeds: [7, 21, 42, 84, 2026]
+
+paths:
+  data: data/student_data.csv
+  artifacts: models
+  reports: reports
+
+data:
+  target: performance_category
+  id_column: student_id
+  # Median imputation is fitted on training rows only. The supplied CSV has no
+  # missing values; the policy is exercised by fixtures and remains available.
+  missing_strategy: median
+  missing_indicators: false
+  domain_invalid_policy: reject          # reject | quarantine
+  duplicate_policy: keep_first_by_hash   # every excluded row is recorded
+
+features:
+  engineered: true
+  candidates: [study_attendance_interaction, preparation_consistency, rest_deficit]
+  ablation: true
+
+split:
+  strategy: stratified
+  dev: 0.70
+  calibration: 0.15
+  evaluation: 0.15
+
+cv:
+  folds: 5
+
+tuning:
+  # Predeclared, recorded budget. The generic default is 20 trials per tuned
+  # family; families with a large per-fit cost get an explicit lower budget that
+  # the study records (budget exhaustion is reported, never hidden).
+  trials: 20
+  timeout_seconds_per_family: 600
+  sampler_seed: 42
+  family_trials:
+    logistic_regression: 8
+    random_forest: 6
+    xgboost: 6
+    lightgbm: 6
+    svm: 2
+    gradient_boosting: 3
+    ann: 5
+
+models:
+  families:
+    - dummy
+    - logistic_regression
+    - random_forest
+    - xgboost
+    - lightgbm
+    - svm
+    - gradient_boosting
+    - ann
+  n_jobs: 2
+
+ann:
+  architectures:
+    - [32, 16]
+    - [64, 32]
+    - [128, 64, 32]
+  dropout: 0.15
+  batch_norm: false
+  optimizer: adam
+  learning_rate: 0.001
+  batch_size: 256
+  max_epochs: 100
+  early_stopping_patience: 12
+  reduce_lr_patience: 5
+  ablations: true
+
+calibration:
+  # Method choice happens on development folds only; the chosen method is then
+  # fitted once on the reserved calibration partition.
+  methods: [identity, temperature]
+  ece_bins: 10
+
+explain:
+  background_samples: 200
+  permutation_repeats: 10
+  top_factors: 5
+
+monitoring:
+  psi_bins: 10
+  psi_warn: 0.10
+  psi_alert: 0.25
+  ks_alpha: 0.01
+  min_sample: 200
+  reference_quantile_clip: [0.001, 0.999]
+
+batch:
+  max_rows: 5000
+  max_bytes: 2000000
+
+serving:
+  abstain_threshold: 0.45
+  ood_zscore: 3.0
+  max_batch: 500
+
+tracking:
+  mlflow: true
+  experiment: student-performance-ann
+
+budgets:
+  # Recorded in the run manifest; exceeding a budget is recorded, never hidden.
+  benchmark_timeout_seconds: 7200
+  notes: CPU-only baseline, bounded thread counts.

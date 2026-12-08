@@ -1,0 +1,41 @@
+# Smoke profile: proves the wiring on a small fixture. Never a benchmark result.
+extends: full.yaml
+profile: smoke
+
+data:
+  smoke_rows: 900
+
+cv:
+  folds: 3
+
+tuning:
+  trials: 2
+  timeout_seconds_per_family: 60
+
+models:
+  families:
+    - dummy
+    - logistic_regression
+    - random_forest
+    - xgboost
+    - lightgbm
+    - svm
+    - gradient_boosting
+    - ann
+
+ann:
+  max_epochs: 12
+  early_stopping_patience: 3
+  reduce_lr_patience: 2
+  ablations: false
+
+explain:
+  background_samples: 60
+  permutation_repeats: 3
+
+monitoring:
+  min_sample: 50
+
+budgets:
+  benchmark_timeout_seconds: 900
+  notes: Smoke budget; results are labelled smoke and cannot replace champion artifacts.

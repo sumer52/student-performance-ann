@@ -52,6 +52,9 @@ Documentation = "https://github.com/sumer52/student-performance-ann#readme"
 [tool.setuptools]
 packages = ["student_performance"]
 
+[tool.setuptools.package-data]
+student_performance = ["configs/*.yaml"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"

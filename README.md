@@ -49,7 +49,7 @@ accessibility audit and a keyboard-only journey rather than an accessibility cla
 | Families | Dummy, Logistic Regression, Random Forest, XGBoost, LightGBM, SVM, Gradient Boosting, ANN |
 | Serving | One verified bundle → FastAPI, Streamlit, batch CSV, downloadable CSV/JSON reports |
 | Interface | Five Streamlit screens built from one design system (`student_performance/ui.py`): Material Symbols icons, hero/status chips, probability and factor meters, explicit focus rings |
-| Tests | 89 unit/integration/API/leakage tests (all passing) plus 7 Playwright browser journeys (including a keyboard-only pass) and 5 axe-core accessibility audits |
+| Tests | 95 unit/integration/API/leakage tests (all passing) plus 7 Playwright browser journeys (including a keyboard-only pass) and 5 axe-core accessibility audits |
 | Accessibility | axe-core 4.10.2 over WCAG 2.0–2.2 A/AA: **0 violations** on all six audited states in Chromium and Firefox; Tab/Enter-only journey, live-region result announcement |
 
 <!-- BENCHMARK_RESULTS -->
@@ -126,6 +126,21 @@ open http://127.0.0.1:8501
 ```
 
 `python train.py` remains a working entry point: it runs `benchmark` with the same profiles.
+
+### Installed package
+
+`pip install student-performance-ann` ships the `full` and `smoke` profiles, so the CLI works without a checkout:
+
+```bash
+python -m student_performance.cli validate                     # configs/full.yaml, else the packaged copy
+python -m student_performance.cli validate --config my.yaml     # any profile you point at
+```
+
+Relative `paths` entries (`data`, `artifacts`, `reports`) resolve against the profile's project: the parent
+of its `configs/` folder, the folder holding a hand-written profile, or the working directory for the
+packaged default. They never resolve inside `site-packages`. The packaged copies in
+`student_performance/configs/` mirror `configs/`, and `tests/test_config_resolution.py` fails when the two
+drift.
 
 ## Command contract
 
@@ -418,7 +433,7 @@ student_performance/       package: schema, data, splits, features, models, tuni
 .streamlit/config.toml     theme: colours, Inter typography, radii, chart palette
 e2e/                       Playwright journeys, axe-core audits, vendored axe-core, screenshots
 scripts/                   build_ledger.py, build_audit_badge.py, measure_frontend.py, verify_api.sh
-configs/                   full and smoke profiles
+configs/                   full and smoke profiles (copies ship inside the package)
 reports/                   runs, validation, splits, legacy evidence, markdown reports
 models/                    legacy artifact + active v2 bundles
 docs/                      data card, model card, runbook, ledger, API examples,
