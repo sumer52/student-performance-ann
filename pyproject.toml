@@ -5,11 +5,36 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "student-performance-ann"
 version = "2.0.0"
-description = "Explainable student-performance prediction system (educational prototype)"
+description = "Explainable three-class student-performance classifier with a FastAPI service, a Streamlit interface and a reproducible training pipeline (educational prototype)"
 requires-python = ">=3.11,<3.14"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
+authors = [{ name = "sumer52", email = "sumersonu2201@gmail.com" }]
+keywords = [
+  "student performance",
+  "explainable machine learning",
+  "model calibration",
+  "tabular classification",
+  "scikit-learn",
+  "streamlit",
+  "fastapi",
+  "mlops",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Framework :: FastAPI",
+  "Environment :: Web Environment",
+  "Topic :: Education",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
   "numpy>=1.26,<3",
   "pandas>=2.2,<4",
@@ -18,6 +43,11 @@ dependencies = [
   "tensorflow-cpu>=2.21,<2.23",
   "joblib>=1.3,<2",
 ]
+
+[project.urls]
+Repository = "https://github.com/sumer52/student-performance-ann"
+Issues = "https://github.com/sumer52/student-performance-ann/issues"
+Documentation = "https://github.com/sumer52/student-performance-ann#readme"
 
 [tool.setuptools]
 packages = ["student_performance"]
