@@ -20,14 +20,19 @@ concurrency:
 
 jobs:
   hosted-entrypoint:
-    name: Install deploy requirements and boot the hosted entry point
+    name: Install deploy requirements and boot the hosted entry point (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.14 is the interpreter Streamlit Cloud provisions today; 3.12 is the older default.
+        python-version: ["3.12", "3.14"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: requirements.txt
       - name: Install the deployment dependency set

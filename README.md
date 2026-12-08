@@ -408,7 +408,7 @@ Training, experiments and tests install `requirements-dev.txt`, which includes t
 | Field | Value |
 | --- | --- |
 | Main file path | `deploy/cloud_app.py` (or `app.py` — both work now) |
-| Python version | 3.12 (3.11–3.13 all work; the choice cannot be changed after the first deploy) |
+| Python version | the platform default (now **3.14**) or `3.12` — both are covered by CI; the choice cannot be changed after the first deploy |
 | Secrets | none — the app reads only committed files |
 
 Community Cloud copies the repository and runs from its root, so `models/`, `reports/` and
@@ -417,7 +417,8 @@ Community Cloud copies the repository and runs from its root, so `models/`, `rep
 `models/active.json` is verified against its manifest checksums at start-up.
 
 Verified on a clean `git archive` of this branch in a fresh virtual environment containing only
-`requirements.txt` (no TensorFlow): `/_stcore/health` answered 200 and the full
+`requirements.txt` (no TensorFlow, every compiled dependency available as a `cp314` wheel):
+`/_stcore/health` answered 200 and the full
 browser suite passed against it (12 passed, Chromium), covering navigation, prediction, the SHAP
 explanation, batch upload and download, the 360 px layout, the keyboard-only journey and the axe audits.
 Free-tier limits (about 2.7 GB RAM, sleep after 12 h of no traffic) are the platform's published
