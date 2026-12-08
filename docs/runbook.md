@@ -7,7 +7,7 @@ POSIX:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 dvc pull            # restores the DVC-tracked dataset
 ```
 
@@ -16,7 +16,7 @@ PowerShell:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 dvc pull
 ```
 

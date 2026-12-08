@@ -1,10 +1,10 @@
 """Hosted entrypoint for Streamlit Community Cloud.
 
-Community Cloud installs the `requirements.txt` it finds beside the main file, so
-pointing the app at this file keeps the deployment on the runtime-only dependency
-set in `deploy/requirements.txt` instead of the training environment (TensorFlow,
-MLflow, DVC, Jupyter, Optuna). The real interface is still `app.py`: this file only
-puts the repository root on the path and runs it.
+Community Cloud installs the repository's `requirements.txt`, which is the runtime-only set,
+so the deployment never installs TensorFlow, MLflow, DVC, Jupyter or Optuna. The real
+interface is still `app.py`: this file only puts the repository root on the path and runs
+it, which keeps the entry point working whether the platform starts in the repository root
+or in this folder.
 
 Main file path to enter when deploying: `deploy/cloud_app.py`
 """

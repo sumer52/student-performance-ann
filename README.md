@@ -100,7 +100,7 @@ POSIX shell:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 dvc pull                                          # restores the DVC-tracked dataset
 python -m student_performance.cli validate --config configs/full.yaml
 python -m student_performance.cli benchmark --config configs/smoke.yaml   # 2-5 min wiring check
@@ -114,7 +114,7 @@ PowerShell:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 dvc pull
 python -m student_performance.cli validate --config configs/full.yaml
 python -m student_performance.cli benchmark --config configs/smoke.yaml
@@ -397,18 +397,17 @@ keyboard journey walks the predict screen but not batch upload, the insights fil
 
 ## Deployment
 
-Hosted instances run the same Streamlit application; nothing is reimplemented for the web. Point the
-platform at `deploy/cloud_app.py`: it puts the repository root on the path and runs `app.py` unchanged.
-That file sits beside `deploy/requirements.txt`, the runtime-only set (`numpy`, `pandas`,
-`scikit-learn`, `scipy`, `joblib`, `shap`, `streamlit`) used for hosting. Platforms install the
-`requirements.txt` beside the main file, so this keeps TensorFlow, MLflow, DVC, Optuna, Jupyter and
-pytest out of the deployment; the root `requirements.txt` stays the full training and test environment.
+Hosted instances run the same Streamlit application; nothing is reimplemented for the web. The root
+`requirements.txt` is the runtime set (`numpy`, `pandas`, `scikit-learn`, `scipy`, `joblib`, `shap`,
+`streamlit`), so any platform that installs it gets the interface and the served bundle without
+TensorFlow, MLflow, DVC, Optuna, Jupyter or pytest — whatever entry file the platform resolves.
+Training, experiments and tests install `requirements-dev.txt`, which includes the runtime file first.
 
 **Streamlit Community Cloud.** Push the branch, create an app from this repository, then set:
 
 | Field | Value |
 | --- | --- |
-| Main file path | `deploy/cloud_app.py` |
+| Main file path | `deploy/cloud_app.py` (or `app.py` — both work now) |
 | Python version | 3.12 (3.11–3.13 all work; the choice cannot be changed after the first deploy) |
 | Secrets | none — the app reads only committed files |
 
@@ -418,7 +417,7 @@ Community Cloud copies the repository and runs from its root, so `models/`, `rep
 `models/active.json` is verified against its manifest checksums at start-up.
 
 Verified on a clean `git archive` of this branch in a fresh virtual environment containing only
-`deploy/requirements.txt` (44 packages, no TensorFlow): `/_stcore/health` answered 200 and the full
+`requirements.txt` (no TensorFlow): `/_stcore/health` answered 200 and the full
 browser suite passed against it (12 passed, Chromium), covering navigation, prediction, the SHAP
 explanation, batch upload and download, the 360 px layout, the keyboard-only journey and the axe audits.
 Free-tier limits (about 2.7 GB RAM, sleep after 12 h of no traffic) are the platform's published
@@ -456,7 +455,9 @@ per-journey results live in [`docs/frontend_validation.md`](docs/frontend_valida
 `.github/workflows/tests.yml` runs byte-compilation, DVC dataset restore, validation, the unit suite,
 the bundle/ledger verification and the API container build on Python 3.13;
 `.github/workflows/benchmark.yml` is a manual full run that uploads evidence and never replaces a
-champion artifact. The Tests badge follows the default branch, so it reflects `main` once these
+champion artifact; `.github/workflows/hosted.yml` installs the deployment `requirements.txt` on Python
+3.12, asserts the training stack stayed out, loads the released bundle and boots
+`deploy/cloud_app.py`, so the hosting path is checked on every pull request. The Tests badge follows the default branch, so it reflects `main` once these
 commits land there; every run so far is recorded in [`docs/ci_status.md`](docs/ci_status.md).
 
 ## Repository map
@@ -471,7 +472,7 @@ student_performance/       package: schema, data, splits, features, models, tuni
                            monitoring, api, ui, pipeline, cli
   ui.py                    design system: tokens, hero, section headings, meters, badges
 .streamlit/config.toml     theme: colours, Inter typography, radii, chart palette
-deploy/                    hosted entry point (cloud_app.py) and its runtime-only requirements
+deploy/                    hosted entry point (cloud_app.py) that runs app.py from the repo root
 e2e/                       Playwright journeys, axe-core audits, vendored axe-core, screenshots
 scripts/                   build_ledger.py, build_audit_badge.py, measure_frontend.py, verify_api.sh
 configs/                   full and smoke profiles (copies ship inside the package)
