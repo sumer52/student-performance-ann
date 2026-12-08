@@ -1,0 +1,153 @@
+{
+  "family": "logistic_regression",
+  "study_name": "logistic_regression-42",
+  "storage": "reports\\studies\\full-release.db",
+  "sampler": "TPESampler(multivariate=True)",
+  "sampler_seed": 42,
+  "search_space": [
+    "C",
+    "class_weight"
+  ],
+  "trials_requested": 8,
+  "trials_completed": 5,
+  "trials_pruned": 3,
+  "trials_failed": 0,
+  "timeout_seconds": 600,
+  "elapsed_seconds": 21.39,
+  "budget_exhausted": true,
+  "budget_note": "study stopped by the predeclared time/trial budget; recorded, not hidden",
+  "best_params": {
+    "C": 0.9846738873614566,
+    "class_weight": null
+  },
+  "best_value": 0.694339253947539,
+  "best_fold_scores": [
+    0.6999553304921896,
+    0.7028258574215215,
+    0.6957679769751001,
+    0.6826732060330524,
+    0.690473898815832
+  ],
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 0.69395415162456,
+      "params": {
+        "C": 0.0745934328572655,
+        "class_weight": null
+      },
+      "duration_seconds": 3.29,
+      "fold_scores": [
+        0.6978864409454215,
+        0.7028120170965043,
+        0.6944258378134546,
+        0.6836710111546468,
+        0.6909754511127723
+      ]
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 0.694339253947539,
+      "params": {
+        "C": 0.9846738873614566,
+        "class_weight": null
+      },
+      "duration_seconds": 3.42,
+      "fold_scores": [
+        0.6999553304921896,
+        0.7028258574215215,
+        0.6957679769751001,
+        0.6826732060330524,
+        0.690473898815832
+      ]
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 0.6870369463005079,
+      "params": {
+        "C": 0.0019517224641449498,
+        "class_weight": null
+      },
+      "duration_seconds": 2.5,
+      "fold_scores": [
+        0.696317714215026,
+        0.6901779924276336,
+        0.6939303483811337,
+        0.67791262045198,
+        0.6768460560267663
+      ]
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 0.6937570107467008,
+      "params": {
+        "C": 3.4702669886504163,
+        "class_weight": "balanced"
+      },
+      "duration_seconds": 3.55,
+      "fold_scores": [
+        0.699523761272672,
+        0.700357665340447,
+        0.696344865921897,
+        0.6799533555507757,
+        0.6926054056477126
+      ]
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 0.69405655447308,
+      "params": {
+        "C": 14.528246637516036,
+        "class_weight": null
+      },
+      "duration_seconds": 3.43,
+      "fold_scores": [
+        0.7008228799239755,
+        0.7023395943532016,
+        0.6948297522228336,
+        0.6815621506109889,
+        0.6907283952544003
+      ]
+    },
+    {
+      "number": 5,
+      "state": "PRUNED",
+      "value": 0.6987983077012636,
+      "params": {
+        "C": 0.008260808399079604,
+        "class_weight": "balanced"
+      },
+      "duration_seconds": 0.68,
+      "fold_scores": null
+    },
+    {
+      "number": 6,
+      "state": "PRUNED",
+      "value": 0.6999170295358816,
+      "params": {
+        "C": 0.14445251022763064,
+        "class_weight": "balanced"
+      },
+      "duration_seconds": 1.1,
+      "fold_scores": null
+    },
+    {
+      "number": 7,
+      "state": "PRUNED",
+      "value": 0.6976138817880789,
+      "params": {
+        "C": 0.004982752357076452,
+        "class_weight": "balanced"
+      },
+      "duration_seconds": 0.51,
+      "fold_scores": null
+    }
+  ],
+  "objective": "mean development-fold macro F1",
+  "fit_boundary": "every candidate pipeline is fitted inside each fold's training rows only"
+}

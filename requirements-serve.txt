@@ -1,0 +1,16 @@
+# Runtime-only dependencies for the API/UI containers (no Jupyter, MLflow or DVC).
+numpy>=1.26,<3
+pandas>=2.2,<4
+scikit-learn>=1.5,<2.0
+scipy>=1.12,<2
+tensorflow-cpu>=2.21,<2.23
+joblib>=1.3,<2
+fastapi>=0.115,<0.120
+uvicorn[standard]>=0.30,<1
+streamlit>=1.40,<2
+pydantic>=2.7,<3
+xgboost>=2.0,<4
+lightgbm>=4.3,<5
+shap>=0.45,<1
+PyYAML>=6.0,<7
+matplotlib>=3.8,<4

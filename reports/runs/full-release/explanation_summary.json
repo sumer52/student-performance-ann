@@ -1,0 +1,264 @@
+{
+  "permutation": {
+    "metric": "macro_f1",
+    "repeats": 10,
+    "seed": 42,
+    "reference_score": 0.6999553304921896,
+    "reference_matches_model": true,
+    "rows": 2100,
+    "table": [
+      {
+        "feature": "study_hours_per_week",
+        "mean_importance": 0.2591382703558071,
+        "std": 0.010162988938578593,
+        "repeats": 10,
+        "negative_values_retained": true
+      },
+      {
+        "feature": "previous_score",
+        "mean_importance": 0.06013640000914997,
+        "std": 0.006665598190413892,
+        "repeats": 10,
+        "negative_values_retained": true
+      },
+      {
+        "feature": "participation_score",
+        "mean_importance": 0.053790235509583825,
+        "std": 0.004844862764140448,
+        "repeats": 10,
+        "negative_values_retained": true
+      },
+      {
+        "feature": "internal_assessment_score",
+        "mean_importance": 0.04117878201852991,
+        "std": 0.004298373148675089,
+        "repeats": 10,
+        "negative_values_retained": true
+      },
+      {
+        "feature": "failed_subjects",
+        "mean_importance": 0.0329892888603053,
+        "std": 0.005308504634558624,
+        "repeats": 10,
+        "negative_values_retained": true
+      },
+      {
+        "feature": "attendance_pct",
+        "mean_importance": 0.022688003050380413,
+        "std": 0.00445377860092371,
+        "repeats": 10,
+        "negative_values_retained": true
+      },
+      {
+        "feature": "assignment_completion_pct",
+        "mean_importance": 0.018123001254771474,
+        "std": 0.005171522019527043,
+        "repeats": 10,
+        "negative_values_retained": true
+      },
+      {
+        "feature": "age",
+        "mean_importance": -0.0007282815282501187,
+        "std": 0.0006958235646274539,
+        "repeats": 10,
+        "negative_values_retained": true
+      },
+      {
+        "feature": "sleep_hours_per_day",
+        "mean_importance": -0.0038225064334000856,
+        "std": 0.00417861797655206,
+        "repeats": 10,
+        "negative_values_retained": true
+      },
+      {
+        "feature": "extracurricular_hours_per_week",
+        "mean_importance": -0.004207730156215927,
+        "std": 0.005153638514795658,
+        "repeats": 10,
+        "negative_values_retained": true
+      }
+    ],
+    "note": "Correlated predictors can share or mask importance; negative values are kept as evidence that permuting a feature did not hurt (or helped) this validation fold."
+  },
+  "local_examples": [
+    {
+      "status": "ok",
+      "target_class": "Low",
+      "predicted_class": "Low",
+      "probabilities": {
+        "Low": 0.8588008519006772,
+        "Medium": 0.1386473580353395,
+        "High": 0.002551790063983305
+      },
+      "top_factors": [
+        {
+          "feature": "study_hours_per_week",
+          "label": "Study hours per week",
+          "unit": "hours/week",
+          "contribution": 0.2461,
+          "direction": "positive",
+          "plain_language": "study hours per week raised the estimate of 'Low'"
+        },
+        {
+          "feature": "failed_subjects",
+          "label": "Failed subjects",
+          "unit": "subjects",
+          "contribution": 0.1154,
+          "direction": "positive",
+          "plain_language": "failed subjects raised the estimate of 'Low'"
+        },
+        {
+          "feature": "internal_assessment_score",
+          "label": "Internal assessment score",
+          "unit": "score (0-100)",
+          "contribution": 0.0911,
+          "direction": "positive",
+          "plain_language": "internal assessment score raised the estimate of 'Low'"
+        },
+        {
+          "feature": "participation_score",
+          "label": "Participation score",
+          "unit": "score (1-10)",
+          "contribution": 0.0349,
+          "direction": "positive",
+          "plain_language": "participation score raised the estimate of 'Low'"
+        },
+        {
+          "feature": "attendance_pct",
+          "label": "Attendance pct",
+          "unit": "% of scheduled sessions",
+          "contribution": -0.0281,
+          "direction": "negative",
+          "plain_language": "attendance pct lowered the estimate of 'Low'"
+        }
+      ],
+      "explanation_units": "change in predicted probability for the target class",
+      "baseline": "contributions are relative to the explainer background sample, not to zero inputs",
+      "caveat": "Associations in this model, not causes of a student's performance.",
+      "model_version": "pending-bundle",
+      "row": "example-1"
+    },
+    {
+      "status": "ok",
+      "target_class": "High",
+      "predicted_class": "High",
+      "probabilities": {
+        "Low": 0.0004068864313032127,
+        "Medium": 0.05344004402699224,
+        "High": 0.9461530695417046
+      },
+      "top_factors": [
+        {
+          "feature": "study_hours_per_week",
+          "label": "Study hours per week",
+          "unit": "hours/week",
+          "contribution": 0.5822,
+          "direction": "positive",
+          "plain_language": "study hours per week raised the estimate of 'High'"
+        },
+        {
+          "feature": "internal_assessment_score",
+          "label": "Internal assessment score",
+          "unit": "score (0-100)",
+          "contribution": 0.1055,
+          "direction": "positive",
+          "plain_language": "internal assessment score raised the estimate of 'High'"
+        },
+        {
+          "feature": "attendance_pct",
+          "label": "Attendance pct",
+          "unit": "% of scheduled sessions",
+          "contribution": -0.0696,
+          "direction": "negative",
+          "plain_language": "attendance pct lowered the estimate of 'High'"
+        },
+        {
+          "feature": "assignment_completion_pct",
+          "label": "Assignment completion pct",
+          "unit": "% of assignments",
+          "contribution": 0.056,
+          "direction": "positive",
+          "plain_language": "assignment completion pct raised the estimate of 'High'"
+        },
+        {
+          "feature": "participation_score",
+          "label": "Participation score",
+          "unit": "score (1-10)",
+          "contribution": -0.0381,
+          "direction": "negative",
+          "plain_language": "participation score lowered the estimate of 'High'"
+        }
+      ],
+      "explanation_units": "change in predicted probability for the target class",
+      "baseline": "contributions are relative to the explainer background sample, not to zero inputs",
+      "caveat": "Associations in this model, not causes of a student's performance.",
+      "model_version": "pending-bundle",
+      "row": "example-2"
+    },
+    {
+      "status": "ok",
+      "target_class": "Low",
+      "predicted_class": "Low",
+      "probabilities": {
+        "Low": 0.7407423058410239,
+        "Medium": 0.2508830656364514,
+        "High": 0.008374628522524748
+      },
+      "top_factors": [
+        {
+          "feature": "previous_score",
+          "label": "Previous score",
+          "unit": "score (0-100)",
+          "contribution": 0.1075,
+          "direction": "positive",
+          "plain_language": "previous score raised the estimate of 'Low'"
+        },
+        {
+          "feature": "study_hours_per_week",
+          "label": "Study hours per week",
+          "unit": "hours/week",
+          "contribution": 0.1008,
+          "direction": "positive",
+          "plain_language": "study hours per week raised the estimate of 'Low'"
+        },
+        {
+          "feature": "sleep_hours_per_day",
+          "label": "Sleep hours per day",
+          "unit": "hours/day",
+          "contribution": 0.0687,
+          "direction": "positive",
+          "plain_language": "sleep hours per day raised the estimate of 'Low'"
+        },
+        {
+          "feature": "participation_score",
+          "label": "Participation score",
+          "unit": "score (1-10)",
+          "contribution": 0.0619,
+          "direction": "positive",
+          "plain_language": "participation score raised the estimate of 'Low'"
+        },
+        {
+          "feature": "internal_assessment_score",
+          "label": "Internal assessment score",
+          "unit": "score (0-100)",
+          "contribution": -0.0394,
+          "direction": "negative",
+          "plain_language": "internal assessment score lowered the estimate of 'Low'"
+        }
+      ],
+      "explanation_units": "change in predicted probability for the target class",
+      "baseline": "contributions are relative to the explainer background sample, not to zero inputs",
+      "caveat": "Associations in this model, not causes of a student's performance.",
+      "model_version": "pending-bundle",
+      "row": "example-3"
+    }
+  ],
+  "background": {
+    "rows": 200,
+    "sampling": "uniform sample of development rows",
+    "seed": 42
+  },
+  "explainer": "shap.PermutationExplainer (model-agnostic, calibrated pipeline outputs)",
+  "output_units": "probability of the explained class (0-1), not log-odds",
+  "additivity_max_abs_error": 1.9984014443252818e-15
+}

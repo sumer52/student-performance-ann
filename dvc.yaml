@@ -1,0 +1,35 @@
+stages:
+  validate:
+    desc: Dataset contract, quality audits, frozen split manifest and leakage review.
+    cmd: python -m student_performance.cli validate --config configs/full.yaml
+    deps:
+      - data/student_data.csv
+      - configs/full.yaml
+      - student_performance
+    outs:
+      # The reports are committed as release evidence, so DVC must not cache or
+      # remove them: `cache: false` keeps them as declared, git-tracked outputs.
+      - reports/validation:
+          cache: false
+      - reports/splits:
+          cache: false
+
+  benchmark:
+    desc: Full experiment (tuning, CV, calibration, evaluation, release bundle).
+    cmd: python -m student_performance.cli benchmark --config configs/full.yaml
+    deps:
+      - data/student_data.csv
+      - configs/full.yaml
+      - student_performance
+      - reports/splits/split_manifest.json
+    params:
+      - configs/full.yaml:
+          - seed
+          - cv.folds
+          - tuning.trials
+    outs:
+      - reports/runs:
+          cache: false
+    metrics:
+      - reports/current_run.json:
+          cache: false

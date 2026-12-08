@@ -1,0 +1,124 @@
+{
+  "partition": "fixed 85/15 split of the development partition",
+  "rows_train": 8925,
+  "rows_valid": 1575,
+  "seeds": [
+    7,
+    21,
+    42,
+    84,
+    2026
+  ],
+  "results": {
+    "logistic_regression": {
+      "runs": [
+        {
+          "seed": 7,
+          "status": "completed",
+          "seconds": 0.37,
+          "macro_f1": 0.687054142190718,
+          "accuracy": 0.6850793650793651,
+          "log_loss": 0.6719626642478371
+        },
+        {
+          "seed": 21,
+          "status": "completed",
+          "seconds": 0.44,
+          "macro_f1": 0.687054142190718,
+          "accuracy": 0.6850793650793651,
+          "log_loss": 0.6719626642478371
+        },
+        {
+          "seed": 42,
+          "status": "completed",
+          "seconds": 0.27,
+          "macro_f1": 0.687054142190718,
+          "accuracy": 0.6850793650793651,
+          "log_loss": 0.6719626642478371
+        },
+        {
+          "seed": 84,
+          "status": "completed",
+          "seconds": 0.28,
+          "macro_f1": 0.687054142190718,
+          "accuracy": 0.6850793650793651,
+          "log_loss": 0.6719626642478371
+        },
+        {
+          "seed": 2026,
+          "status": "completed",
+          "seconds": 0.26,
+          "macro_f1": 0.687054142190718,
+          "accuracy": 0.6850793650793651,
+          "log_loss": 0.6719626642478371
+        }
+      ],
+      "summary": {
+        "mean": 0.687054142190718,
+        "std": 0.0,
+        "min": 0.687054142190718,
+        "max": 0.687054142190718,
+        "n": 5,
+        "dispersion_note": "standard deviation is not a confidence interval"
+      },
+      "deployment_seed": 42,
+      "rule": "the deployment seed is predeclared (config.seed) and is not the luckiest seed",
+      "tolerance": "same-seed runs are expected to agree closely on CPU; exact bitwise equality is not promised"
+    },
+    "ann": {
+      "runs": [
+        {
+          "seed": 7,
+          "status": "completed",
+          "seconds": 30.45,
+          "macro_f1": 0.6801919450722592,
+          "accuracy": 0.68,
+          "log_loss": 0.6767258949992717
+        },
+        {
+          "seed": 21,
+          "status": "completed",
+          "seconds": 11.46,
+          "macro_f1": 0.6726679802904462,
+          "accuracy": 0.6717460317460318,
+          "log_loss": 0.6822314938725876
+        },
+        {
+          "seed": 42,
+          "status": "completed",
+          "seconds": 27.97,
+          "macro_f1": 0.6769979687679636,
+          "accuracy": 0.6768253968253968,
+          "log_loss": 0.6788298712654293
+        },
+        {
+          "seed": 84,
+          "status": "completed",
+          "seconds": 57.22,
+          "macro_f1": 0.6720405156694357,
+          "accuracy": 0.6704761904761904,
+          "log_loss": 0.6830276540622132
+        },
+        {
+          "seed": 2026,
+          "status": "completed",
+          "seconds": 18.13,
+          "macro_f1": 0.684624832627691,
+          "accuracy": 0.6812698412698412,
+          "log_loss": 0.677260354305763
+        }
+      ],
+      "summary": {
+        "mean": 0.6773046484855592,
+        "std": 0.005273173052366897,
+        "min": 0.6720405156694357,
+        "max": 0.684624832627691,
+        "n": 5,
+        "dispersion_note": "standard deviation is not a confidence interval"
+      },
+      "deployment_seed": 42,
+      "rule": "the deployment seed is predeclared (config.seed) and is not the luckiest seed",
+      "tolerance": "same-seed runs are expected to agree closely on CPU; exact bitwise equality is not promised"
+    }
+  }
+}

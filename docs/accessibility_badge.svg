@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="339" height="20" role="img" aria-label="axe-core · WCAG 2.0–2.2 A/AA: 0 violations / 6 states">
+  <title>axe-core · WCAG 2.0–2.2 A/AA: 0 violations / 6 states</title>
+  <linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+  <rect width="339" height="20" rx="3" fill="#3A3F44"/>
+  <rect x="185" width="154" height="20" rx="3" fill="#0E7C6B"/>
+  <rect width="339" height="20" rx="3" fill="url(#s)"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
+    <text x="92.5" y="14">axe-core · WCAG 2.0–2.2 A/AA</text>
+    <text x="262.0" y="14">0 violations / 6 states</text>
+  </g>
+</svg>

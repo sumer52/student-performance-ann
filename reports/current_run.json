@@ -1,0 +1,7 @@
+{
+  "run_id": "full-release",
+  "profile": "full",
+  "model_version": "v2.0.0-full-release",
+  "champion": "logistic_regression",
+  "path": "runs/full-release"
+}

@@ -1,0 +1,185 @@
+{
+  "family": "lightgbm",
+  "study_name": "lightgbm-42",
+  "storage": "reports\\studies\\full-release.db",
+  "sampler": "TPESampler(multivariate=True)",
+  "sampler_seed": 42,
+  "search_space": [
+    "n_estimators",
+    "num_leaves",
+    "max_depth",
+    "learning_rate",
+    "min_child_samples",
+    "subsample",
+    "colsample_bytree",
+    "reg_lambda"
+  ],
+  "trials_requested": 6,
+  "trials_completed": 6,
+  "trials_pruned": 0,
+  "trials_failed": 0,
+  "timeout_seconds": 600,
+  "elapsed_seconds": 204.16,
+  "budget_exhausted": false,
+  "budget_note": "all requested trials completed",
+  "best_params": {
+    "n_estimators": 350,
+    "num_leaves": 103,
+    "max_depth": 4,
+    "learning_rate": 0.08050384505270129,
+    "min_child_samples": 38,
+    "subsample": 0.6185801650879991,
+    "colsample_bytree": 0.8430179407605753,
+    "reg_lambda": 0.0042733023193754
+  },
+  "best_value": 0.6757310058193887,
+  "best_fold_scores": [
+    0.6979452828289814,
+    0.6726165841340302,
+    0.6622167250964315,
+    0.6716593196324975,
+    0.6742171174050037
+  ],
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 0.6594859479313865,
+      "params": {
+        "n_estimators": 300,
+        "num_leaves": 122,
+        "max_depth": 10,
+        "learning_rate": 0.10118287286592736,
+        "min_child_samples": 13,
+        "subsample": 0.662397808134481,
+        "colsample_bytree": 0.6232334448672797,
+        "reg_lambda": 1.599409170128044
+      },
+      "duration_seconds": 71.28,
+      "fold_scores": [
+        0.6839632652841314,
+        0.646679555067188,
+        0.6590581450123225,
+        0.6469151122472717,
+        0.6608136620460184
+      ]
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 0.6540912197873114,
+      "params": {
+        "n_estimators": 450,
+        "num_leaves": 95,
+        "max_depth": 3,
+        "learning_rate": 0.27652378632447694,
+        "min_child_samples": 51,
+        "subsample": 0.6849356442713105,
+        "colsample_bytree": 0.6727299868828402,
+        "reg_lambda": 0.004768785415482609
+      },
+      "duration_seconds": 21.82,
+      "fold_scores": [
+        0.670276490143015,
+        0.648198059034971,
+        0.6538303250887357,
+        0.6503647590936185,
+        0.6477864655762172
+      ]
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 0.6738200620896633,
+      "params": {
+        "n_estimators": 300,
+        "num_leaves": 74,
+        "max_depth": 7,
+        "learning_rate": 0.04400905486948213,
+        "min_child_samples": 39,
+        "subsample": 0.6557975442608167,
+        "colsample_bytree": 0.7168578594140873,
+        "reg_lambda": 0.022654864504851786
+      },
+      "duration_seconds": 36.01,
+      "fold_scores": [
+        0.6857082801277468,
+        0.6668221959691943,
+        0.6661157875032759,
+        0.6744486162224828,
+        0.6760054306256164
+      ]
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 0.6757310058193887,
+      "params": {
+        "n_estimators": 350,
+        "num_leaves": 103,
+        "max_depth": 4,
+        "learning_rate": 0.08050384505270129,
+        "min_child_samples": 38,
+        "subsample": 0.6185801650879991,
+        "colsample_bytree": 0.8430179407605753,
+        "reg_lambda": 0.0042733023193754
+      },
+      "duration_seconds": 24.78,
+      "fold_scores": [
+        0.6979452828289814,
+        0.6726165841340302,
+        0.6622167250964315,
+        0.6716593196324975,
+        0.6742171174050037
+      ]
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 0.6539178931883638,
+      "params": {
+        "n_estimators": 150,
+        "num_leaves": 122,
+        "max_depth": 12,
+        "learning_rate": 0.17855789220062088,
+        "min_child_samples": 22,
+        "subsample": 0.6390688456025535,
+        "colsample_bytree": 0.8736932106048627,
+        "reg_lambda": 0.042472797953697176
+      },
+      "duration_seconds": 37.11,
+      "fold_scores": [
+        0.6798782758487808,
+        0.6325691127690466,
+        0.6492300469562012,
+        0.6538637793455616,
+        0.6540482510222286
+      ]
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 0.6716752278661762,
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 70,
+        "max_depth": 3,
+        "learning_rate": 0.23467875319825232,
+        "min_child_samples": 19,
+        "subsample": 0.8650089137415928,
+        "colsample_bytree": 0.7246844304357644,
+        "reg_lambda": 0.08389112347840598
+      },
+      "duration_seconds": 11.33,
+      "fold_scores": [
+        0.6859265512316925,
+        0.6662006865290713,
+        0.6657864462455061,
+        0.6692816545913945,
+        0.6711808007332162
+      ]
+    }
+  ],
+  "objective": "mean development-fold macro F1",
+  "fit_boundary": "every candidate pipeline is fitted inside each fold's training rows only"
+}

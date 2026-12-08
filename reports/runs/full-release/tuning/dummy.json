@@ -1,0 +1,7 @@
+{
+  "family": "dummy",
+  "best_params": {},
+  "trials_completed": 0,
+  "objective": "not tuned (reference baseline)",
+  "budget_exhausted": false
+}

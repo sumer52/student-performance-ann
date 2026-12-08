@@ -1,0 +1,198 @@
+{
+  "schema_version": "2.0.0",
+  "target": "performance_category",
+  "classes": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "class_order_note": "Class order is fixed as Low, Medium, High everywhere; never alphabetical.",
+  "features": [
+    {
+      "name": "age",
+      "unit": "years",
+      "description": "Student age",
+      "group": "Context",
+      "help": "Age in completed years.",
+      "domain": {
+        "min": 10,
+        "max": 100,
+        "integer": true
+      },
+      "training_range": {
+        "min": 17.0,
+        "max": 24.0,
+        "mean": 20.49361904761905,
+        "std": 2.280763747591975
+      }
+    },
+    {
+      "name": "attendance_pct",
+      "unit": "% of scheduled sessions",
+      "description": "Attendance percentage",
+      "group": "Engagement",
+      "help": "Share of scheduled classes attended.",
+      "domain": {
+        "min": 0,
+        "max": 100,
+        "integer": false
+      },
+      "training_range": {
+        "min": 45.0,
+        "max": 100.0,
+        "mean": 77.92741904761904,
+        "std": 11.616461301304305
+      }
+    },
+    {
+      "name": "study_hours_per_week",
+      "unit": "hours/week",
+      "description": "Self-reported study time per week",
+      "group": "Engagement",
+      "help": "Total study time outside class in a typical week.",
+      "domain": {
+        "min": 0,
+        "max": 168,
+        "integer": false
+      },
+      "training_range": {
+        "min": 2.0,
+        "max": 40.0,
+        "mean": 15.108066666666668,
+        "std": 6.841379220616498
+      }
+    },
+    {
+      "name": "previous_score",
+      "unit": "score (0-100)",
+      "description": "Score in the previous assessment period",
+      "group": "Prior attainment",
+      "help": "Carried forward from the earlier assessment period.",
+      "domain": {
+        "min": 0,
+        "max": 100,
+        "integer": false
+      },
+      "training_range": {
+        "min": 25.0,
+        "max": 100.0,
+        "mean": 66.74882857142856,
+        "std": 14.804756238319735
+      }
+    },
+    {
+      "name": "assignment_completion_pct",
+      "unit": "% of assignments",
+      "description": "Assignment completion",
+      "group": "Engagement",
+      "help": "Share of set assignments submitted.",
+      "domain": {
+        "min": 0,
+        "max": 100,
+        "integer": false
+      },
+      "training_range": {
+        "min": 20.0,
+        "max": 100.0,
+        "mean": 75.4065619047619,
+        "std": 15.823108925332459
+      }
+    },
+    {
+      "name": "internal_assessment_score",
+      "unit": "score (0-100)",
+      "description": "Internal assessment score",
+      "group": "Academic",
+      "help": "Score on internal assessments in the same term.",
+      "domain": {
+        "min": 0,
+        "max": 100,
+        "integer": false
+      },
+      "training_range": {
+        "min": 20.0,
+        "max": 100.0,
+        "mean": 64.91845714285715,
+        "std": 15.873241103276493
+      }
+    },
+    {
+      "name": "participation_score",
+      "unit": "score (1-10)",
+      "description": "Class participation score",
+      "group": "Engagement",
+      "help": "Instructor-rated participation on a 1-10 scale.",
+      "domain": {
+        "min": 0,
+        "max": 10,
+        "integer": false
+      },
+      "training_range": {
+        "min": 1.0,
+        "max": 10.0,
+        "mean": 6.1086285714285715,
+        "std": 1.9582283759464814
+      }
+    },
+    {
+      "name": "sleep_hours_per_day",
+      "unit": "hours/day",
+      "description": "Average sleep per day",
+      "group": "Wellbeing",
+      "help": "Self-reported typical sleep per night.",
+      "domain": {
+        "min": 0,
+        "max": 24,
+        "integer": false
+      },
+      "training_range": {
+        "min": 4.0,
+        "max": 10.0,
+        "mean": 6.790219047619047,
+        "std": 1.0945111303053823
+      }
+    },
+    {
+      "name": "extracurricular_hours_per_week",
+      "unit": "hours/week",
+      "description": "Extracurricular activity per week",
+      "group": "Wellbeing",
+      "help": "Time in sport, clubs or other activities.",
+      "domain": {
+        "min": 0,
+        "max": 168,
+        "integer": false
+      },
+      "training_range": {
+        "min": 0.0,
+        "max": 18.0,
+        "mean": 5.112047619047619,
+        "std": 3.287551034809331
+      }
+    },
+    {
+      "name": "failed_subjects",
+      "unit": "subjects",
+      "description": "Number of failed subjects",
+      "group": "Academic",
+      "help": "Subjects failed in the current reporting period.",
+      "domain": {
+        "min": 0,
+        "max": 20,
+        "integer": true
+      },
+      "training_range": {
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 0.8082857142857143,
+        "std": 0.9049018884089979
+      }
+    }
+  ],
+  "id_column": {
+    "name": "student_id",
+    "accepted": false,
+    "note": "Identifiers are never model inputs."
+  },
+  "compatibility": "Additional or missing fields are rejected with 422; unknown fields are never ignored."
+}

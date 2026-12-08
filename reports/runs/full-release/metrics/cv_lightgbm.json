@@ -1,0 +1,327 @@
+{
+  "family": "lightgbm",
+  "seed": 42,
+  "folds": 5,
+  "macro_f1": {
+    "mean": 0.6757310058193887,
+    "std": 0.013272904688572996,
+    "min": 0.6622167250964315,
+    "max": 0.6979452828289814,
+    "n": 5,
+    "dispersion_note": "standard deviation is not a confidence interval"
+  },
+  "accuracy": {
+    "mean": 0.6732380952380952,
+    "std": 0.013774174790398956,
+    "min": 0.66,
+    "max": 0.6966666666666667,
+    "n": 5,
+    "dispersion_note": "standard deviation is not a confidence interval"
+  },
+  "log_loss": {
+    "mean": 0.6997457897782549,
+    "std": 0.019204855994234604,
+    "min": 0.6705362458675539,
+    "max": 0.7175261777272997,
+    "n": 5,
+    "dispersion_note": "standard deviation is not a confidence interval"
+  },
+  "fold_scores": [
+    {
+      "n": 2100,
+      "accuracy": 0.6966666666666667,
+      "macro_precision": 0.6980030674921186,
+      "macro_recall": 0.6979175508587273,
+      "macro_f1": 0.6979452828289814,
+      "per_class": {
+        "Low": {
+          "precision": 0.7628571428571429,
+          "recall": 0.7705627705627706,
+          "f1": 0.7666905958363245,
+          "support": 693
+        },
+        "Medium": {
+          "precision": 0.5720279720279721,
+          "recall": 0.572829131652661,
+          "f1": 0.5724282715185445,
+          "support": 714
+        },
+        "High": {
+          "precision": 0.7591240875912408,
+          "recall": 0.7503607503607503,
+          "f1": 0.7547169811320755,
+          "support": 693
+        }
+      },
+      "class_order": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "zero_division_policy": "undefined precision/recall reported as 0.0",
+      "log_loss": 0.6705362458675539,
+      "multiclass_brier": 0.4096871635083288,
+      "ece": 0.05161453131337179,
+      "mean_confidence": 0.7250991996771946,
+      "fold": 0,
+      "fit_seconds": 5.755334299989045,
+      "train_rows": 8400,
+      "valid_rows": 2100
+    },
+    {
+      "n": 2100,
+      "accuracy": 0.6695238095238095,
+      "macro_precision": 0.675330548332108,
+      "macro_recall": 0.6705146705146706,
+      "macro_f1": 0.6726165841340302,
+      "per_class": {
+        "Low": {
+          "precision": 0.7443946188340808,
+          "recall": 0.7186147186147186,
+          "f1": 0.7312775330396476,
+          "support": 693
+        },
+        "Medium": {
+          "precision": 0.5375494071146245,
+          "recall": 0.5714285714285714,
+          "f1": 0.5539714867617108,
+          "support": 714
+        },
+        "High": {
+          "precision": 0.7440476190476191,
+          "recall": 0.7215007215007215,
+          "f1": 0.7326007326007326,
+          "support": 693
+        }
+      },
+      "class_order": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "zero_division_policy": "undefined precision/recall reported as 0.0",
+      "log_loss": 0.7175261777272997,
+      "multiclass_brier": 0.43763747320689417,
+      "ece": 0.06886209827722593,
+      "mean_confidence": 0.7251173559434193,
+      "fold": 1,
+      "fit_seconds": 4.820060700003523,
+      "train_rows": 8400,
+      "valid_rows": 2100
+    },
+    {
+      "n": 2100,
+      "accuracy": 0.66,
+      "macro_precision": 0.6635052491495966,
+      "macro_recall": 0.6612766318648672,
+      "macro_f1": 0.6622167250964315,
+      "per_class": {
+        "Low": {
+          "precision": 0.7492877492877493,
+          "recall": 0.759018759018759,
+          "f1": 0.7541218637992831,
+          "support": 693
+        },
+        "Medium": {
+          "precision": 0.5176630434782609,
+          "recall": 0.5336134453781513,
+          "f1": 0.5255172413793103,
+          "support": 714
+        },
+        "High": {
+          "precision": 0.7235649546827795,
+          "recall": 0.6911976911976911,
+          "f1": 0.7070110701107011,
+          "support": 693
+        }
+      },
+      "class_order": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "zero_division_policy": "undefined precision/recall reported as 0.0",
+      "log_loss": 0.7056305147501167,
+      "multiclass_brier": 0.4355951814727682,
+      "ece": 0.06570135988988075,
+      "mean_confidence": 0.72522668614949,
+      "fold": 2,
+      "fit_seconds": 3.71690249996027,
+      "train_rows": 8400,
+      "valid_rows": 2100
+    },
+    {
+      "n": 2100,
+      "accuracy": 0.67,
+      "macro_precision": 0.6720419702392836,
+      "macro_recall": 0.6712927595280537,
+      "macro_f1": 0.6716593196324975,
+      "per_class": {
+        "Low": {
+          "precision": 0.7308248914616498,
+          "recall": 0.7287157287157288,
+          "f1": 0.7297687861271677,
+          "support": 693
+        },
+        "Medium": {
+          "precision": 0.536754507628294,
+          "recall": 0.542016806722689,
+          "f1": 0.5393728222996516,
+          "support": 714
+        },
+        "High": {
+          "precision": 0.748546511627907,
+          "recall": 0.7431457431457431,
+          "f1": 0.7458363504706734,
+          "support": 693
+        }
+      },
+      "class_order": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "zero_division_policy": "undefined precision/recall reported as 0.0",
+      "log_loss": 0.7138309619700702,
+      "multiclass_brier": 0.4351546312177223,
+      "ece": 0.0758044397332722,
+      "mean_confidence": 0.7357239015008935,
+      "fold": 3,
+      "fit_seconds": 4.4210421000025235,
+      "train_rows": 8400,
+      "valid_rows": 2100
+    },
+    {
+      "n": 2100,
+      "accuracy": 0.67,
+      "macro_precision": 0.6791971857243739,
+      "macro_recall": 0.6708824944119062,
+      "macro_f1": 0.6742171174050037,
+      "per_class": {
+        "Low": {
+          "precision": 0.755223880597015,
+          "recall": 0.7301587301587301,
+          "f1": 0.7424798239178283,
+          "support": 693
+        },
+        "Medium": {
+          "precision": 0.5292620865139949,
+          "recall": 0.5826330532212886,
+          "f1": 0.5546666666666666,
+          "support": 714
+        },
+        "High": {
+          "precision": 0.7531055900621118,
+          "recall": 0.6998556998556998,
+          "f1": 0.7255048616305161,
+          "support": 693
+        }
+      },
+      "class_order": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "zero_division_policy": "undefined precision/recall reported as 0.0",
+      "log_loss": 0.6912050485762334,
+      "multiclass_brier": 0.4278149711527573,
+      "ece": 0.05754887696579952,
+      "mean_confidence": 0.7170530451190028,
+      "fold": 4,
+      "fit_seconds": 3.750923099985812,
+      "train_rows": 8400,
+      "valid_rows": 2100
+    }
+  ],
+  "seconds": 26.004,
+  "oof_rows": 10500,
+  "oof_coverage": 10500,
+  "oof_unique": true,
+  "oof_metrics": {
+    "n": 10500,
+    "accuracy": 0.6732380952380952,
+    "macro_precision": 0.677542676812437,
+    "macro_recall": 0.6743768214356449,
+    "macro_f1": 0.6758111419596057,
+    "per_class": {
+      "Low": {
+        "precision": 0.7485431235431236,
+        "recall": 0.7414141414141414,
+        "f1": 0.7449615774974626,
+        "support": 3465
+      },
+      "Medium": {
+        "precision": 0.5383373688458434,
+        "recall": 0.5605042016806723,
+        "f1": 0.5491972004940304,
+        "support": 3570
+      },
+      "High": {
+        "precision": 0.7457475380483438,
+        "recall": 0.7212121212121212,
+        "f1": 0.733274647887324,
+        "support": 3465
+      }
+    },
+    "class_order": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "zero_division_policy": "undefined precision/recall reported as 0.0",
+    "log_loss": 0.6997457897782547,
+    "multiclass_brier": 0.4291778841116942,
+    "ece": 0.06007439844130434,
+    "mean_confidence": 0.7256440376780001
+  },
+  "confusion": {
+    "labels": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "raw": [
+      [
+        2569,
+        823,
+        73
+      ],
+      [
+        790,
+        2001,
+        779
+      ],
+      [
+        73,
+        893,
+        2499
+      ]
+    ],
+    "row_normalized": [
+      [
+        0.7414,
+        0.2375,
+        0.0211
+      ],
+      [
+        0.2213,
+        0.5605,
+        0.2182
+      ],
+      [
+        0.0211,
+        0.2577,
+        0.7212
+      ]
+    ],
+    "support": [
+      3465,
+      3570,
+      3465
+    ],
+    "total": 10500,
+    "title": "lightgbm out-of-fold (development)",
+    "partition": "dev",
+    "normalisation_note": "row-normalised cells are recall per true class"
+  }
+}

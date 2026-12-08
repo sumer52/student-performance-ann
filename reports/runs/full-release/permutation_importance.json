@@ -1,0 +1,81 @@
+{
+  "metric": "macro_f1",
+  "repeats": 10,
+  "seed": 42,
+  "reference_score": 0.6999553304921896,
+  "reference_matches_model": true,
+  "rows": 2100,
+  "table": [
+    {
+      "feature": "study_hours_per_week",
+      "mean_importance": 0.2591382703558071,
+      "std": 0.010162988938578593,
+      "repeats": 10,
+      "negative_values_retained": true
+    },
+    {
+      "feature": "previous_score",
+      "mean_importance": 0.06013640000914997,
+      "std": 0.006665598190413892,
+      "repeats": 10,
+      "negative_values_retained": true
+    },
+    {
+      "feature": "participation_score",
+      "mean_importance": 0.053790235509583825,
+      "std": 0.004844862764140448,
+      "repeats": 10,
+      "negative_values_retained": true
+    },
+    {
+      "feature": "internal_assessment_score",
+      "mean_importance": 0.04117878201852991,
+      "std": 0.004298373148675089,
+      "repeats": 10,
+      "negative_values_retained": true
+    },
+    {
+      "feature": "failed_subjects",
+      "mean_importance": 0.0329892888603053,
+      "std": 0.005308504634558624,
+      "repeats": 10,
+      "negative_values_retained": true
+    },
+    {
+      "feature": "attendance_pct",
+      "mean_importance": 0.022688003050380413,
+      "std": 0.00445377860092371,
+      "repeats": 10,
+      "negative_values_retained": true
+    },
+    {
+      "feature": "assignment_completion_pct",
+      "mean_importance": 0.018123001254771474,
+      "std": 0.005171522019527043,
+      "repeats": 10,
+      "negative_values_retained": true
+    },
+    {
+      "feature": "age",
+      "mean_importance": -0.0007282815282501187,
+      "std": 0.0006958235646274539,
+      "repeats": 10,
+      "negative_values_retained": true
+    },
+    {
+      "feature": "sleep_hours_per_day",
+      "mean_importance": -0.0038225064334000856,
+      "std": 0.00417861797655206,
+      "repeats": 10,
+      "negative_values_retained": true
+    },
+    {
+      "feature": "extracurricular_hours_per_week",
+      "mean_importance": -0.004207730156215927,
+      "std": 0.005153638514795658,
+      "repeats": 10,
+      "negative_values_retained": true
+    }
+  ],
+  "note": "Correlated predictors can share or mask importance; negative values are kept as evidence that permuting a feature did not hurt (or helped) this validation fold."
+}

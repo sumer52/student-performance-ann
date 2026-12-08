@@ -1,0 +1,32 @@
+# Full development environment: training, experiments, tracking, data versioning, notebooks
+# and tests. Install this for local work; hosting installs requirements.txt, which this file
+# includes first so the runtime set can never drift from the development set.
+#
+# Python 3.11-3.13. CPU-only TensorFlow is sufficient for this tabular project.
+-r requirements.txt
+
+tensorflow-cpu>=2.21,<2.23
+xgboost>=2.0,<4
+lightgbm>=4.3,<5
+optuna>=3.6,<6
+# MLflow imports the OpenTelemetry SDK; an API/SDK version mismatch breaks tracking with
+# "cannot import name '_MetricsHistogramAdvisory'". Keep both packages in step.
+mlflow>=2.12,<4
+opentelemetry-api>=1.40,<1.47
+opentelemetry-sdk>=1.40,<1.47
+dvc>=3.50,<4
+PyYAML>=6.0,<7
+matplotlib>=3.8,<4
+# FastAPI 0.120+ enables a telemetry path in TestClient that fails against the
+# opentelemetry-api version resolved here, so the range is capped at the tested line.
+fastapi>=0.115,<0.120
+uvicorn[standard]>=0.30,<1
+pydantic>=2.7,<3
+httpx>=0.27,<1
+# Tests
+pytest>=8.0,<9
+# Notebooks (the original exploration notebook is preserved)
+jupyter>=1.0,<2
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+ipykernel>=6.29,<8

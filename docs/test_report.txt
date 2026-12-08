@@ -1,0 +1,138 @@
+Test report
+===========
+
+Generated from the JUnit XML written by the real pytest runs of this working copy.
+
+Environment
+-----------
+Host OS      : Windows 11 (AMD64)
+Python       : 3.13.7
+pytest       : 7.4.3
+Unit command : python -m pytest -q --tb=short --junitxml=unit.xml
+E2E command  : SPA_UI_URL=http://127.0.0.1:8520 python -m pytest e2e -m browser -q --junitxml=e2e.xml
+Environment  : OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+
+Result
+------
+Unit + integration : 84 passed, 0 not passed, 64.1s
+Browser journeys   : 6 passed, 0 not passed, 44.8s
+
+Per-module breakdown (unit + integration)
+----------------------------------------
+tests/test_api.py                   13 tests
+tests/test_batch.py                  9 tests
+tests/test_bundle.py                 6 tests
+tests/test_calibration.py            8 tests
+tests/test_leakage.py                6 tests
+tests/test_models.py                14 tests
+tests/test_monitoring.py             4 tests
+tests/test_pipeline_e2e.py           1 tests
+tests/test_predictor.py              5 tests
+tests/test_schema.py                 7 tests
+tests/test_splits.py                 5 tests
+tests/test_ui_contract.py            6 tests
+total                               84 tests
+
+Browser journeys
+----------------
+PASSED  e2e.test_app.test_navigation_reaches_every_screen  (15.5s)
+PASSED  e2e.test_app.test_insights_screen_renders_evidence  (6.1s)
+PASSED  e2e.test_app.test_prediction_journey_and_stale_state  (9.4s)
+PASSED  e2e.test_app.test_batch_rejection_is_explained  (3.9s)
+PASSED  e2e.test_app.test_valid_batch_and_download  (6.2s)
+PASSED  e2e.test_app.test_phone_width_layout_has_no_horizontal_overflow  (3.6s)
+
+Coverage notes
+--------------
+* Unit and integration tests exercise the same service the API and the Streamlit UI use, so a
+  schema or bundle regression fails all three.
+* Browser journeys are selected explicitly with `-m browser`; they need a live server and a
+  Playwright Chromium. They are not silently skipped.
+* No coverage percentage is claimed: no coverage plugin was part of the release run.
+
+Full list of passing tests
+-------------------------
+PASSED  tests.test_api.test_health_and_readiness
+PASSED  tests.test_api.test_schema_contract
+PASSED  tests.test_api.test_predict_returns_documented_fields
+PASSED  tests.test_api.test_extra_field_is_rejected
+PASSED  tests.test_api.test_missing_field_is_rejected
+PASSED  tests.test_api.test_impossible_values_are_rejected
+PASSED  tests.test_api.test_booleans_and_strings_are_rejected
+PASSED  tests.test_api.test_non_finite_json_is_rejected
+PASSED  tests.test_api.test_batch_endpoint_limits_and_partial
+PASSED  tests.test_api.test_csv_batch_endpoint
+PASSED  tests.test_api.test_unknown_route_returns_404
+PASSED  tests.test_api.test_version_and_uncertainty_contract
+PASSED  tests.test_api.test_explain_falls_back_without_breaking_prediction
+PASSED  tests.test_batch.test_valid_file_is_accepted
+PASSED  tests.test_batch.test_reordered_headers_are_mapped_by_name
+PASSED  tests.test_batch.test_duplicate_and_unknown_columns_are_rejected
+PASSED  tests.test_batch.test_empty_and_invalid_files_are_rejected
+PASSED  tests.test_batch.test_row_errors_reject_file_by_default
+PASSED  tests.test_batch.test_partial_mode_is_explicit
+PASSED  tests.test_batch.test_row_and_size_limits
+PASSED  tests.test_batch.test_report_escapes_formulas_and_reconciles
+PASSED  tests.test_batch.test_report_scope_carries_model_version
+PASSED  tests.test_bundle.test_bundle_round_trip
+PASSED  tests.test_bundle.test_tampered_artifact_fails_verification
+PASSED  tests.test_bundle.test_missing_component_fails
+PASSED  tests.test_bundle.test_incompatible_schema_fails
+PASSED  tests.test_bundle.test_activate_and_rollback
+PASSED  tests.test_bundle.test_corrupt_pointer_raises
+PASSED  tests.test_calibration.test_probability_validation_rejects_bad_matrices
+PASSED  tests.test_calibration.test_metrics_reconcile_with_confusion
+PASSED  tests.test_calibration.test_metrics_reject_invalid_probabilities
+PASSED  tests.test_calibration.test_temperature_scaling_improves_or_keeps_log_loss
+PASSED  tests.test_calibration.test_identity_calibrator_is_a_no_op
+PASSED  tests.test_calibration.test_method_choice_prefers_lower_log_loss
+PASSED  tests.test_calibration.test_bootstrap_interval_brackets_point_estimate
+PASSED  tests.test_calibration.test_recompute_from_predictions_matches_stored_metrics
+PASSED  tests.test_leakage.test_target_in_feature_list_is_critical
+PASSED  tests.test_leakage.test_duplicate_group_overlap_is_detected
+PASSED  tests.test_leakage.test_imputation_statistics_ignore_holdout
+PASSED  tests.test_leakage.test_fitted_scaler_does_not_move_when_holdout_changes
+PASSED  tests.test_leakage.test_single_feature_signal_reports_suspicion
+PASSED  tests.test_leakage.test_validation_rejects_domain_violations
+PASSED  tests.test_models.test_family_contract[dummy]
+PASSED  tests.test_models.test_family_contract[logistic_regression]
+PASSED  tests.test_models.test_family_contract[random_forest]
+PASSED  tests.test_models.test_family_contract[xgboost]
+PASSED  tests.test_models.test_family_contract[lightgbm]
+PASSED  tests.test_models.test_family_contract[svm]
+PASSED  tests.test_models.test_family_contract[gradient_boosting]
+PASSED  tests.test_models.test_family_contract[ann]
+PASSED  tests.test_models.test_label_encoding_order
+PASSED  tests.test_models.test_sklearn_save_load_round_trip
+PASSED  tests.test_models.test_ann_save_load_round_trip_is_stable
+PASSED  tests.test_models.test_ann_history_records_epochs_and_learning_rate
+PASSED  tests.test_models.test_broken_feature_list_is_detected
+PASSED  tests.test_models.test_class_order_is_declared
+PASSED  tests.test_monitoring.test_drift_states
+PASSED  tests.test_monitoring.test_psi_is_zero_for_identical_distribution
+PASSED  tests.test_monitoring.test_psi_detects_a_shift
+PASSED  tests.test_monitoring.test_html_report_is_written
+PASSED  tests.test_pipeline_e2e.test_end_to_end_bundle_and_service
+PASSED  tests.test_predictor.PredictorTests.test_health_and_schema_endpoints
+PASSED  tests.test_predictor.PredictorTests.test_invalid_feature_schema_is_rejected
+PASSED  tests.test_predictor.PredictorTests.test_prediction_endpoint
+PASSED  tests.test_predictor.PredictorTests.test_prediction_has_three_probabilities
+PASSED  tests.test_predictor.PredictorTests.test_unexpected_api_fields_are_rejected
+PASSED  tests.test_schema.test_valid_mapping_produces_ordered_floats
+PASSED  tests.test_schema.test_missing_and_unknown_fields_are_reported
+PASSED  tests.test_schema.test_domain_violations_and_types
+PASSED  tests.test_schema.test_numeric_strings_are_accepted
+PASSED  tests.test_schema.test_coerce_rejects_invalid_input
+PASSED  tests.test_schema.test_allowlist_rejects_target_and_identifiers
+PASSED  tests.test_schema.test_schema_payload_is_versioned_and_ordered
+PASSED  tests.test_splits.test_manifest_accounts_for_every_row
+PASSED  tests.test_splits.test_partitions_are_disjoint_and_hold_out_enough
+PASSED  tests.test_splits.test_manifest_is_deterministic
+PASSED  tests.test_splits.test_fold_indices_are_disjoint_and_cover_dev
+PASSED  tests.test_splits.test_subsets_preserve_row_identity
+PASSED  tests.test_ui_contract.test_synthetic_sample_matches_the_contract
+PASSED  tests.test_ui_contract.test_template_csv_parses_through_the_batch_reader
+PASSED  tests.test_ui_contract.test_class_colours_are_defined_and_labelled
+PASSED  tests.test_ui_contract.test_grouped_features_cover_every_input_in_order
+PASSED  tests.test_ui_contract.test_stale_result_detection_uses_the_submitted_snapshot
+PASSED  tests.test_ui_contract.test_report_scope_counts_reconcile

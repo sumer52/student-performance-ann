@@ -1,0 +1,268 @@
+{
+  "reference_rows": 10500,
+  "stable_window": {
+    "status": "normal",
+    "rows": 500,
+    "min_sample": 200,
+    "thresholds": {
+      "warn": 0.1,
+      "alert": 0.25,
+      "bins": 10,
+      "rationale": "PSI <0.10 stable, 0.10-0.25 monitor, >0.25 material shift (industry rule of thumb)"
+    },
+    "features": {
+      "age": {
+        "psi": 0.02168,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.1595,
+        "ks_p_value": 0.0,
+        "current_mean": 20.298,
+        "reference_mean": 20.49361904761905,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "attendance_pct": {
+        "psi": 0.01769,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.0545,
+        "ks_p_value": 0.181683,
+        "current_mean": 78.4468,
+        "reference_mean": 77.92741904761904,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "study_hours_per_week": {
+        "psi": 0.02326,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.0415,
+        "ks_p_value": 0.488624,
+        "current_mean": 14.966,
+        "reference_mean": 15.108066666666668,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "previous_score": {
+        "psi": 0.01138,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.029,
+        "ks_p_value": 0.883809,
+        "current_mean": 66.1518,
+        "reference_mean": 66.74882857142856,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "assignment_completion_pct": {
+        "psi": 0.01103,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.042,
+        "ks_p_value": 0.473177,
+        "current_mean": 74.8128,
+        "reference_mean": 75.4065619047619,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "internal_assessment_score": {
+        "psi": 0.01484,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.043,
+        "ks_p_value": 0.443033,
+        "current_mean": 65.646,
+        "reference_mean": 64.91845714285715,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "participation_score": {
+        "psi": 0.0089,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.048,
+        "ks_p_value": 0.309541,
+        "current_mean": 6.1174,
+        "reference_mean": 6.1086285714285715,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "sleep_hours_per_day": {
+        "psi": 0.00878,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.049,
+        "ks_p_value": 0.286531,
+        "current_mean": 6.8162,
+        "reference_mean": 6.790219047619047,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "extracurricular_hours_per_week": {
+        "psi": 0.03369,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.0415,
+        "ks_p_value": 0.488624,
+        "current_mean": 5.049,
+        "reference_mean": 5.112047619047619,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "failed_subjects": {
+        "psi": 0.00243,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.277,
+        "ks_p_value": 0.0,
+        "current_mean": 0.82,
+        "reference_mean": 0.8082857142857143,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      }
+    },
+    "alert_features": [],
+    "prediction_note": "A drift signal is not proof of lost accuracy; outcomes are needed for that."
+  },
+  "shifted_window": {
+    "status": "alert",
+    "rows": 500,
+    "min_sample": 200,
+    "thresholds": {
+      "warn": 0.1,
+      "alert": 0.25,
+      "bins": 10,
+      "rationale": "PSI <0.10 stable, 0.10-0.25 monitor, >0.25 material shift (industry rule of thumb)"
+    },
+    "features": {
+      "age": {
+        "psi": 0.02168,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.1595,
+        "ks_p_value": 0.0,
+        "current_mean": 20.298,
+        "reference_mean": 20.49361904761905,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "attendance_pct": {
+        "psi": 12.45899,
+        "state": "alert",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.941,
+        "ks_p_value": 0.0,
+        "current_mean": 47.06808,
+        "reference_mean": 77.92741904761904,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "study_hours_per_week": {
+        "psi": 2.2236,
+        "state": "alert",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.451,
+        "ks_p_value": 0.0,
+        "current_mean": 8.9796,
+        "reference_mean": 15.108066666666668,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "previous_score": {
+        "psi": 0.01138,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.029,
+        "ks_p_value": 0.883809,
+        "current_mean": 66.1518,
+        "reference_mean": 66.74882857142856,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "assignment_completion_pct": {
+        "psi": 0.01103,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.042,
+        "ks_p_value": 0.473177,
+        "current_mean": 74.8128,
+        "reference_mean": 75.4065619047619,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "internal_assessment_score": {
+        "psi": 0.01484,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.043,
+        "ks_p_value": 0.443033,
+        "current_mean": 65.646,
+        "reference_mean": 64.91845714285715,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "participation_score": {
+        "psi": 0.0089,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.048,
+        "ks_p_value": 0.309541,
+        "current_mean": 6.1174,
+        "reference_mean": 6.1086285714285715,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "sleep_hours_per_day": {
+        "psi": 0.00878,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.049,
+        "ks_p_value": 0.286531,
+        "current_mean": 6.8162,
+        "reference_mean": 6.790219047619047,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "extracurricular_hours_per_week": {
+        "psi": 0.03369,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.0415,
+        "ks_p_value": 0.488624,
+        "current_mean": 5.049,
+        "reference_mean": 5.112047619047619,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      },
+      "failed_subjects": {
+        "psi": 0.00243,
+        "state": "normal",
+        "missing_rate_current": 0.0,
+        "missing_rate_reference": 0.0,
+        "ks_statistic": 0.277,
+        "ks_p_value": 0.0,
+        "current_mean": 0.82,
+        "reference_mean": 0.8082857142857143,
+        "ks_note": "p-values assume independent rows and ignore multiple testing; treat as advisory"
+      }
+    },
+    "alert_features": [
+      "attendance_pct",
+      "study_hours_per_week"
+    ],
+    "prediction_note": "A drift signal is not proof of lost accuracy; outcomes are needed for that."
+  },
+  "insufficient_window": {
+    "status": "insufficient_data",
+    "rows": 50,
+    "min_sample": 201,
+    "reason": "50 rows is below the 201-row minimum window",
+    "features": {},
+    "thresholds": {
+      "warn": 0.1,
+      "alert": 0.25
+    }
+  },
+  "note": "Synthetic windows built from the frozen dataset; no personal data leaves the repository."
+}

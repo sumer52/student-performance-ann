@@ -1,0 +1,47 @@
+{
+  "engine": "firefox",
+  "axe_core": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa"
+  ],
+  "generated_at": "2026-12-06T23:19:12Z",
+  "base_url": "http://127.0.0.1:8523",
+  "violation_counts_by_impact": {},
+  "screens": [
+    {
+      "screen": "overview",
+      "url": "http://127.0.0.1:8523/",
+      "violations": []
+    },
+    {
+      "screen": "predict-form",
+      "url": "http://127.0.0.1:8523/predict",
+      "violations": []
+    },
+    {
+      "screen": "predict-result",
+      "url": "http://127.0.0.1:8523/predict",
+      "violations": []
+    },
+    {
+      "screen": "predict-explanation",
+      "url": "http://127.0.0.1:8523/predict",
+      "violations": []
+    },
+    {
+      "screen": "insights",
+      "url": "http://127.0.0.1:8523/insights",
+      "violations": []
+    },
+    {
+      "screen": "about",
+      "url": "http://127.0.0.1:8523/about",
+      "violations": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# API image. Build from the repository root: docker build -f Dockerfile.api -t spa-api .
+FROM python:3.13-slim AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    TF_CPP_MIN_LOG_LEVEL=2
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY requirements-serve.txt ./
+RUN pip install --no-cache-dir -r requirements-serve.txt
+
+# Run as an unprivileged user; model artifacts are mounted read-only at runtime.
+RUN useradd --create-home --uid 10001 appuser
+COPY --chown=appuser:appuser student_performance ./student_performance
+COPY --chown=appuser:appuser api.py inference.py ./ 
+USER appuser
+
+ENV SPA_MODEL_DIR=/app/models
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s \
+    CMD curl -fsS http://127.0.0.1:8000/health || exit 1
+CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]

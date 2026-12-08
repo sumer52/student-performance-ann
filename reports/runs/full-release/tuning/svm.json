@@ -1,0 +1,70 @@
+{
+  "family": "svm",
+  "study_name": "svm-42",
+  "storage": "reports\\studies\\full-release.db",
+  "sampler": "TPESampler(multivariate=True)",
+  "sampler_seed": 42,
+  "search_space": [
+    "C",
+    "gamma"
+  ],
+  "trials_requested": 2,
+  "trials_completed": 2,
+  "trials_pruned": 0,
+  "trials_failed": 0,
+  "timeout_seconds": 600,
+  "elapsed_seconds": 1072.09,
+  "budget_exhausted": false,
+  "budget_note": "all requested trials completed",
+  "best_params": {
+    "C": 0.14936568554617632,
+    "gamma": "scale"
+  },
+  "best_value": 0.6931273595353497,
+  "best_fold_scores": [
+    0.7044727058130499,
+    0.6932352381315338,
+    0.6943406238650942,
+    0.6804677797334305,
+    0.69312045013364
+  ],
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 0.6917452706739851,
+      "params": {
+        "gamma": "auto",
+        "C": 15.702970884055382,
+        "gamma_value": 0.024810409748678097
+      },
+      "duration_seconds": 557.5,
+      "fold_scores": [
+        0.6995602772919516,
+        0.6950737032328109,
+        0.6893672349236465,
+        0.6839956178889056,
+        0.6907295200326103
+      ]
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 0.6931273595353497,
+      "params": {
+        "gamma": "scale",
+        "C": 0.14936568554617632
+      },
+      "duration_seconds": 513.95,
+      "fold_scores": [
+        0.7044727058130499,
+        0.6932352381315338,
+        0.6943406238650942,
+        0.6804677797334305,
+        0.69312045013364
+      ]
+    }
+  ],
+  "objective": "mean development-fold macro F1",
+  "fit_boundary": "every candidate pipeline is fitted inside each fold's training rows only"
+}
