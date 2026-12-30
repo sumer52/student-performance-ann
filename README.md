@@ -1,5 +1,14 @@
 # Student Performance ANN → Explainable Prediction System
 
+## Portfolio overview and current scope
+
+[Project case study](https://sumer-ai-engineering-lab.vercel.app/projects/student/) · [Developer portfolio](https://sumer-ai-engineering-lab.vercel.app/)
+
+**Documented stack:** Python, scikit-learn, SHAP, Streamlit, FastAPI; TensorFlow/Keras training-time experiments.
+
+**Status:** Educational classifier; selected release and documented evaluation below, not for consequential decisions about students. This documentation refresh does not constitute a new deployment or fresh end-to-end validation.
+
+
 [![Tests](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml/badge.svg)](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml)
 [![axe-core audit](docs/accessibility_badge.svg)](docs/accessibility_audit.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0E7C6B.svg)](LICENSE)
