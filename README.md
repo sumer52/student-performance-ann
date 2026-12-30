@@ -1,12 +1,20 @@
 # Student Performance ANN → Explainable Prediction System
 
-## Portfolio overview and current scope
+An educational, explainable prediction system for student-performance classification, supported by reproducible model comparisons and an API/dashboard workflow.
 
 [Project case study](https://sumer-ai-engineering-lab.vercel.app/projects/student/) · [Developer portfolio](https://sumer-ai-engineering-lab.vercel.app/)
 
-**Documented stack:** Python, scikit-learn, SHAP, Streamlit, FastAPI; TensorFlow/Keras training-time experiments.
+## Project snapshot
 
-**Status:** Educational classifier; selected release and documented evaluation below, not for consequential decisions about students. This documentation refresh does not constitute a new deployment or fresh end-to-end validation.
+| Area | Overview |
+| --- | --- |
+| **Engineering focus** | Shared evaluation splits, benchmarked classifiers, calibration, SHAP explainability, frozen model artifacts and accessible inference workflows. |
+| **Technology stack** | Python, scikit-learn, SHAP, Streamlit, FastAPI; TensorFlow/Keras training-time experiments. |
+| **Current scope** | Educational prototype; never use the model for consequential student decisions. Dataset target-generation limitations remain. |
+
+**Explore the repository:** [ML package](student_performance/) · [Training entry point](train.py) · [Tests](tests/) · [Demo guide](DEMO.md) · [Documentation](docs/)
+
+> Documentation and source manifest review only. Existing test results and deployment links are historical evidence; no new runtime verification or production promotion is implied.
 
 
 [![Tests](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml/badge.svg)](https://github.com/sumer52/student-performance-ann/actions/workflows/tests.yml)
