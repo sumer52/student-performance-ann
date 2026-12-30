@@ -2,7 +2,7 @@
 
 An educational, explainable prediction system for student-performance classification, supported by reproducible model comparisons and an API/dashboard workflow.
 
-[Project case study](https://sumer-ai-engineering-lab.vercel.app/projects/student/) · [Developer portfolio](https://sumer-ai-engineering-lab.vercel.app/)
+[Hosted Streamlit dashboard](https://drtpig7dufpitj8wgqutq9.streamlit.app/) · [Project case study](https://sumer-ai-engineering-lab.vercel.app/projects/student/) · [Developer portfolio](https://sumer-ai-engineering-lab.vercel.app/)
 
 ## Project snapshot
 
@@ -444,8 +444,7 @@ numbers, not measurements taken here; the served bundle is a scikit-learn pipeli
 Differences from a local checkout on a hosted instance: `data/student_data.csv` is DVC-tracked and not
 committed, so the SHAP background sample falls back to a single midpoint profile and the "Explain this
 prediction" factors are coarser than locally; the batch upload, downloads and every evidence screen are
-unaffected. No public URL is claimed from this repository — publishing needs the owner's platform
-account, and the ledger's live-demo item stays open until one exists.
+unaffected. A separately hosted Streamlit dashboard is linked above. This link is a demo reference, not fresh confirmation of hosting availability or successful inference.
 
 ## Tests and CI
 
@@ -511,9 +510,7 @@ docs/                      data card, model card, runbook, ledger, API examples,
   interventions.
 * A single dataset with no time column cannot support drift-in-accuracy claims; only input and
   prediction drift are monitored.
-* No public hosting URL is claimed: [`deploy/cloud_app.py`](deploy/cloud_app.py) is a verified hosting
-  entry point (see [Deployment](#deployment)), but no destination is authorised, so the ledger's
-  live-demo item stays blocked.
+* [`deploy/cloud_app.py`](deploy/cloud_app.py) is the documented hosting entry point (see [Deployment](#deployment)). A separately hosted demo is linked above; the current model and full hosted inference still require independent runtime verification.
 
 ## Documentation
 
